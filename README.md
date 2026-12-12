@@ -5,6 +5,7 @@
 | 技能 | 用途 |
 | --- | --- |
 | [户型图转 3D 全屋漫游](skills/floorplan-3d-walkthrough/SKILL.md) | 核对户型与动线，制作高清中文标注图和带定位小地图的 20 秒漫游视频，按需搭配 X 文案。 |
+| [日系手绘动漫风户型漫游](skills/anime-floorplan-walkthrough/SKILL.md) | 从白纸户型图折起成房间，以暖阳手绘画风分两段完成第一视角漫游。 |
 
 ## 添加技能
 
