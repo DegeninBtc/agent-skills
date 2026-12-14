@@ -1,0 +1,10 @@
+{
+  "title": "星河钟堡",
+  "location": "湖畔花园",
+  "subtitle": "The Starlight Clocktower",
+  "lift": 1.866,
+  "supersample": 1.666666667,
+  "revealHalfWidth": 3.928,
+  "fireworks": true,
+  "bridgeLights": true
+}

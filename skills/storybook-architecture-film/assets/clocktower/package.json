@@ -1,0 +1,6 @@
+{
+  "name": "storybook-architecture-project",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "dependencies": { "playwright-core": "1.66.0", "three": "0.160.0" }
+}

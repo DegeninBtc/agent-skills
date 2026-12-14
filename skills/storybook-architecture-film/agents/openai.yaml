@@ -1,0 +1,4 @@
+interface:
+  display_name: "水彩建筑绘本与展示片"
+  short_description: "把建筑做成能旋转、剖开和拆解的三维绘本，搭配原创音乐导出展示片"
+  default_prompt: "用 $storybook-architecture-film 把这座建筑做成可旋转、剖开的水彩立体绘本，并配乐导出一支 30 秒展示片。"

@@ -10,6 +10,7 @@
 | [乐高微缩拼搭风户型漫游](skills/lego-floorplan-stopmotion/SKILL.md) | 绿色底板定格拼搭、移轴微距分镜、咔哒音效与轻透说明书小地图。 |
 | [Codex 任务预算与验收](skills/codex-task-budget/SKILL.md) | 按任务风险选择推理强度和上下文，用离线脚本比较单次费用与每个通过验收的任务成本。 |
 | [产品发布片导演](skills/launch-film-director/SKILL.md) | 从产品演示设计分镜、转场与声画节奏，用 FFmpeg 按时间码定位局部动作卡顿。 |
+| [水彩建筑绘本与展示片](skills/storybook-architecture-film/SKILL.md) | 把建筑做成可旋转、剖开和拆解的离线三维绘本，搭配原创配乐导出 30 秒昼夜展示片。 |
 
 ## 添加技能
 
