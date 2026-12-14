@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex 任务预算与验收"
+  short_description: "按任务风险分配推理和上下文预算，比较成本并设定停止条件"
+  default_prompt: "用 $codex-task-budget 为这次仓库迁移安排推理强度、上下文和验收，标出何时值得提高预算。"

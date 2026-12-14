@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品发布片导演"
+  short_description: "把产品功能串成有证据的演示镜头，制作样片并按时间码检查动作与声音"
+  default_prompt: "用 $launch-film-director 把现有录屏剪成一支 30 秒产品发布片，突出操作与结果，按时间码检查节奏。"

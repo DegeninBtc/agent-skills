@@ -8,6 +8,8 @@
 | [日系手绘动漫风户型漫游](skills/anime-floorplan-walkthrough/SKILL.md) | 从白纸户型图折起成房间，以暖阳手绘画风分两段完成第一视角漫游。 |
 | [户型漫游精准小地图合成](skills/floorplan-precision-minimap-video/SKILL.md) | 用 AI 分镜和逐帧合成的 LIVE MAP 同步房间高亮、定位点、朝向与铭牌。 |
 | [乐高微缩拼搭风户型漫游](skills/lego-floorplan-stopmotion/SKILL.md) | 绿色底板定格拼搭、移轴微距分镜、咔哒音效与轻透说明书小地图。 |
+| [Codex 任务预算与验收](skills/codex-task-budget/SKILL.md) | 按任务风险选择推理强度和上下文，用离线脚本比较单次费用与每个通过验收的任务成本。 |
+| [产品发布片导演](skills/launch-film-director/SKILL.md) | 从产品演示设计分镜、转场与声画节奏，用 FFmpeg 按时间码定位局部动作卡顿。 |
 
 ## 添加技能
 
