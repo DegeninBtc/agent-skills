@@ -1,19 +1,54 @@
 # 技能库
 
-用来积累可复用的 AI 技能和工作流。
+按交付物选择主技能。做户型漫游时，先选一种画风，再决定是否需要逐帧定位。每个技能都能单独使用。
 
-| 技能 | 用途 |
-| --- | --- |
-| [户型图转 3D 全屋漫游](skills/floorplan-3d-walkthrough/SKILL.md) | 核对户型与动线，制作高清中文标注图和带定位小地图的 20 秒漫游视频，按需搭配 X 文案。 |
-| [日系手绘动漫风户型漫游](skills/anime-floorplan-walkthrough/SKILL.md) | 从白纸户型图折起成房间，以暖阳手绘画风分两段完成第一视角漫游。 |
-| [户型漫游精准小地图合成](skills/floorplan-precision-minimap-video/SKILL.md) | 用 AI 分镜和逐帧合成的 LIVE MAP 同步房间高亮、定位点、朝向与铭牌。 |
-| [乐高微缩拼搭风户型漫游](skills/lego-floorplan-stopmotion/SKILL.md) | 绿色底板定格拼搭、移轴微距分镜、咔哒音效与轻透说明书小地图。 |
-| [Codex 任务预算与验收](skills/codex-task-budget/SKILL.md) | 按任务风险选择推理强度和上下文，用离线脚本比较单次费用与每个通过验收的任务成本。 |
-| [产品发布片导演](skills/launch-film-director/SKILL.md) | 从产品演示设计分镜、转场与声画节奏，用 FFmpeg 按时间码定位局部动作卡顿。 |
-| [水彩建筑绘本与展示片](skills/storybook-architecture-film/SKILL.md) | 把建筑做成可旋转、剖开和拆解的离线三维绘本，搭配原创配乐导出 30 秒昼夜展示片。 |
+## 1 · 建筑与室内
 
-## 添加技能
+### 设计图版
 
-每个技能单独存放在 `skills/<技能名>/`，入口文件为 `SKILL.md`。在文件顶部用 YAML 写明 `name` 和 `description`，并在上表添加链接。技能用到的素材、脚本和参考资料可以存放在同一个技能目录下。
+[室内实景与轴测漫画](skills/isometric-interior-comic-board/SKILL.md) · `$isometric-interior-comic-board`
 
-`floorplan-3d-walkthrough` 归档自 Gemini。原工作流引用了 Gemini 环境中的工具，迁移到其他环境时需要对应的图像编辑、视频续写和文件预览能力。
+同一间房，左上看实景，下面看剖面和动线。适合室内设计图、系列工作空间及[中英文出图提示词](skills/isometric-interior-comic-board/references/prompts.md)。
+
+### 户型漫游
+
+| 角色 | 何时选用 | Skill |
+| --- | --- | --- |
+| 通用入口 | 普通装修、高清户型标注，或从平面图按真实门洞逛完整套房 | [户型图转 3D 全屋漫游](skills/floorplan-3d-walkthrough/SKILL.md) |
+| 风格专项 | 日系手绘、纸面折起后进入暖阳房间 | [手绘动漫漫游](skills/anime-floorplan-walkthrough/SKILL.md) |
+| 风格专项 | 绿色凸点底板、积木拼搭、微距定格和咔哒声 | [乐高微缩漫游](skills/lego-floorplan-stopmotion/SKILL.md) |
+| 风格专项 | 七种预设、真人步行环顾，或多张 CAD 轮换创作 | [七种风格的户型漫游](skills/floorplan-creative-styles/SKILL.md) |
+| 可选合成 | 同步房间高亮、定位点和朝向，或单独修复现有视频的地图错位 | [精准小地图](skills/floorplan-precision-minimap-video/SKILL.md) |
+
+**[七种预设](skills/floorplan-creative-styles/references/style-presets.md)** 共用同一个入口 `$floorplan-creative-styles`。可选赛博朋克雨夜、糖果胶片、宋韵青绿雨雾、80 年代复古胶片、毛毡刺绣、折纸立体书和光追体素。
+
+- **同户型做两种风格**　指定同一张图，保留墙体、门窗与相机路线，只换材质和声音。
+- **宋韵＋精确定位**　先用 `$floorplan-creative-styles` 做干净的步行画面，再用 `$floorplan-precision-minimap-video` 按实际过门帧校准朱砂印框。
+- **只修小地图**　直接使用定位技能，沿用现有剪辑，无需重做房间和镜头。
+
+### 互动模型与建筑影片
+
+[水彩建筑绘本与展示片](skills/storybook-architecture-film/SKILL.md) · `$storybook-architecture-film`
+
+适合从外部观察整栋建筑，旋转、剖开、分层拆解，或导出带原创配乐的昼夜展示片。希望从门口走入室内时选上面的户型漫游。
+
+## 2 · 产品视频
+
+[产品发布片导演](skills/launch-film-director/SKILL.md) · `$launch-film-director`
+
+将录屏和产品操作串成演示，处理镜头衔接、配乐和声画节奏。可用 [FFmpeg 局部检测脚本](skills/launch-film-director/scripts/check_cadence.py) 定位疑似卡顿。
+
+## 3 · 开发与任务管理
+
+[Codex 任务预算与验收](skills/codex-task-budget/SKILL.md) · `$codex-task-budget`
+
+选择推理强度、控制输入规模、定义长任务的停止条件。用[离线计算器](skills/codex-task-budget/scripts/compare_costs.py)比较单次费用和每个通过验收的任务成本。
+
+---
+
+## 使用与维护
+
+- 打开对应的 `SKILL.md` 阅读流程。安装或复制时取完整的 `skills/<技能名>/` 目录，连同其中的提示词、脚本和素材。安装后可用 `$技能名` 明确指定。
+- [分层目录](catalog.json)按领域、交付物和角色组织。主入口、专项、可选合成表示选择关系，不要求依次加载，也不改变宿主的自动调用策略。每个技能保留独立路径。
+- 部分建筑工作流整理自 Gemini。制作成图和视频需要相应的图像、视频续写或三维渲染能力，具体依赖见各技能。只需要分镜或提示词时可直接使用文字流程。
+- 新增技能时，在对应目录写好 `SKILL.md` 的 `name` 和 `description`，同步更新本页与分层目录。同一流程下只改变材质、灯光与声音的变体放入该技能的 `references/`。

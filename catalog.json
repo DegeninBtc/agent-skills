@@ -1,0 +1,31 @@
+{
+  "建筑与室内": {
+    "设计图版": {
+      "主入口": "isometric-interior-comic-board"
+    },
+    "户型漫游": {
+      "主入口": "floorplan-3d-walkthrough",
+      "风格专项": {
+        "日系手绘": "anime-floorplan-walkthrough",
+        "积木定格": "lego-floorplan-stopmotion",
+        "七种风格与图纸轮换": "floorplan-creative-styles"
+      },
+      "可选合成": {
+        "逐帧校准与地图纠偏": "floorplan-precision-minimap-video"
+      }
+    },
+    "互动模型与建筑影片": {
+      "主入口": "storybook-architecture-film"
+    }
+  },
+  "产品视频": {
+    "发布片与演示审片": {
+      "主入口": "launch-film-director"
+    }
+  },
+  "开发与任务管理": {
+    "推理预算与验收": {
+      "主入口": "codex-task-budget"
+    }
+  }
+}

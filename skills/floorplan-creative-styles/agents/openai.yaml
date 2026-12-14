@@ -1,0 +1,4 @@
+interface:
+  display_name: "七种风格的户型漫游"
+  short_description: "从户型图规划第一视角进屋路线，按七套风格制作漫游与主题定位图"
+  default_prompt: "用 $floorplan-creative-styles 把这张户型图做成 20 秒宋韵青绿漫游，配古琴和洞箫。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "室内实景与轴测漫画图版"
+  short_description: "同一房间的实景和轴测剖面同页呈现，逐项核对双语标注与尺寸"
+  default_prompt: "用 $isometric-interior-comic-board 为北欧书房做一张实景与轴测漫画双视图，核对中英文标签。"
