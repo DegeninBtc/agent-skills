@@ -1,6 +1,6 @@
 # 技能库
 
-按交付物选择主技能。做户型漫游时，先选一种画风，再决定是否需要逐帧定位。每个技能都能单独使用。
+按交付物选择主技能。做户型漫游时，可先选自由行走的互动网页或按镜头播放的视频。每个技能都能单独使用。
 
 ## 1 · 建筑与室内
 
@@ -15,10 +15,13 @@
 | 角色 | 何时选用 | Skill |
 | --- | --- | --- |
 | 通用入口 | 普通装修、高清户型标注，或从平面图按真实门洞逛完整套房 | [户型图转 3D 全屋漫游](skills/floorplan-3d-walkthrough/SKILL.md) |
+| 互动网页 | 从户型图走进房间、键盘或手机自由漫步、切换昼夜、导出离线 HTML 和 MP4，或发布 GitHub Pages | [风住的家 · 3D 互动漫游](skills/windhouse-3d-tour/SKILL.md) |
 | 风格专项 | 日系手绘、纸面折起后进入暖阳房间 | [手绘动漫漫游](skills/anime-floorplan-walkthrough/SKILL.md) |
 | 风格专项 | 绿色凸点底板、积木拼搭、微距定格和咔哒声 | [乐高微缩漫游](skills/lego-floorplan-stopmotion/SKILL.md) |
 | 风格专项 | 七种预设、真人步行环顾，或多张 CAD 轮换创作 | [七种风格的户型漫游](skills/floorplan-creative-styles/SKILL.md) |
 | 可选合成 | 同步房间高亮、定位点和朝向，或单独修复现有视频的地图错位 | [精准小地图](skills/floorplan-precision-minimap-video/SKILL.md) |
+
+**[风住的家](skills/windhouse-3d-tour/SKILL.md)**　附上户型图后可直接说“用 `$windhouse-3d-tour` 做一套暖木手绘风的家，从图纸上色开始，带我走进去。” [看互动案例](https://degeninbtc.github.io/windhouse/) · [查看可编辑样例](skills/windhouse-3d-tour/assets/example.json)
 
 **[七种预设](skills/floorplan-creative-styles/references/style-presets.md)** 共用同一个入口 `$floorplan-creative-styles`。可选赛博朋克雨夜、糖果胶片、宋韵青绿雨雾、80 年代复古胶片、毛毡刺绣、折纸立体书和光追体素。
 

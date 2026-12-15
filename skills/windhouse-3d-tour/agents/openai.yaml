@@ -1,0 +1,4 @@
+interface:
+  display_name: "风住的家 · 3D 互动漫游"
+  short_description: "把户型图做成水彩风可走动的三维住宅，导出视频或发布到 GitHub Pages"
+  default_prompt: "使用 $windhouse-3d-tour 按我提供的户型图制作手绘风格的三维互动漫游，加入从图纸走入室内的片头。"

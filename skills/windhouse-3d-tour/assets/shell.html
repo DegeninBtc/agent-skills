@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>__TITLE__ · __SUBTITLE__</title>
+<style>
+*{box-sizing:border-box}
+:root{--ivory:#fff8e5;--ink:#263d30;--honey:#ffda8f;--edge:clamp(24px,4vw,80px);--song:"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:#2e342c;color:var(--ivory);font:15px/1.55 "PingFang SC","Microsoft YaHei",sans-serif;overscroll-behavior:none;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;background:none;white-space:nowrap;transition:background .2s,color .2s,opacity .2s}
+button:focus-visible{outline:2px solid var(--honey);outline-offset:3px}
+svg{display:block;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#world,#curtain,#veil,#mask{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#world{pointer-events:auto;touch-action:none;cursor:grab}
+#world:active{cursor:grabbing}
+#curtain{opacity:0;background:#352816;transition:none}
+#veil{background:linear-gradient(180deg,#18190f88,transparent 20%,transparent 64%,#1b170f48 78%,#15170fbb 100%);transition:opacity .3s}
+#mask{z-index:10;background:#2a392f;display:grid;place-items:center;letter-spacing:5px;font:24px var(--song);transition:opacity .48s}
+header,footer,#tip,.shelf,#pins{position:fixed}
+header,footer{left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;gap:14px;pointer-events:none}
+header{top:max(24px,env(safe-area-inset-top));z-index:4}
+header>*,footer>*{pointer-events:auto}
+#brand{gap:13px;text-shadow:0 2px 8px #2012038c}
+#brand b{font:600 26px var(--song);letter-spacing:4px}
+#brand svg{width:45px;height:45px;stroke-width:1.8;filter:drop-shadow(1px 2px 3px #35261144)}
+nav{display:flex;gap:9px;align-items:center}
+.milk{background:#202b23ac;box-shadow:0 3px 24px #2c1b1018,0 0 0 1px #fff6d937 inset;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px);border-radius:30px}
+nav button{height:44px;min-width:44px;border-radius:22px;font-size:14px}
+nav button.wide{padding:0 16px;gap:7px}
+nav button.active{background:#ffefcc;color:#283628}
+#music.active{color:var(--honey);background:#374738}
+#music.active #strike{display:none}
+footer{bottom:max(65px,calc(36px + env(safe-area-inset-bottom)));align-items:flex-end}
+#words{text-shadow:0 2px 10px #2119089e;pointer-events:none}
+#kicker{display:flex;align-items:center;gap:12px;color:#ffdfa6;font-size:13px;letter-spacing:3px}
+#kicker::before{content:"";display:inline-block;width:34px;height:1px;background:currentColor}
+h1{font:600 clamp(32px,3.2vw,55px)/1.15 var(--song);margin:11px 0 10px;letter-spacing:.11em}
+#desc{font-size:clamp(14px,1.18vw,20px);letter-spacing:.05em}
+#dock{flex-shrink:0;display:flex;align-items:center;padding:6px;gap:3px}
+#dock button{border-radius:100px;height:46px;min-width:45px}
+#dock #play{background:#fff1cc;color:#25392d;letter-spacing:1px;min-width:147px;font-weight:600;padding:0 18px}
+#play svg{height:17px;width:17px;fill:currentColor}
+#track{position:fixed;display:flex;bottom:max(19px,env(safe-area-inset-bottom));left:var(--edge);right:var(--edge);gap:6px}
+#track button{position:relative;height:32px;flex:1}
+#track i{height:3px;border-radius:4px;width:100%;background:#fff9e562;overflow:hidden}
+#track i::after{display:block;content:"";width:var(--pct,0%);background:#ffda8f;height:100%}
+#track button::before{display:none;position:absolute;bottom:29px;content:attr(aria-label);font-size:12px;border-radius:7px;padding:4px 9px;background:#222b20e6;color:#fff1d3}
+.shelf{right:var(--edge);top:max(82px,calc(56px + env(safe-area-inset-top)));width:290px;max-width:calc(100vw - 42px);border-radius:22px;background:#fff6df;color:#303d31;padding:18px 22px;box-shadow:0 9px 40px #251a114d;z-index:4;font-size:14px}
+.shelf strong{font:600 20px var(--song);letter-spacing:2px}
+.shelf .row{display:flex;justify-content:space-between;align-items:center}
+.shelf .row button{font-size:13px;color:#596b53;padding:5px 2px}
+input{width:100%;margin:18px 0 0;accent-color:#47644e;cursor:pointer}
+.shelf .modes{display:flex;padding:4px;background:#eadfc5;border-radius:25px;margin-top:12px}
+.modes button{flex:1;padding:6px 8px;border-radius:24px}
+.modes button.active{background:#47644e;color:#fff9e9}
+.shelf p{margin:10px 0 0}
+#pins{inset:0;pointer-events:none}
+#pins button{position:absolute;transform:translate(-50%,-50%);padding:5px 10px;background:#294534ed;color:#fff6dd;border-radius:20px;box-shadow:0 2px 6px #26150959;border:1px solid #fff2d8aa;font-size:13px;pointer-events:auto;gap:4px}
+#pins button span{font:italic 13px Georgia;color:#ffda8f}
+[hidden]{display:none!important}
+#tip{top:calc(50% - 18px);left:50%;transform:translateX(-50%);background:#1d271ce3;border-radius:22px;pointer-events:none;padding:8px 17px;white-space:nowrap;opacity:0;transition:opacity .2s}
+#walk{position:fixed;left:22px;top:48%;width:94px;height:94px;touch-action:none;background:#fdf6de20;border:1px solid #fff6de77;border-radius:50%;display:none}
+#walk i{width:42px;height:42px;background:#fff1d899;border-radius:50%;box-shadow:0 3px 9px #36231450}
+#hoverhelp{opacity:.85}
+body.over{background:#eee2c4}
+body.over #brand,body.over #words{color:#314431;text-shadow:none}
+body.over #veil{opacity:0}
+body.over #kicker{color:#925f37}
+body.over #pins button:hover,body.over #pins button:focus{background:#ab6136}
+body.over #track{display:none}body.over #planBtn{color:#fff8e5;background:#446447}
+body.over footer{bottom:25px}
+body.over h1{font-size:28px}
+body.over #kicker{display:none}
+body.clean header,body.clean footer,body.clean #pins,body.clean #track,body.clean #veil,body.clean #walk{display:none}
+@media(hover:hover){nav button:not(.active):hover,#dock button:hover{background:#405541}#track button:hover::before{display:block}#track button:hover i{height:5px;background:#fff2c9}#dock #play:hover{background:#ffdb90}}
+@media(pointer:coarse){body:not(.over,.clean,.auto) #walk{display:flex}}
+@media(max-width:850px){
+:root{--edge:23px}
+#desc{max-width:370px}#dock #play{min-width:120px;font-size:14px;padding:0 12px}
+#dock button{min-width:38px;height:41px}
+#brand b{font-size:23px;letter-spacing:2px}
+#brand{gap:7px}#brand svg{width:36px;height:36px}nav{gap:6px}
+nav button{min-width:39px;height:39px}
+nav button.wide{padding:0 10px}
+#pins button{font-size:11px;padding:4px 7px}#pins button span{display:none}
+}
+@media(max-width:670px){
+:root{--edge:17px}
+header{top:max(16px,env(safe-area-inset-top));gap:0}
+#brand b{font-size:19px}
+#brand svg{width:30px;height:30px}
+nav button span,#full{display:none}nav button.wide{padding:0}
+#dock{align-self:center}
+footer{align-items:flex-start;flex-direction:column;bottom:max(47px,calc(30px + env(safe-area-inset-bottom)))}
+#kicker{font-size:11px}
+#desc{max-width:none;font-size:13px}
+#track{bottom:max(9px,env(safe-area-inset-bottom));gap:4px}
+.shelf{top:67px}
+#pins button{font-size:11px;padding:3px 5px}
+
+body.over footer{bottom:max(12px,env(safe-area-inset-bottom))}
+body.over h1{font-size:22px}
+#veil{background:linear-gradient(#16180877,transparent 20%,transparent 54%,#100f08c9)}
+}
+@media(max-height:500px){
+:root{--edge:20px}header{top:10px}footer{bottom:29px!important;flex-direction:row;align-items:center}#track{bottom:0}h1{margin:3px 0;font-size:23px}#desc{font-size:12px;max-width:320px}#kicker{display:none}
+.shelf{top:55px;padding:10px 20px}#walk{top:36%;width:77px;height:77px}body.over #words{display:none}body.over #dock{margin-left:auto}#pins button{font-size:10px;padding:2px 6px}
+}
+#openingUI{display:none;position:fixed;z-index:7;bottom:max(22px,env(safe-area-inset-bottom));right:var(--edge);padding:3px 6px;align-items:center;color:#fff7df;font-size:13px}
+#openingUI button{padding:8px 13px}
+#openingUI i{width:1px;height:14px;background:#fff4d773}
+body.opening #openingUI{display:flex}
+body.opening #world{pointer-events:none}
+body.opening header,body.opening footer,body.opening #veil,body.opening #track,body.opening #walk,body.opening #curtain,body.opening #tip{display:none}
+#mask a{color:#fff2ce;font-size:16px}
+#brand b{max-width:34vw;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:470px){#brand b{max-width:29vw}}
+</style></head>
+<body>
+<canvas id="world" aria-label="室内三维漫游"></canvas><div id="curtain"></div><div id="veil"></div>
+<header>
+<button id="brand" title="回到起点" aria-label="__TITLE__，回到起点"><svg viewBox="0 0 48 48"><path d="M4 40Q20 37 44 40M8 25l13-13 13 13M12 22v16h17V22M18 38V28h6v10M37 37V18m-1 8-5-6m6 2 5-5M30 16C30 5 39 3 43 10c6 11 0 18-6 18M5 31l3 4m32-1 4-3"/></svg><b>__TITLE__</b></button>
+<nav>
+<button id="music" class="milk" title="开关配乐" aria-label="开关配乐"><svg viewBox="0 0 24 24"><path d="M9 17V6l11-2v11M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/><path id="strike" d="M3 3l18 18"/></svg></button>
+<button id="skyBtn" class="milk wide" title="光线与画风" aria-label="光线与画风"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>光影</span></button>
+<button id="planBtn" class="milk wide" title="全屋户型 M" aria-label="全屋户型"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v8H3m10 2h8m-6-5v5m-6 2v4"/></svg><span>户型</span></button>
+<button id="full" class="milk" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+<button id="help" class="milk" title="操作指南" aria-label="操作指南"><svg viewBox="0 0 24 24"><path d="M8 8c0-5.2 8.6-5.5 8.6-.3 0 3.4-4.6 3.4-4.6 7M12 19v.3" stroke-width="2.4"/></svg></button>
+</nav>
+</header>
+<aside hidden class="shelf" id="styleMenu"><strong>窗外的时间</strong><input id="hours" type="range" min="0" max="200" step="1" value="0" aria-label="光线"><div class="row"><button data-hour="0">晴昼</button><button data-hour="100">暮色</button><button data-hour="200">灯夜</button></div><div class="modes"><button id="water" class="active">水彩</button><button id="pen">铅笔</button></div></aside>
+<aside hidden class="shelf" id="guide"><strong>在家里走一走</strong><p>拖动画面环顾四周。用 WASD、方向键或左侧摇杆走动。滚轮调整视角远近。</p><p>点击「户型」选房间。俯视时拖动可旋转，滚轮可缩放。</p><p>空格播放或暂停，M 切换户型，H 隐藏或显示界面。</p><p>手动换光后会保留设置。</p></aside>
+<div id="pins" hidden></div>
+<button id="walk" aria-label="移动摇杆"><i></i></button>
+<footer>
+<div id="words"><div id="kicker">__SUBTITLE__</div><h1 id="name"></h1><div id="desc"></div></div>
+<div id="dock" class="milk">
+<button id="prev" title="上一站" aria-label="上一站"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button id="play"></button>
+<button id="next" title="下一站" aria-label="下一站"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div></footer>
+<div id="track"></div>
+<div id="tip" role="status"></div>
+<div class="milk" id="openingUI"><button id="stopOpening">暂停</button><i></i><button id="skip">跳过片头 ›</button></div>
+<div id="mask"><div><strong>__TITLE__</strong><p><!--fallback--></p></div></div>
+<audio id="song" loop preload="none" src="__AUDIO__"></audio>
+<script>
+function showFailure(message){
+ if(window.ready)return
+ const mask=document.getElementById('mask')
+ mask.style.pointerEvents='auto';mask.style.textAlign='center';mask.style.padding='24px';mask.style.letterSpacing='1px'
+ mask.querySelector('strong').textContent=message
+}
+window.addEventListener('error',()=>showFailure('请检查素材和浏览器的 WebGL 2 支持'))
+</script>
+<!--scripts--></body></html>

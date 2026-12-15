@@ -5,6 +5,7 @@
     },
     "户型漫游": {
       "主入口": "floorplan-3d-walkthrough",
+      "互动网页": "windhouse-3d-tour",
       "风格专项": {
         "日系手绘": "anime-floorplan-walkthrough",
         "积木定格": "lego-floorplan-stopmotion",
