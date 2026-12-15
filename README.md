@@ -53,6 +53,12 @@
 
 从抖音分享短链批量下载视频和图文，核验视频时长与分辨率，并记录作品元数据和下载状态。
 
+## 5 · 写实视频
+
+[AI 写实视频重制](skills/ai-realistic-video-remake/SKILL.md) · `$ai-realistic-video-remake`
+
+用已有视频保留主角的动作、口型、对白和反应，按角色参考图重绘面容，替换写实环境并重排字幕。可只换景或只改人物，支持先导出局部试片。[安装与运行](skills/ai-realistic-video-remake/references/run.md) · [镜头与表演](skills/ai-realistic-video-remake/references/direction.md)
+
 ---
 
 ## 使用与维护

@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 写实视频重制"
+  short_description: "保留原片表演、对白和节奏，重绘人物与实景，输出写实短片"
+  default_prompt: "用 $ai-realistic-video-remake 处理我的原片，保留剧情和表演，先检查关键帧，再输出写实版 MP4。"

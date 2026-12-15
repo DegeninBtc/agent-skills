@@ -33,5 +33,10 @@
     "抖音视频与图文": {
       "主入口": "douyin-download"
     }
+  },
+  "写实视频": {
+    "AI 写实视频重制": {
+      "主入口": "ai-realistic-video-remake"
+    }
   }
 }
