@@ -1,0 +1,50 @@
+html #art {filter:none}
+html body{--tone:#114d4e;--cream:#fffbee;--deep:#1a5450;--hair:#285c532e;--soft:#295957c9;--cast:#0f3b351f;isolation:isolate}
+html.night body{--tone:#d9b37b;--cream:#11324a;--deep:#ffedc5;--hair:#f7d2a459;--soft:#c9dedbc9;--cast:#020d2060}
+html:not(.ohembed) body:before, html:not(.ohembed) body:after{content:'';position:fixed;inset:0;pointer-events:none}
+html:not(.ohembed) body:before{background:
+ linear-gradient(124deg,#608d8d27 0%,transparent 24%,#ffffff30 38%,transparent 47%,transparent 76%,#60847a14 92%),
+ radial-gradient(ellipse at 57% 32%,#f9f6e7 0%,#e1ebe3 53%,#bfd5cf 100%)}
+html:not(.ohembed).night body:before{background:radial-gradient(ellipse at 51% 40%,#234f68,#112d45 63%,#091a2f)}
+html:not(.ohembed) body:after{background:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' width='170' height='170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23grain)' opacity='.32' d='M0 0h170v170H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.35}
+#cardgl{filter:drop-shadow(-5px 10px 12px var(--cast))}
+html body #cardui{display:flex;gap:12px;align-items:center;bottom:max(env(safe-area-inset-bottom),24px)}
+html body #cardui button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;font:600 15px/1.15 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:12px 23px;border-radius:32px;background:var(--tone);color:var(--cream);border:1px solid #0001;box-shadow:0 6px 15px var(--cast),0 1px 1px #fff2 inset;letter-spacing:1px;transition:box-shadow .2s,transform .2s,background-color .2s}
+html body #cardui button:disabled{cursor:default;opacity:.72}
+html body #cardui button:focus-visible{outline:2px solid var(--tone);outline-offset:4px}
+html body #cardui #tools:not([hidden]){display:flex;align-items:center;background:var(--cream);border-radius:30px;border:1px solid var(--hair);padding:2px 5px;box-shadow:0 5px 14px var(--cast)}
+html body #cardui #tools button{font-size:14px;letter-spacing:.5px;gap:6px;background:transparent;height:42px;min-height:0;color:var(--deep);border:none;box-shadow:none;padding:8px 13px}
+html body #cardui #tools #home{width:42px;padding:0}
+#cardui svg{flex-shrink:0}
+#caption,#gesture{display:none}
+html[data-mode="live"]:not(.ohembed) #caption{display:flex;align-items:center;position:fixed;top:35px;left:42px;gap:15px;color:var(--deep);pointer-events:none;z-index:2}
+#caption span{border:1.5px solid currentColor;border-radius:4px;padding:4px 2px;writing-mode:vertical-rl;font:600 13px/1.15 "Songti SC",STSong,serif;letter-spacing:1.6px;color:#bb4d39}
+.night #caption span{color:#f9b36d}
+#caption div{font:bold 32px/1 "Songti SC",STSong,serif;letter-spacing:.2em}
+#caption small{display:block;font:500 12px/1.1 -apple-system,"PingFang SC",sans-serif;letter-spacing:.14em;margin-top:10px}
+@media(hover:hover){
+html body #cardui #tools button:hover{background:var(--hair)}
+html body #cardui #cardbtn:enabled:hover{transform:translateY(-2px);box-shadow:0 9px 19px var(--cast)}
+}
+@media(min-width:940px){
+html[data-mode="live"]:not(.ohembed) #gesture{display:flex;align-items:center;gap:12px;position:fixed;bottom:38px;right:42px;font:500 13px/1.5 -apple-system,"PingFang SC",sans-serif;letter-spacing:.09em;color:var(--soft);pointer-events:none}
+#gesture span{width:3px;height:3px;border-radius:50%;background:currentColor}
+}
+@media(max-width:620px),(max-height:530px){
+html body #cardui{gap:8px;bottom:max(16px,env(safe-area-inset-bottom))}
+html body #cardui button{min-height:44px;font-size:14px;padding:9px 16px;gap:6px}
+html body #cardui #tools button{font-size:13px;padding:7px 9px;gap:5px;height:38px}
+html body #cardui #tools #home{width:34px}
+html body #cardui button svg{width:17px}
+html[data-mode="live"]:not(.ohembed) #caption{top:max(18px,env(safe-area-inset-top));left:18px;gap:9px}
+#caption span{font-size:10px}
+#caption div{font-size:24px}
+#caption small{font-size:10px;margin-top:6px}
+}
+@media(max-height:460px),(max-width:360px) and (max-height:680px){
+html[data-mode="live"]:not(.ohembed) #caption{display:none}
+}
+@media (max-aspect-ratio: 5/9) and (orientation:portrait){
+html[data-mode="print"] body #cardui{bottom:calc(50vh - 70vw - 58px)}
+html[data-mode="live"] body #cardui{bottom:max(env(safe-area-inset-bottom),calc(50vh - 77vw - 58px))}
+}

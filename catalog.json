@@ -16,7 +16,8 @@
       }
     },
     "互动模型与建筑影片": {
-      "主入口": "storybook-architecture-film"
+      "主入口": "storybook-architecture-film",
+      "地标立体明信片": "openhouse-landmark-card"
     }
   },
   "产品视频": {

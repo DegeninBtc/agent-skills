@@ -35,6 +35,10 @@
 
 适合从外部观察整栋建筑，旋转、剖开、分层拆解，或导出带原创配乐的昼夜展示片。希望从门口走入室内时选上面的户型漫游。
 
+[OpenHouse 地标立体卡](skills/openhouse-landmark-card/SKILL.md) · `$openhouse-landmark-card`
+
+将地标做成可以从纸面立起的互动明信片，支持昼夜切换、局部特写与竖屏视频。包含[深圳春笋示例](skills/openhouse-landmark-card/examples/shenzhen/README.md)和[保留原画面的音轨替换脚本](skills/openhouse-landmark-card/scripts/replace_audio.py)。
+
 ## 2 · 产品视频
 
 [产品发布片导演](skills/launch-film-director/SKILL.md) · `$launch-film-director`

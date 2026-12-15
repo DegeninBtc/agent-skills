@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenHouse Landmark Card"
+  short_description: "Build interactive landmark cards and videos"
+  default_prompt: "Use $openhouse-landmark-card to turn a landmark into an interactive pop-up postcard and short video."

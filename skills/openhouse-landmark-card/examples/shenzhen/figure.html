@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d7e5df">
+<title>春笋 · 深圳湾</title>
+</head>
+<body>
+<script src="core.js"></script>
+<script>
+/* PLAZA */
+const towerDrawing = (() => {
+  const pi = Math.PI, tau = pi*2, base = 6, height = 392.5, count = 56;
+  // A cubic profile: slight expansion at the foot, a full belly, then a progressively steeper taper.
+  // The ribs are slightly exaggerated for legibility at postcard size.
+  const knots = [
+    [0,30.2,.066],[48,32.7,.038],[108,34,0],[170,33.05,-.033],
+    [227,30.25,-.068],[275,25.85,-.12],[324,18.05,-.195],
+    [354,11.1,-.265],[378,4.65,-.295],[height,0,-.365]
+  ];
+  function radius(z){
+    let i=0;
+    while (i<knots.length-2 && z>knots[i+1][0]) i++;
+    const [a,x,s]=knots[i], [b,y,t]=knots[i+1], h=b-a, k=(z-a)/h;
+    return 1.1*((1+2*k)*(1-k)**2*x + k*(1-k)**2*h*s + (3-2*k)*k*k*y + (k-1)*k*k*h*t);
+  }
+  // p is an angle expressed in bays. An integer index sits on a stainless steel rib.
+  const xyz = (p,z,offset=0) => {
+    const r=radius(z)+offset, a=p*tau/count;
+    return [r*Math.cos(a),r*Math.sin(a),base+z];
+  };
+  const rand = (i,j) => {const u=Math.sin((i+43)*193.73+(j+78)*67.72)*9214.693;return u-Math.floor(u)};
+  const row = (n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+  const xy=p=>f(p[0])+','+f(p[1]);
+  const route=pts=>'M'+pts.map(xy).join('L');
+  const path=(d,c,w=0,k=1)=>d?'<path d="'+d+'" fill="'+(w?'none':c)+'"'+(w?' stroke="'+c+'" stroke-linejoin="round" stroke-linecap="round" style="stroke-width:'+w+'px"':'')+(k<1?' opacity="'+k+'"':'')+'/>':'';
+  const gradient=(id,colors,across=false)=>'<linearGradient id="'+id+'" x1="0" y1="'+(across?0:1)+'" x2="'+(across?1:0)+'" y2="0">'+colors.map(([t,c,o=1])=>'<stop offset="'+t+'" stop-color="'+c+'" stop-opacity="'+o+'"/>').join('')+'</linearGradient>';
+  const edgeFace = (a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  const between=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+  const floors = row(69,i=>16+i*4.5);
+  const heights = [0,5,10,16,25,35,46,...row(25,i=>54+i*10),302,312,324,336,346,355,363,371,378,384,389,height];
+  const lattice = heights.map(z=>row(count,i=>xyz(i,z)));
+  // Full meridian ribbons stay continuous as the camera moves. Test visibility per facet in
+  // the actual projection, which also works part way through the card's affine transformation.
+  return function draw(night){
+    const pt=(i,z,r=0)=>P(...xyz(i,z,r));
+    const screen=lattice.map(r=>r.map(p=>P(...p)));
+    const silhouette=sp(hull(screen.flat()));
+    const ux=pt(0,100), uy=pt(14,100), center=P(0,0,106);
+    const scale=Math.hypot(ux[0]-center[0],uy[0]-center[0])/radius(100);
+    const k=Math.min(3.8,Math.max(.57,scale));
+    const light=night?'#ffecad':'#ffffef', deep=night?'#091f37':'#154053';
+    const mat=night?
+      [[0,'#173651'],[.13,'#122a49'],[.28,'#0d1e39'],[.49,'#125379'],[.65,'#193f68'],[.84,'#185073'],[1,'#08192f']]:
+      [[0,'#376f7c'],[.06,'#527f87'],[.18,'#214761'],[.38,'#296180'],[.52,'#629ca9'],[.65,'#a4d9d8'],[.71,'#eafaf0'],[.83,'#79bcce'],[.98,'#386882'],[1,'#214a63']];
+    let defs=gradient('sea',mat,true)+gradient('air',night?
+      [[0,'#f79348',.4],[.1,'#00082e',.35],[.54,'#134680',.15],[.84,'#79adcc',.1],[1,'#ffd775',.85]]:
+      [[0,'#072e40',.9],[.1,'#0c3961',.38],[.28,'#092c48',.14],[.39,'#ade6db',.14],[.66,'#bff4ff',.14],[.85,'#f5f7e8',.35],[1,'#f6f2df',.56]]);
+    defs+='<clipPath id="skin"><path d="'+silhouette+'"/></clipPath>';
+    const viewA=Math.atan2(CAM_V[1],CAM_V[0]);
+    let glass='',fins='',seams='',landings='',lights=['','','',''], ribs=['','','',''],cuts='',black='', mullion='';
+    // Keep long unbroken vertical lines in the body, with changing reflections across each bay.
+    for(let i=0;i<count;i++){
+      const j=(i+1)%count;
+      const a=(i+.5)*tau/count-viewA;
+      let lo=-1,hi=-1;
+      for(let h=0;h<screen.length-1;h++){
+        if(edgeFace(screen[h][i],screen[h][j],screen[h+1][i])>0){
+          if (lo<0) lo=h;
+          hi=h+1;
+        }
+      }
+      if(lo<0)continue;
+      const vis=screen.slice(lo,hi+1), left=vis.map(r=>r[i]),right=vis.map(r=>r[j]);
+      const v=rand(i,0), spec=Math.cos(a+.4), side=Math.sin(a);
+      const panel=sp([...left,...right.slice().reverse()]);
+      glass+=path(panel,v>.57?'#fffdee':'#062537',0,.025+.15*Math.abs(v-.57)*2);
+      const top=Math.min(heights[hi],312), bottom=Math.max(heights[lo],39);
+      if(top<=bottom) continue;
+      const curve=[bottom,...heights.filter(z=>z>bottom&&z<top),top];
+      const strand=offset=>curve.map(z=>pt(i+offset,z));
+      const l=strand(-.13),r=strand(.13);
+      const band=sp([...l,...r.reverse()]);
+      fins+=path(band,night?(spec>.79?'#6ea4bc':'#38688b'):(side>.16?'#9cc3cd':'#eef5ec'),0,.96);
+      black+=route(l);
+      ribs[spec>.88?2:spec>.48?1:spec>0?0:3]+=route(strand(.044));
+      if(scale>1.5) mullion+=route(strand(.5));
+    }
+    // Draw the visible arc of each storey. The four batches of office lights use a stable
+    // pattern on the curtain wall, so lights turn with the building.
+    for (const [n,z] of floors.entries()){
+      const ring=row(count,i=>pt(i,z));
+      const next=row(count,i=>pt(i,z+3.65));
+      let prev=false,d='';
+      for(let i=0;i<count;i++){
+        const j=(i+1)%count, a=ring[i], b=ring[j];
+        if(edgeFace(a,b,next[i])<=0){prev=false;continue}
+        d+=(prev?'L':'M'+xy(a)+'L')+xy(b);prev=true;
+        const q=rand(i,n), chance=rand(Math.floor(i/3),n+90);
+        if((night && (q>.76||chance>.68)) || (!night&&q>.895)){
+          const u=.12+(q>.9?.05:.24), v=.86;
+          const a1=between(a,next[i],.19), b1=between(b,next[j],.19);
+          lights[night?(chance>.85?0:q>.84?1:chance>.66?2:3):q>.945?0:1]+=sp([between(a1,b1,u),between(a1,b1,v),between(next[i],next[j],v),between(next[i],next[j],u)]);
+        }
+      }
+      if([1,17,35,53,67].includes(n))landings+=d;
+      else seams+=d;
+    }
+    // Triangular glazing and forks where pairs of columns meet. Angular stations continue
+    // over each neighbouring panel and finally collapse into the central cap.
+    const glassTones=night?['#ffbd61','#bd6850','#ffdb88','#823e53','#ffe6a7','#e1874e']:
+        ['#e2f6eb','#8bbdc6','#3c7a95','#274665','#ffedc6','#b1d8d3'];
+    let jewels='', braces='',crossbar='',diag='';
+    function mesh(z1,z2,step,offset,offset2,ratio=1){
+      const N=count/step, fold=step*ratio, dir=Math.sign(z2-z1);
+      for(let i=0;i<N;i++){
+        const u=i*step+offset;
+        const near=offset2+Math.floor((u+step*.49-offset2)/fold)*fold;
+        const a=pt(u,z1), b=pt(u+step,z1), c=pt(near+fold,z2), d=pt(near,z2);
+        const glassTri=(p0,p1,p2,h,alpha)=>{
+          if(dir*edgeFace(p0,p1,p2)<=.001)return;
+          const q=rand(i+Math.floor(z1),h+5),side=Math.cos(u*tau/count-viewA+.52);
+          const j=night?Math.floor(q*6):side>.76?[0,0,1,4,5][Math.floor(5*q)]:[1,2,2,3,5][Math.floor(5*q)];
+          jewels+=path(sp([p0,p1,p2]),glassTones[j],0,alpha*(.58+.42*q));
+        };
+        if(dir*edgeFace(a,b,d)<=0 && dir*edgeFace(a,b,c)<=0)continue;
+        if(ratio===1){
+          // Two offset rings form alternating triangles with no common straight seam.
+          const join=pt(u+step*.5,z2);
+          glassTri(a,b,join,0,.92);
+          glassTri(b,pt(u+step*1.5,z2),join,1,.78);
+          braces+=route([a,join,b]);
+          crossbar+=route([a,b]);
+        }else{
+          const t=offset2+Math.round((u-offset2)/fold)*fold;
+          const t1=offset2+Math.round((u+step-offset2)/fold)*fold;
+          const high=pt(t,z2),high1=pt(t1,z2);
+          glassTri(a,b,high,2,.92);
+          if(t!==t1)glassTri(b,high1,high,3,.8);
+          diag+=route([a,high]);
+          crossbar+=route([a,b]);
+        }
+      }
+    }
+    mesh(40,19,1,0,.5,2);
+    mesh(19,0,2,.5,1.5);
+    mesh(312,338,1,0,.5,2);
+    mesh(338,358,2,.5,1.5);
+    mesh(358,376,2,1.5,2.5,2);
+    mesh(376,385,4,2.5,4.5);
+    mesh(385,height,4,4.5,6.5);
+    // Slanting patches of light caught by the polished skin, behind the structural lines.
+    for(const [z,h,b] of [[282,15,32],[246,4,26],[132,26,-37],[99,7,-35],[212,5,31]]){
+      const pos=(z,x)=>P(...[x*CAM_R[0],x*CAM_R[1],base+z]);
+      cuts+=sp([pos(z,-52),pos(z+b,52),pos(z+b+h,52),pos(z+h,-52)]);
+    }
+    let s='<defs>'+defs+'</defs>'+path(silhouette,'url(#sea)')+'<g clip-path="url(#skin)">';
+    s+=glass+path(silhouette,'url(#air)')+path(cuts,'#e3ffff',0,night?.034:.13);
+    s+=path(landings,night?'#69d6ff':'#133e53',1.42*k,.7)+path(seams,night?'#061933':'#173f52',.54*k,.65);
+    s+=path(mullion,deep,.2*k,.52);
+    for(let i=0;i<lights.length;i++)s+=path(lights[i],(night?['#ffcf7c','#fff3c3','#ee9554','#9ee9ff']:['#f3fdec','#0b2842'])[i],0,night?[.91,.86,.68,.7][i]:.36);
+    s+=fins+path(black,deep,.53*k,.9);
+    for(let j=0;j<4;j++)s+=path(ribs[j],(night?['#81bddb','#a7dbf2','#c8f5ff','#5f9fce']:['#c2e0df','#e9f9f3','#fffbe5','#83aebf'])[j],[.55,.71,.8,.41][j]*k,night?.78:.96);
+    s+=jewels;
+    // Recessed glazed entrance and light from the lobby under the bottom forks.
+    let joints='',doorways='',floorBands='';
+    for(let i=0;i<count;i++){
+      const a=pt(i,0), b=pt(i+1,0), c=pt(i+1,6.45), d=pt(i,6.45);
+      if(edgeFace(a,b,d)<=0)continue;
+      const main=(i+1)%28<4;
+      s+=path(sp([a,b,c,d]),main?(night?'#ffcd6e':'#163d48'):night?'#ae5830':'#326375',0,.95);
+      const q=between(a,b,.5),r=between(d,c,.5);
+      doorways+=route([a,d,c])+route([q,r]);
+      if(main)s+=path(route([between(q,r,.24),between(q,r,.59)]),light,.42*k);
+      for(const z of [6.5,11,15.5,24,28.5,33,37.5,318,324,331,346,356,365]){
+        if(edgeFace(pt(i,z),pt(i+1,z),pt(i,z+1))>0)floorBands+=route([pt(i,z),pt(i+1,z)]);
+      }
+      joints+=route([pt(i,6.4),pt(i,39.8)]);
+    }
+    s+=path(floorBands,deep,.34*k,.62)+path(joints,deep,.25*k,.43)+path(doorways,night?'#582c23':'#bbd0c7',.3*k,.87);
+    s+=path(crossbar,deep,.51*k,.65)+path(diag+braces,deep,1.62*k,.87);
+    s+=path(braces+diag,light,.79*k,.99);
+    const edge=night?'#83cee7':'#103842';
+    s+='</g>'+path(silhouette,edge,1.04*k,.94);
+    // A folded, cantilevered glazed canopy over the two main entrances.
+    for (const start of [-1.5,26.5]){
+      const canopy=[];
+      for(let i=0;i<5;i++){
+        const a=start+i,b=a+1;
+        if(Math.cos((a+.5)*tau/count-viewA)<.12) continue;
+        const l=pt(a,7.6),r=pt(b,7.6),p=pt(a,7.1,9),t=pt(b,7.1,9),v=pt(a+.5,8.75,10);
+        canopy.push(path(sp([l,p,v,r]),night?'#dfaa67':'#95bdc1'),path(sp([r,v,t]),night?'#fff5ae':'#fdf9ed'),path(route([l,p,v,t,r]),deep,.63*k));
+      }
+      s+=canopy.join('');
+    }
+    return s;
+  };
+})();
+
+function scene(st){
+  return makePlaza(st.night,towerDrawing(st.night));
+}
+const ui=mountFigure({
+  fig:'01',title:'春笋 · 深圳湾 | 中国华润大厦',turn:'full',
+  size:[224,224,398.5],center:[0,0],palette:'mint',
+  state:{night:false},params:(st,q)=>{st.night=q.get('night')==='1'},
+  scene,readout:st=>st.night?'深圳湾夜景':'深圳湾日景'
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "title":"春笋",
+  "place":"中国华润大厦",
+  "text":"China Resources Tower",
+  "series":"深圳建筑图志",
+  "no":1,
+  "paper":"#fff9e9",
+  "ink":"#123e44",
+  "accent":"#236b69",
+  "edge":"#175756",
+  "bg":"#d7e5df",
+  "view":[8,17],
+  "foot":[-112,-112,112,112],
+  "fixFoot":true,
+  "h":398.5,
+  "print":0.936,
+  "swing":25,
+  "printPitch":80,
+  "shadow":0.17
+}
