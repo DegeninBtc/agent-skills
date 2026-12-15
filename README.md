@@ -47,6 +47,12 @@
 
 选择推理强度、控制输入规模、定义长任务的停止条件。用[离线计算器](skills/codex-task-budget/scripts/compare_costs.py)比较单次费用和每个通过验收的任务成本。
 
+## 4 · 媒体下载
+
+[抖音视频与图文下载](skills/douyin-download/SKILL.md) · `$douyin-download`
+
+从抖音分享短链批量下载视频和图文，核验视频时长与分辨率，并记录作品元数据和下载状态。
+
 ---
 
 ## 使用与维护
