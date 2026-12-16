@@ -1,0 +1,85 @@
+# 技能速查 · Skill guide
+
+[首页 · Home](README.md) · [漫游 · Tours](#tours) · [建筑 · Architecture](#architecture) · [视频 · Video](#video) · [写作 · Writing](#writing) · [开发 · Development](#development) · [JSON](catalog.json)
+
+**用法**　点击第一列查看工作流。安装时复制完整的 `skills/<技能名>/` 文件夹。使用时把第一列的调用名放在中文或英文示例前，附上对应素材。
+
+**How to use**　Open a skill in the first column and copy its entire `skills/<name>/` folder into your agent’s skills directory. Start your request with the listed `$name`, add a prompt in either language, and attach the source material.
+
+渲染、下载和剪辑所需的工具见各技能的 `SKILL.md`。也可以只要分镜、提示词或草稿。
+
+Check each `SKILL.md` for rendering, download, or editing tools. You can also ask for just a storyboard, a prompt, or a draft.
+
+> `$windhouse-3d-tour` 把这张户型图做成可在手机上自由走动的离线网页。
+>
+> `$windhouse-3d-tour` Turn this floor plan into an offline tour I can explore on my phone.
+
+<a id="tours"></a>
+
+## 户型漫游 · Floor plan tours
+
+自由走动选互动网页，固定路线选视频。已有剪辑只需校准地图时，直接用最后一项。
+
+Choose a web tour for free movement or a video for a fixed route. For a finished cut with a drifting map, go straight to the last row.
+
+| 调用名 · Skill | 中文示例 | English prompt |
+| --- | --- | --- |
+| [`$floorplan-3d-walkthrough`](skills/floorplan-3d-walkthrough/SKILL.md) | **全屋漫游**　先标清中文房名，再沿实际门洞拍一段 20 秒漫游，右下角高亮当前房间。 | **Guided walkthrough** — Label the rooms in Chinese, then make a 20-second tour through the actual doorways. Highlight the current room in the bottom-right map. |
+| [`$windhouse-3d-tour`](skills/windhouse-3d-tour/SKILL.md) | **互动看房**　做一套暖木色的家，让我用手机摇杆从玄关走到阳台，途中能切换昼夜。 | **Interactive home** — Build a warm wood interior. Let me walk from the entry to the balcony with a mobile joystick and switch between day and night. |
+| [`$anime-floorplan-walkthrough`](skills/anime-floorplan-walkthrough/SKILL.md) | **日系手绘**　让白纸上的平面图折成一间屋子，再推门走进洒满阳光的手绘客厅。 | **Hand-drawn tour** — Fold the paper plan into a house, then open the door into a sunlit living room in a Japanese animation style. |
+| [`$lego-floorplan-stopmotion`](skills/lego-floorplan-stopmotion/SKILL.md) | **积木定格**　在绿色底板上逐块拼起这套房子。每块落下时加一声咔哒，再切入微距漫游。 | **Brick stop motion** — Assemble the house brick by brick on a green baseplate. Sync a click to each placement, then cut to a macro tour. |
+| [`$floorplan-creative-styles`](skills/floorplan-creative-styles/SKILL.md) | **风格对比**　用同一张图和同一条路线做宋韵青绿、毛毡刺绣两版，镜头都在窗边停两秒。 | **Style comparison** — Use the same plan and route for two versions, one in Song dynasty blue-green landscape style and one in embroidered felt. Pause by the window for two seconds in both. |
+| [`$floorplan-precision-minimap-video`](skills/floorplan-precision-minimap-video/SKILL.md) | **小地图校准**　沿用这条成片。镜头跨过卧室门槛的那一帧再切换高亮，并校准朝向。 | **Minimap correction** — Keep this cut. Switch the highlight on the frame where the camera crosses the bedroom threshold and correct the viewing direction. |
+
+[在线漫游 · Live tour](https://degeninbtc.github.io/windhouse/) · [七种预设 · Seven styles](skills/floorplan-creative-styles/references/style-presets.md)
+
+<a id="architecture"></a>
+
+## 建筑与室内展示 · Architecture and interiors
+
+| 调用名 · Skill | 中文示例 | English prompt |
+| --- | --- | --- |
+| [`$isometric-interior-comic-board`](skills/isometric-interior-comic-board/SKILL.md) | **室内图版**　把书房实景和轴测漫画剖面排在同一页，用中英文标注桌宽和通道净宽。 | **Interior board** — Pair a realistic study view with an isometric comic cutaway on one sheet. Label the desk width and clear aisle width in Chinese and English. |
+| [`$cad-plan-to-build-film`](skills/cad-plan-to-build-film/SKILL.md) | **平面图起模**　从这份 DXF 的墙线升起白模，逐步加上材质，最后让镜头沿中庭进入客厅。 | **From CAD to a finished building** — Raise an untextured model from the DXF wall lines, add materials in stages, then move through the courtyard into the living room. |
+| [`$elevation-to-street-film`](skills/elevation-to-street-film/SKILL.md) | **立面变街景**　让咖啡店立面图过渡到写实街景。保持门窗对齐，镜头停在橱窗前。 | **Street reveal** — Transition from the café elevation to a realistic street view. Keep the doors and windows aligned and stop at the storefront window. |
+| [`$storybook-architecture-film`](skills/storybook-architecture-film/SKILL.md) | **建筑绘本**　把钟楼做成可旋转的水彩模型，再导出 30 秒配乐短片，展示剖面与灯光亮起的过程。 | **Architectural storybook** — Make a rotatable watercolor model of the clock tower. Export a 30-second film with music, a cutaway, and the lights coming on. |
+| [`$openhouse-landmark-card`](skills/openhouse-landmark-card/SKILL.md) | **立体明信片**　让地标从纸面立起，点按切换夜景，再点一下折回卡片。 | **Pop-up postcard** — Make the landmark rise from the page. Let me tap to see it at night and tap again to fold it flat. |
+
+[DXF 图层要求 · DXF layers](skills/cad-plan-to-build-film/references/cad-input.md) · [深圳春笋 · Shenzhen example](skills/openhouse-landmark-card/examples/shenzhen/README.md)
+
+<a id="video"></a>
+
+## 视频制作与素材 · Video and media
+
+| 调用名 · Skill | 中文示例 | English prompt |
+| --- | --- | --- |
+| [`$launch-film-director`](skills/launch-film-director/SKILL.md) | **产品演示**　把录屏剪成 30 秒发布片。保留点击到结果出现的完整过程，列出卡顿的时间码。 | **Product demo** — Cut this screen recording into a 30-second launch film. Show the entire sequence from click to result and flag any stutters by timecode. |
+| [`$ai-realistic-video-remake`](skills/ai-realistic-video-remake/SKILL.md) | **原片换景**　用这张背景图替换口播的背景，保留原声和表情。先导出三秒试片，检查发丝边缘。 | **Background replacement** — Replace the background in this talking-head clip with the supplied image. Keep the voice and expressions. Export a three-second test to check the hair edges. |
+| [`$douyin-download`](skills/douyin-download/SKILL.md) | **抖音归档**　按这份短链清单保存视频和图文，核验视频分辨率，在清单里标出失败项。 | **Douyin archive** — Save the videos and photo posts from these share links. Verify video resolution and flag failed items in the manifest. |
+
+下载脚本会将抖音短链发送至第三方服务 `api.bugpk.com`。
+
+The downloader sends Douyin share links to a third-party service, `api.bugpk.com`.
+
+<a id="writing"></a>
+
+## X 内容创作 · Writing for X
+
+下列两项都起草中文内容。英文示例也指定了输出语言。
+
+Both skills draft posts in Chinese, including when you use the English prompts.
+
+| 调用名 · Skill | 中文示例 | English prompt |
+| --- | --- | --- |
+| [`$x-video-repost-commentary`](skills/x-video-repost-commentary/SKILL.md) | **视频解读**　根据这个演示视频写中文主帖和首条评论。解释画面里最有用的一步，保留原视频链接。 | **Video commentary** — Draft a Chinese post and first reply about this demo. Explain the most useful step shown on screen and keep the original video link. |
+| [`$x-rainy-viral-copy`](skills/x-rainy-viral-copy/SKILL.md) | **兴雨风格短帖**　根据这张 AI 产品更新截图写三条中文短帖，分别从价格、使用场景和意外变化切入。 | **Rainy-style short posts** — Write three short Chinese posts about this AI product update screenshot. Cover price, a use case, and a surprising change, one angle per post. |
+
+<a id="development"></a>
+
+## 开发与任务管理 · Development and planning
+
+| 调用名 · Skill | 中文示例 | English prompt |
+| --- | --- | --- |
+| [`$codex-task-budget`](skills/codex-task-budget/SKILL.md) | **任务预算**　根据这两轮迁移的用量、费率和通过数，比较每次通过验收的成本，给出下一轮的停止条件。 | **Task budget** — Use the usage figures, rates, and pass counts from these two migration runs to compare cost per accepted task. Set a stopping rule for the next run. |
+
+[返回首页 · Back to README](README.md)

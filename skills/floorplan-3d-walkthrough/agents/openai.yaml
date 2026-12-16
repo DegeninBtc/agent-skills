@@ -1,0 +1,4 @@
+interface:
+  display_name: "户型图转 3D 全屋漫游"
+  short_description: "核对房间和门洞，制作带中文标注图与房间高亮的全屋漫游视频"
+  default_prompt: "用 $floorplan-3d-walkthrough 先标清这张户型图的房间和通道，再做 20 秒全屋漫游，在右下角高亮当前房间。"

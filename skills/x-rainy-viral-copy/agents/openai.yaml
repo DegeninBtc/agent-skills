@@ -1,0 +1,4 @@
+interface:
+  display_name: "X 兴雨风格短帖"
+  short_description: "从一条科技新闻、截图或观察出发，起草不同角度的简体中文短帖"
+  default_prompt: "用 $x-rainy-viral-copy 把这条 AI 新闻写成三条不同角度的中文 X 短帖，只交付草稿。"

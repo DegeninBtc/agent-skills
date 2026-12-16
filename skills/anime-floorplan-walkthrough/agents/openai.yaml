@@ -1,0 +1,4 @@
+interface:
+  display_name: "日系手绘户型漫游"
+  short_description: "让纸面户型折成房间，沿真实门洞走进暖阳下的手绘室内"
+  default_prompt: "用 $anime-floorplan-walkthrough 把这张户型图做成约 20 秒的日系手绘漫游，从纸面折起开始，沿真实门洞走进客厅。"

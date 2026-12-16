@@ -1,7 +1,8 @@
 ---
 name: x-rainy-viral-copy
 description: >-
-  学习并复用 @YxzRainy（兴雨）的 X（Twitter）爆款内容模式与短帖话术体系（2,300+ 条主贴实证，单条最高 341 万曝光，中位字数 81 字，90 天爆 1 万美金创作者收益）。专攻简中 AI/科技圈的高互动短帖、毒舌神反转段子、痛点狙击、热点多角度连击与配图一句话配文。当用户要求"按兴雨风格写推文""写一条高互动 X 短帖""把这条 AI 新闻改成毒舌反转推文""按 @YxzRainy 模式做一组热点连击推文""给这张截图/梗图配一句 X 爆款文案"时触发。
+  用户要用兴雨（@YxzRainy）风格写 X（Twitter）简中短帖、把 AI 或科技新闻改成反转段子、从多个角度写同一热点，或给截图和梗图配一句话时使用。以短文本或单图配文为主，视频嵌入解读另有专用流程。
+  Draft short Chinese X posts or one-line captions from tech news, opinions, screenshots or memes.
 ---
 
 # X 高互动短帖与话术创作（兴雨 @YxzRainy 实战法）

@@ -1,0 +1,4 @@
+interface:
+  display_name: "立面图转写实建筑短片"
+  short_description: "让标注立面图过渡为同一构图的写实街景，再把镜头推向入口"
+  default_prompt: "用 $elevation-to-street-film 把这张店铺正立面图做成写实街景短片，保持门窗和招牌对齐，最后停在入口。"

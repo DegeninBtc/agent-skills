@@ -1,0 +1,4 @@
+interface:
+  display_name: "积木定格户型漫游"
+  short_description: "把户型逐块拼成微缩屋，制作带微距镜头和同步拼搭声的定格漫游"
+  default_prompt: "用 $lego-floorplan-stopmotion 把这张户型图做成积木定格漫游，从绿色底板开始拼搭，配上同步的咔哒声。"
