@@ -18,6 +18,7 @@
     "互动模型与建筑影片": {
       "主入口": "storybook-architecture-film",
       "CAD 图纸起模与建筑漫游": "cad-plan-to-build-film",
+      "立面图转写实建筑短片": "elevation-to-street-film",
       "地标立体明信片": "openhouse-landmark-card"
     }
   },

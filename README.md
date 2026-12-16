@@ -39,6 +39,10 @@
 
 从纸面平面图开始，沿墙线起模、分批封顶，再从白模过渡到带材质的成屋，沿中庭或真实门洞进入室内。可用 Blender 和 FFmpeg 从[示例 DXF](skills/cad-plan-to-build-film/assets/courtyard-house.dxf)生成可编辑工程和 MP4。[换图与图层要求](skills/cad-plan-to-build-film/references/cad-input.md) · [分镜与渲染命令](skills/cad-plan-to-build-film/references/production.md)
 
+[立面图转写实建筑短片](skills/elevation-to-street-film/SKILL.md) · `$elevation-to-street-film`
+
+将带标注的建筑立面图同构图转成写实街景，推进至入口或橱窗，可切到室内活动。[咖啡店样片拆解](skills/elevation-to-street-film/references/reference-breakdown.md) · [换图制作与提示词](skills/elevation-to-street-film/references/production.md)
+
 [OpenHouse 地标立体卡](skills/openhouse-landmark-card/SKILL.md) · `$openhouse-landmark-card`
 
 将地标做成可以从纸面立起的互动明信片，支持昼夜切换、局部特写与竖屏视频。包含[深圳春笋示例](skills/openhouse-landmark-card/examples/shenzhen/README.md)和[保留原画面的音轨替换脚本](skills/openhouse-landmark-card/scripts/replace_audio.py)。
