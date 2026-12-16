@@ -1,0 +1,4 @@
+interface:
+  display_name: "CAD 图纸起模与建筑漫游"
+  short_description: "把建筑平面图做成从纸面白模到带材质成屋的连续漫游视频"
+  default_prompt: "用 $cad-plan-to-build-film 把这张 CAD 做成从图纸起模到成屋漫游的视频。"

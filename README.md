@@ -35,6 +35,10 @@
 
 适合从外部观察整栋建筑，旋转、剖开、分层拆解，或导出带原创配乐的昼夜展示片。希望从门口走入室内时选上面的户型漫游。
 
+[CAD 图纸起模与建筑漫游](skills/cad-plan-to-build-film/SKILL.md) · `$cad-plan-to-build-film`
+
+从纸面平面图开始，沿墙线起模、分批封顶，再从白模过渡到带材质的成屋，沿中庭或真实门洞进入室内。可用 Blender 和 FFmpeg 从[示例 DXF](skills/cad-plan-to-build-film/assets/courtyard-house.dxf)生成可编辑工程和 MP4。[换图与图层要求](skills/cad-plan-to-build-film/references/cad-input.md) · [分镜与渲染命令](skills/cad-plan-to-build-film/references/production.md)
+
 [OpenHouse 地标立体卡](skills/openhouse-landmark-card/SKILL.md) · `$openhouse-landmark-card`
 
 将地标做成可以从纸面立起的互动明信片，支持昼夜切换、局部特写与竖屏视频。包含[深圳春笋示例](skills/openhouse-landmark-card/examples/shenzhen/README.md)和[保留原画面的音轨替换脚本](skills/openhouse-landmark-card/scripts/replace_audio.py)。
