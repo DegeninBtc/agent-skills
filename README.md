@@ -63,6 +63,12 @@
 
 用已有视频保留主角的动作、口型、对白和反应，按角色参考图重绘面容，替换写实环境并重排字幕。可只换景或只改人物，支持先导出局部试片。[安装与运行](skills/ai-realistic-video-remake/references/run.md) · [镜头与表演](skills/ai-realistic-video-remake/references/direction.md)
 
+## 6 · 社媒内容创作
+
+[X 视频转发深度解读](skills/x-video-repost-commentary/SKILL.md) · `$x-video-repost-commentary`
+
+复制他人 X 视频链接嵌入主帖并撰写高互动中文二创解读，提炼自 `@cfenghub` 430 条实战推文。涵盖 6 大解读流派、五段式黄金骨架、零外链/零 Hashtag 算法红线与评论区自续帖。[技巧库与模板](skills/x-video-repost-commentary/references/patterns-and-templates.md) · [高曝范文库](skills/x-video-repost-commentary/references/examples-archive.md)
+
 ---
 
 ## 使用与维护

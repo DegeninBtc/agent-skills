@@ -39,5 +39,10 @@
     "AI 写实视频重制": {
       "主入口": "ai-realistic-video-remake"
     }
+  },
+  "社媒内容创作": {
+    "X 视频转发深度解读": {
+      "主入口": "x-video-repost-commentary"
+    }
   }
 }
