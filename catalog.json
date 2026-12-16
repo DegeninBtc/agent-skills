@@ -44,6 +44,9 @@
   "社媒内容创作": {
     "X 视频转发深度解读": {
       "主入口": "x-video-repost-commentary"
+    },
+    "X 兴雨爆款短帖话术": {
+      "主入口": "x-rainy-viral-copy"
     }
   }
 }

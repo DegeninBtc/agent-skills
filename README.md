@@ -73,6 +73,10 @@
 
 复制他人 X 视频链接嵌入主帖并撰写高互动中文二创解读，提炼自 `@cfenghub` 430 条实战推文。涵盖 6 大解读流派、五段式黄金骨架、零外链/零 Hashtag 算法红线与评论区自续帖。[技巧库与模板](skills/x-video-repost-commentary/references/patterns-and-templates.md) · [高曝范文库](skills/x-video-repost-commentary/references/examples-archive.md)
 
+[X 兴雨爆款短帖话术](skills/x-rainy-viral-copy/SKILL.md) · `$x-rainy-viral-copy`
+
+学习并复用 `@YxzRainy`（兴雨）的简中 AI/科技圈 X 高互动短帖模式（2,300+ 条主贴实证，中位 81 字，单条最高 341 万曝光）。涵盖 8 大爆款话术公式、热点「一鱼五吃」连击矩阵、省略号/Emoji 语言指纹与防封自检。[话术公式与模板](skills/x-rainy-viral-copy/references/rhetoric-formulas.md) · [高曝原文库](skills/x-rainy-viral-copy/references/viral-examples.md)
+
 ---
 
 ## 使用与维护
