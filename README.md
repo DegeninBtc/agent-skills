@@ -1,91 +1,60 @@
-# 技能库
+# Agent Skills · 技能库
 
-按交付物选择主技能。做户型漫游时，可先选自由行走的互动网页或按镜头播放的视频。每个技能都能单独使用。
+[中英对照与调用示例 · Bilingual guide](SKILLS.md) · [分层目录 JSON](catalog.json) · [安装与维护](#安装与维护)
 
-## 1 · 建筑与室内
+[户型漫游](#户型漫游) · [建筑与室内展示](#建筑与室内展示) · [视频制作与素材](#视频制作与素材) · [X 内容创作](#x-内容创作) · [开发与任务管理](#开发与任务管理)
 
-### 设计图版
+## 户型漫游
 
-[室内实景与轴测漫画](skills/isometric-interior-comic-board/SKILL.md) · `$isometric-interior-comic-board`
+**拿到一张户型图，先决定谁来控制镜头。** 观众自己走，选[互动漫游](skills/windhouse-3d-tour/SKILL.md)。由你安排参观路线，选[全屋漫游视频](skills/floorplan-3d-walkthrough/SKILL.md)。视频已经剪好，房间高亮却慢了一拍，直接用[精准小地图](skills/floorplan-precision-minimap-video/SKILL.md)。
 
-同一间房，左上看实景，下面看剖面和动线。适合室内设计图、系列工作空间及[中英文出图提示词](skills/isometric-interior-comic-board/references/prompts.md)。
-
-### 户型漫游
-
-| 角色 | 何时选用 | Skill |
+| 想做什么 | 选择技能 | 关键区别 |
 | --- | --- | --- |
-| 通用入口 | 普通装修、高清户型标注，或从平面图按真实门洞逛完整套房 | [户型图转 3D 全屋漫游](skills/floorplan-3d-walkthrough/SKILL.md) |
-| 互动网页 | 从户型图走进房间、键盘或手机自由漫步、切换昼夜、导出离线 HTML 和 MP4，或发布 GitHub Pages | [风住的家 · 3D 互动漫游](skills/windhouse-3d-tour/SKILL.md) |
-| 风格专项 | 日系手绘、纸面折起后进入暖阳房间 | [手绘动漫漫游](skills/anime-floorplan-walkthrough/SKILL.md) |
-| 风格专项 | 绿色凸点底板、积木拼搭、微距定格和咔哒声 | [乐高微缩漫游](skills/lego-floorplan-stopmotion/SKILL.md) |
-| 风格专项 | 七种预设、真人步行环顾，或多张 CAD 轮换创作 | [七种风格的户型漫游](skills/floorplan-creative-styles/SKILL.md) |
-| 可选合成 | 同步房间高亮、定位点和朝向，或单独修复现有视频的地图错位 | [精准小地图](skills/floorplan-precision-minimap-video/SKILL.md) |
+| 从入户门走遍全屋 | [全屋漫游视频](skills/floorplan-3d-walkthrough/SKILL.md) | 约 20 秒，按实际门洞走，可先清理中文房间标注，附随行小地图。 |
+| 让观众自己看房 | [风住的家 · 3D 互动漫游](skills/windhouse-3d-tour/SKILL.md) | 键盘或手机摇杆，支持昼夜切换、离线 HTML、MP4 和 GitHub Pages。 |
+| 从纸上走进手绘的家 | [日系手绘漫游](skills/anime-floorplan-walkthrough/SKILL.md) | 白纸线稿折起，镜头进入暖阳下的房间。 |
+| 逐块拼起微缩屋 | [乐高式积木定格](skills/lego-floorplan-stopmotion/SKILL.md) | 绿色底板、微距镜头、同步拼搭声。 |
+| 同户型换画风，或轮换多张 CAD | [七种风格漫游](skills/floorplan-creative-styles/SKILL.md) | 保留墙体、门窗和路线，按预设换材质、光线和声音。 |
+| 给成片补地图或修正错位 | [精准小地图](skills/floorplan-precision-minimap-video/SKILL.md) | 以实际过门帧校准房间高亮、定位点和视角方向。可单独使用。 |
 
-**[风住的家](skills/windhouse-3d-tour/SKILL.md)**　附上户型图后可直接说“用 `$windhouse-3d-tour` 做一套暖木手绘风的家，从图纸上色开始，带我走进去。” [看互动案例](https://degeninbtc.github.io/windhouse/) · [查看可编辑样例](skills/windhouse-3d-tour/assets/example.json)
+**先试一个案例**　[在线走一圈](https://degeninbtc.github.io/windhouse/) · [查看户型数据](skills/windhouse-3d-tour/assets/example.json) · [构建与交付](skills/windhouse-3d-tour/references/delivery.md)
 
-**[七种预设](skills/floorplan-creative-styles/references/style-presets.md)** 共用同一个入口 `$floorplan-creative-styles`。可选赛博朋克雨夜、糖果胶片、宋韵青绿雨雾、80 年代复古胶片、毛毡刺绣、折纸立体书和光追体素。
+> 用 `$windhouse-3d-tour` 把这张户型图做成离线网页。从玄关走到阳台，保留原图门洞，让我在手机上切换昼夜。
 
-- **同户型做两种风格**　指定同一张图，保留墙体、门窗与相机路线，只换材质和声音。
-- **宋韵＋精确定位**　先用 `$floorplan-creative-styles` 做干净的步行画面，再用 `$floorplan-precision-minimap-video` 按实际过门帧校准朱砂印框。
-- **只修小地图**　直接使用定位技能，沿用现有剪辑，无需重做房间和镜头。
+**同一路线做两个版本**　先用 `$floorplan-creative-styles` 固定机位和路线，分别套用宋韵青绿和毛毡刺绣。等剪辑定稿，再用 `$floorplan-precision-minimap-video` 对齐过门帧。[七种预设](skills/floorplan-creative-styles/references/style-presets.md)还包括赛博朋克雨夜、糖果胶片、80 年代复古胶片、折纸立体书和光追体素。
 
-### 互动模型与建筑影片
+## 建筑与室内展示
 
-[水彩建筑绘本与展示片](skills/storybook-architecture-film/SKILL.md) · `$storybook-architecture-film`
+| 手头的材料 | 选择技能 | 交付物与参考 |
+| --- | --- | --- |
+| 一间房的照片或设计说明 | [实景与轴测漫画图版](skills/isometric-interior-comic-board/SKILL.md) | 同页对照实景与剖面，标尺寸和动线。[中英文提示词](skills/isometric-interior-comic-board/references/prompts.md) |
+| CAD 平面图 | [图纸起模与建筑漫游](skills/cad-plan-to-build-film/SKILL.md) | 从墙线起白模，贴材质后进入成屋。[示例 DXF](skills/cad-plan-to-build-film/assets/courtyard-house.dxf) · [图层要求](skills/cad-plan-to-build-film/references/cad-input.md) · [渲染命令](skills/cad-plan-to-build-film/references/production.md) |
+| 店铺或建筑正立面图 | [立面图转写实街景](skills/elevation-to-street-film/SKILL.md) | 同一构图从标注图过渡到实景，推近入口。[咖啡店样片拆解](skills/elevation-to-street-film/references/reference-breakdown.md) · [制作提示词](skills/elevation-to-street-film/references/production.md) |
+| 建筑照片、草图或构想 | [水彩建筑绘本与展示片](skills/storybook-architecture-film/SKILL.md) | 旋转、剖开、分层拆解整栋建筑，或导出带配乐的[昼夜展示片](skills/storybook-architecture-film/references/film.md)。 |
+| 地标照片或模型 | [OpenHouse 地标立体卡](skills/openhouse-landmark-card/SKILL.md) | 互动明信片从纸面立起，可导出竖屏短片。[深圳春笋示例](skills/openhouse-landmark-card/examples/shenzhen/README.md) · [替换音轨](skills/openhouse-landmark-card/scripts/replace_audio.py) |
 
-适合从外部观察整栋建筑，旋转、剖开、分层拆解，或导出带原创配乐的昼夜展示片。希望从门口走入室内时选上面的户型漫游。
+## 视频制作与素材
 
-[CAD 图纸起模与建筑漫游](skills/cad-plan-to-build-film/SKILL.md) · `$cad-plan-to-build-film`
+| 任务 | 选择技能 | 从哪里开始 |
+| --- | --- | --- |
+| 把录屏剪成产品演示 | [产品发布片导演](skills/launch-film-director/SKILL.md) | 选出能看清操作与结果的镜头，按时间码检查转场和节奏。[局部卡顿检测](skills/launch-film-director/scripts/check_cadence.py) |
+| 保留原片表演，替换人物或环境 | [AI 写实视频重制](skills/ai-realistic-video-remake/SKILL.md) | 用获准使用的素材先做单人短试片，检查口型、对白和遮挡。[安装与运行](skills/ai-realistic-video-remake/references/run.md) · [镜头与表演](skills/ai-realistic-video-remake/references/direction.md) |
+| 按分享短链归档作品 | [抖音视频与图文下载](skills/douyin-download/SKILL.md) | [下载脚本](skills/douyin-download/scripts/download_douyin.py)会将短链交给第三方解析，核验视频并把结果写入 `manifest.json`。 |
 
-从纸面平面图开始，沿墙线起模、分批封顶，再从白模过渡到带材质的成屋，沿中庭或真实门洞进入室内。可用 Blender 和 FFmpeg 从[示例 DXF](skills/cad-plan-to-build-film/assets/courtyard-house.dxf)生成可编辑工程和 MP4。[换图与图层要求](skills/cad-plan-to-build-film/references/cad-input.md) · [分镜与渲染命令](skills/cad-plan-to-build-film/references/production.md)
+## X 内容创作
 
-[立面图转写实建筑短片](skills/elevation-to-street-film/SKILL.md) · `$elevation-to-street-film`
+| 想写什么 | 选择技能 | 参考 |
+| --- | --- | --- |
+| 围绕一段视频解释技术或产品亮点 | [视频转发解读](skills/x-video-repost-commentary/SKILL.md) | 根据演示中可见的操作和结果写中文主帖与首条评论。[六种解读模板](skills/x-video-repost-commentary/references/patterns-and-templates.md) · [范文](skills/x-video-repost-commentary/references/examples-archive.md) |
+| 把新闻、截图或观点写成短帖 | [兴雨风格短帖](skills/x-rainy-viral-copy/SKILL.md) | 围绕同一事件尝试不同切入点，或为单图写一句配文。[八种话术模板](skills/x-rainy-viral-copy/references/rhetoric-formulas.md) · [原文示例](skills/x-rainy-viral-copy/references/viral-examples.md) |
 
-将带标注的建筑立面图同构图转成写实街景，推进至入口或橱窗，可切到室内活动。[咖啡店样片拆解](skills/elevation-to-street-film/references/reference-breakdown.md) · [换图制作与提示词](skills/elevation-to-street-film/references/production.md)
+## 开发与任务管理
 
-[OpenHouse 地标立体卡](skills/openhouse-landmark-card/SKILL.md) · `$openhouse-landmark-card`
+[Codex 任务预算与验收](skills/codex-task-budget/SKILL.md)适合在长任务开始前选推理强度、缩减输入、约定停止条件。用[离线计算器](skills/codex-task-budget/scripts/compare_costs.py)和自己的费率，比较单次调用成本与完成一次合格交付的成本。
 
-将地标做成可以从纸面立起的互动明信片，支持昼夜切换、局部特写与竖屏视频。包含[深圳春笋示例](skills/openhouse-landmark-card/examples/shenzhen/README.md)和[保留原画面的音轨替换脚本](skills/openhouse-landmark-card/scripts/replace_audio.py)。
+## 安装与维护
 
-## 2 · 产品视频
-
-[产品发布片导演](skills/launch-film-director/SKILL.md) · `$launch-film-director`
-
-将录屏和产品操作串成演示，处理镜头衔接、配乐和声画节奏。可用 [FFmpeg 局部检测脚本](skills/launch-film-director/scripts/check_cadence.py) 定位疑似卡顿。
-
-## 3 · 开发与任务管理
-
-[Codex 任务预算与验收](skills/codex-task-budget/SKILL.md) · `$codex-task-budget`
-
-选择推理强度、控制输入规模、定义长任务的停止条件。用[离线计算器](skills/codex-task-budget/scripts/compare_costs.py)比较单次费用和每个通过验收的任务成本。
-
-## 4 · 媒体下载
-
-[抖音视频与图文下载](skills/douyin-download/SKILL.md) · `$douyin-download`
-
-从抖音分享短链批量下载视频和图文，核验视频时长与分辨率，并记录作品元数据和下载状态。
-
-## 5 · 写实视频
-
-[AI 写实视频重制](skills/ai-realistic-video-remake/SKILL.md) · `$ai-realistic-video-remake`
-
-用已有视频保留主角的动作、口型、对白和反应，按角色参考图重绘面容，替换写实环境并重排字幕。可只换景或只改人物，支持先导出局部试片。[安装与运行](skills/ai-realistic-video-remake/references/run.md) · [镜头与表演](skills/ai-realistic-video-remake/references/direction.md)
-
-## 6 · 社媒内容创作
-
-[X 视频转发深度解读](skills/x-video-repost-commentary/SKILL.md) · `$x-video-repost-commentary`
-
-复制他人 X 视频链接嵌入主帖并撰写高互动中文二创解读，提炼自 `@cfenghub` 430 条实战推文。涵盖 6 大解读流派、五段式黄金骨架、零外链/零 Hashtag 算法红线与评论区自续帖。[技巧库与模板](skills/x-video-repost-commentary/references/patterns-and-templates.md) · [高曝范文库](skills/x-video-repost-commentary/references/examples-archive.md)
-
-[X 兴雨爆款短帖话术](skills/x-rainy-viral-copy/SKILL.md) · `$x-rainy-viral-copy`
-
-学习并复用 `@YxzRainy`（兴雨）的简中 AI/科技圈 X 高互动短帖模式（2,300+ 条主贴实证，中位 81 字，单条最高 341 万曝光）。涵盖 8 大爆款话术公式、热点「一鱼五吃」连击矩阵、省略号/Emoji 语言指纹与防封自检。[话术公式与模板](skills/x-rainy-viral-copy/references/rhetoric-formulas.md) · [高曝原文库](skills/x-rainy-viral-copy/references/viral-examples.md)
-
----
-
-## 使用与维护
-
-- 打开对应的 `SKILL.md` 阅读流程。安装或复制时取完整的 `skills/<技能名>/` 目录，连同其中的提示词、脚本和素材。安装后可用 `$技能名` 明确指定。
-- [分层目录](catalog.json)按领域、交付物和角色组织。主入口、专项、可选合成表示选择关系，不要求依次加载，也不改变宿主的自动调用策略。每个技能保留独立路径。
-- 部分建筑工作流整理自 Gemini。制作成图和视频需要相应的图像、视频续写或三维渲染能力，具体依赖见各技能。只需要分镜或提示词时可直接使用文字流程。
-- 新增技能时，在对应目录写好 `SKILL.md` 的 `name` 和 `description`，同步更新本页与分层目录。同一流程下只改变材质、灯光与声音的变体放入该技能的 `references/`。
+1. 点击技能名查看 `SKILL.md`。将整个 `skills/<技能名>/` 目录复制到宿主的技能目录，保留随附的脚本、素材和参考文件。每个技能可单独安装。
+2. 在支持显式调用的宿主中输入 `$技能名`，附上材料和目标。可从[中英对照表](SKILLS.md)挑选示例。部分建筑流程整理自 Gemini，实际出图、视频续写或三维渲染需要相应工具。只要分镜或提示词时可直接说明。
+3. 新增技能时，保持目录名与 `SKILL.md` 中的 `name` 一致，补齐 `description` 和 `agents/openai.yaml`，同步更新本页、双语示例和 [catalog.json](catalog.json)。同一流程下的材质、灯光和声音变体放在 `references/`。
+4. 在仓库根目录运行 `python3 scripts/check_catalog.py` 检查目录、调用名、双语条目和本地链接。检查工具需要 Python 3 和 PyYAML，可在虚拟环境中运行 `python3 -m pip install PyYAML` 安装依赖。

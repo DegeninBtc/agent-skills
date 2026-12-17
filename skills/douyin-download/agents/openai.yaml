@@ -1,0 +1,4 @@
+interface:
+  display_name: "抖音视频与图文下载"
+  short_description: "按抖音分享短链批量归档视频与图文，核验文件并记录下载状态"
+  default_prompt: "用 $douyin-download 归档这份抖音短链清单中的视频和图文，核验视频尺寸和时长，列出未完成的条目。"

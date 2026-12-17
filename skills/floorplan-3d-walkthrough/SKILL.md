@@ -1,6 +1,8 @@
 ---
 name: floorplan-3d-walkthrough
-description: Turn a 2D architectural floor plan image into a spatially accurate 20-second 3D interior walkthrough video with a synchronized bottom-right room-highlighting minimap, optional clean Chinese-annotated floor plan image, and social media copy for X. Use whenever the user uploads a floor plan or blueprint and asks to generate a 3D home tour video, animate a floor plan into 3D, change interior design styles for a floor plan, annotate room functions clearly, add a live room-tracking minimap, extend a walkthrough to 20 seconds, or draft matching X posts for architectural AI videos.
+description: >-
+  把户型平面图做成按实际门洞行进的 3D 全屋漫游视频，默认约 20 秒。适用于常规装修风格、高清中文房间标注、随镜头高亮的小地图和配套 X 文案。自由行走网页、专项画风和成片地图纠偏各有独立流程。
+  Create a guided home walkthrough from a floor plan, with optional Chinese room labels, a live minimap, video extension and matching X copy.
 ---
 
 # Floorplan 3D Walkthrough

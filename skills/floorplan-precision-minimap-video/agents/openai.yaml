@@ -1,0 +1,4 @@
+interface:
+  display_name: "户型漫游精准小地图"
+  short_description: "根据镜头过门帧校准小地图的房间高亮、相机定位点和朝向"
+  default_prompt: "用 $floorplan-precision-minimap-video 按这张户型图校准漫游成片的小地图，让高亮在过门时切换，保持原有剪辑。"

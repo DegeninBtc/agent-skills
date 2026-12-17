@@ -1,7 +1,8 @@
 ---
 name: x-video-repost-commentary
 description: >-
-  将他人的 X（Twitter）视频推文（复制他人视频链接 `x.com/.../status/.../video/1` 嵌入主帖）改写成高互动、高转发的中文深度解读推文。方法论提炼自 @cfenghub（CF长风）430 条「贴他人视频链接+自己论述」实战推文（涵盖 33 条 10k–126k 爆款）。当用户贴出海外/他人视频链接、Demo 录屏、技术演示视频，或要求"转发这个视频并写解读""按 CF长风风格配文案""写一条贴视频链接的推文""给这个 Demo 视频写 X 爆款解读"时触发。
+  用户要在 X（Twitter）嵌入原视频并配中文解读，或按 CF 长风（@cfenghub）的方式写演示视频主帖和首条评论时使用。围绕原视频可见的操作、技术细节和结果撰稿，保留来源。仅需剪辑、下载或概括视频时无需触发。
+  Draft Chinese commentary and a first reply for an X post featuring an existing video or product demo.
 ---
 
 # X 转发他人视频 + 深度解读推文写作（CF长风实战法）
