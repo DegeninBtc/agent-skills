@@ -6,12 +6,13 @@
 
 ## 户型漫游
 
-**拿到一张户型图，先决定谁来控制镜头。** 观众自己走，选[互动漫游](skills/windhouse-3d-tour/SKILL.md)。由你安排参观路线，选[全屋漫游视频](skills/floorplan-3d-walkthrough/SKILL.md)。视频已经剪好，房间高亮却慢了一拍，直接用[精准小地图](skills/floorplan-precision-minimap-video/SKILL.md)。
+**拿到一张户型图，先决定谁来控制镜头。** 观众自己走，选[互动漫游](skills/windhouse-3d-tour/SKILL.md)。由你安排参观路线，选[全屋漫游视频](skills/floorplan-3d-walkthrough/SKILL.md)。要拍选层、入户和拖动时间看昼夜，选[看房演示短片](skills/interactive-property-film/SKILL.md)。视频已经剪好，房间高亮却慢了一拍，直接用[精准小地图](skills/floorplan-precision-minimap-video/SKILL.md)。
 
 | 想做什么 | 选择技能 | 关键区别 |
 | --- | --- | --- |
 | 从入户门走遍全屋 | [全屋漫游视频](skills/floorplan-3d-walkthrough/SKILL.md) | 约 20 秒，按实际门洞走，可先清理中文房间标注，附随行小地图。 |
 | 让观众自己看房 | [风住的家 · 3D 互动漫游](skills/windhouse-3d-tour/SKILL.md) | 键盘或手机摇杆，支持昼夜切换、离线 HTML、MP4 和 GitHub Pages。 |
+| 给看房演示换一栋楼 | [选层看房与昼夜导览短片](skills/interactive-property-film/SKILL.md) | 按手势高亮楼层、切换房间、拖动昼夜滑块。导出横屏 MP4，也可将新界面合成到实拍的笔记本屏幕上。[示例配置](skills/interactive-property-film/assets/example.json) · [制作步骤](skills/interactive-property-film/references/production.md) |
 | 从纸上走进手绘的家 | [日系手绘漫游](skills/anime-floorplan-walkthrough/SKILL.md) | 白纸线稿折起，镜头进入暖阳下的房间。 |
 | 逐块拼起微缩屋 | [乐高式积木定格](skills/lego-floorplan-stopmotion/SKILL.md) | 绿色底板、微距镜头、同步拼搭声。 |
 | 同户型换画风，或轮换多张 CAD | [七种风格漫游](skills/floorplan-creative-styles/SKILL.md) | 保留墙体、门窗和路线，按预设换材质、光线和声音。 |

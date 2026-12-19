@@ -1,0 +1,4 @@
+interface:
+  display_name: "选层看房与昼夜导览短片"
+  short_description: "换楼并重做选层、入户和日夜切换，导出横屏视频或贴回实拍屏幕"
+  default_prompt: "用 $interactive-property-film 分析这段看房视频，换一栋楼，保留选层和拖动光线的节奏，输出横屏导览和竖屏实拍合成。"

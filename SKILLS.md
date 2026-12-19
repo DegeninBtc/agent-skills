@@ -18,14 +18,15 @@ Check each `SKILL.md` for rendering, download, or editing tools. You can also as
 
 ## 户型漫游 · Floor plan tours
 
-自由走动选互动网页，固定路线选视频。已有剪辑只需校准地图时，直接用最后一项。
+自由走动选互动网页，固定路线选全屋漫游。要演示选楼层和拖动时间看昼夜，选看房短片。已有剪辑只需校准地图时，直接用最后一项。
 
-Choose a web tour for free movement or a video for a fixed route. For a finished cut with a drifting map, go straight to the last row.
+Choose a web tour for free movement, a guided walkthrough for a fixed route, or a property tour video to demonstrate floor selection and lighting controls. For a finished cut with a drifting map, go straight to the last row.
 
 | 调用名 · Skill | 中文示例 | English prompt |
 | --- | --- | --- |
 | [`$floorplan-3d-walkthrough`](skills/floorplan-3d-walkthrough/SKILL.md) | **全屋漫游**　先标清中文房名，再沿实际门洞拍一段 20 秒漫游，右下角高亮当前房间。 | **Guided walkthrough** — Label the rooms in Chinese, then make a 20-second tour through the actual doorways. Highlight the current room in the bottom-right map. |
 | [`$windhouse-3d-tour`](skills/windhouse-3d-tour/SKILL.md) | **互动看房**　做一套暖木色的家，让我用手机摇杆从玄关走到阳台，途中能切换昼夜。 | **Interactive home** — Build a warm wood interior. Let me walk from the entry to the balcony with a mobile joystick and switch between day and night. |
+| [`$interactive-property-film`](skills/interactive-property-film/SKILL.md) | **选层看房短片**　把视频里的楼换成湖畔住宅。跟着手势选中顶层，进入客厅，拖动滑块让窗外从白天变成夜晚。导出横屏界面和竖屏实拍合成两版 MP4。 | **Property tour video** — Replace the building in this clip with a lakeside residence. Follow the trackpad gestures to select the top floor, enter the living room, and slide from day to night. Export the interface as a landscape MP4 and composite it onto the laptop screen in a portrait MP4. |
 | [`$anime-floorplan-walkthrough`](skills/anime-floorplan-walkthrough/SKILL.md) | **日系手绘**　让白纸上的平面图折成一间屋子，再推门走进洒满阳光的手绘客厅。 | **Hand-drawn tour** — Fold the paper plan into a house, then open the door into a sunlit living room in a Japanese animation style. |
 | [`$lego-floorplan-stopmotion`](skills/lego-floorplan-stopmotion/SKILL.md) | **积木定格**　在绿色底板上逐块拼起这套房子。每块落下时加一声咔哒，再切入微距漫游。 | **Brick stop motion** — Assemble the house brick by brick on a green baseplate. Sync a click to each placement, then cut to a macro tour. |
 | [`$floorplan-creative-styles`](skills/floorplan-creative-styles/SKILL.md) | **风格对比**　用同一张图和同一条路线做宋韵青绿、毛毡刺绣两版，镜头都在窗边停两秒。 | **Style comparison** — Use the same plan and route for two versions, one in Song dynasty blue-green landscape style and one in embroidered felt. Pause by the window for two seconds in both. |
