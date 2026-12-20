@@ -48,6 +48,7 @@
 | --- | --- | --- |
 | 围绕一段视频解释技术或产品亮点 | [视频转发解读](skills/x-video-repost-commentary/SKILL.md) | 根据演示中可见的操作和结果写中文主帖与首条评论。[六种解读模板](skills/x-video-repost-commentary/references/patterns-and-templates.md) · [范文](skills/x-video-repost-commentary/references/examples-archive.md) |
 | 把新闻、截图或观点写成短帖 | [兴雨风格短帖](skills/x-rainy-viral-copy/SKILL.md) | 围绕同一事件尝试不同切入点，或为单图写一句配文。[八种话术模板](skills/x-rainy-viral-copy/references/rhetoric-formulas.md) · [原文示例](skills/x-rainy-viral-copy/references/viral-examples.md) |
+| 把自己的作品做成 X 连载 | [X 运营 · 卧云主帖拆解](skills/x-levi-ops/SKILL.md) | 从样片里找选题，写主帖和首评，按读者反馈跟进，再用试用或预约数据复盘。[案例拆解](skills/x-levi-ops/references/study.md) · [排期与复盘示例](skills/x-levi-ops/references/workshop.md) |
 
 ## 开发与任务管理
 

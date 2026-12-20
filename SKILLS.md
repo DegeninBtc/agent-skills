@@ -66,14 +66,15 @@ The downloader sends Douyin share links to a third-party service, `api.bugpk.com
 
 ## X 内容创作 · Writing for X
 
-下列两项都起草中文内容。英文示例也指定了输出语言。
+以下示例均要求用中文写帖。
 
-Both skills draft posts in Chinese, including when you use the English prompts.
+The examples below request posts in Chinese, even when the prompt is in English.
 
 | 调用名 · Skill | 中文示例 | English prompt |
 | --- | --- | --- |
 | [`$x-video-repost-commentary`](skills/x-video-repost-commentary/SKILL.md) | **视频解读**　根据这个演示视频写中文主帖和首条评论。解释画面里最有用的一步，保留原视频链接。 | **Video commentary** — Draft a Chinese post and first reply about this demo. Explain the most useful step shown on screen and keep the original video link. |
 | [`$x-rainy-viral-copy`](skills/x-rainy-viral-copy/SKILL.md) | **兴雨风格短帖**　根据这张 AI 产品更新截图写三条中文短帖，分别从价格、使用场景和意外变化切入。 | **Rainy-style short posts** — Write three short Chinese posts about this AI product update screenshot. Cover price, a use case, and a surprising change, one angle per post. |
+| [`$x-levi-ops`](skills/x-levi-ops/SKILL.md) | **X 运营**　用这组深圳春笋的日景和夜景图写中文主帖与首评。根据读者可能提出的问题，安排下一次对照测试。 | **X series planning** — Write a Chinese post and first reply using these day and night views of Shenzhen’s Spring Bamboo tower. Plan the next comparison around likely reader questions. |
 
 <a id="development"></a>
 

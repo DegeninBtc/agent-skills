@@ -1,0 +1,4 @@
+interface:
+  display_name: "X 运营 · 卧云主帖拆解"
+  short_description: "从真实作品里找选题，写主帖与首评，串联后续更新并复盘效果"
+  default_prompt: "用 $x-levi-ops 帮我从手头的作品中选出最值得发的一条，写好 X 主帖和首评，再按读者反馈设计下一帖。"
