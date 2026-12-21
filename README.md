@@ -46,7 +46,7 @@
 
 | 想写什么 | 选择技能 | 参考 |
 | --- | --- | --- |
-| 围绕一段视频解释技术或产品亮点 | [视频转发解读](skills/x-video-repost-commentary/SKILL.md) | 根据演示中可见的操作和结果写中文主帖与首条评论。[六种解读模板](skills/x-video-repost-commentary/references/patterns-and-templates.md) · [范文](skills/x-video-repost-commentary/references/examples-archive.md) |
+| 引用他人的 X 视频，写自己的中文配文 | [CF 长风式视频解读](skills/x-video-repost-commentary/SKILL.md) | 保留视频来源，选一个细节写主帖，有资料时再补首评。[实操课](skills/x-video-repost-commentary/references/cfeng-video.md) · [41 组对照案例](skills/x-video-repost-commentary/references/pairs.md) · [离线练习页（下载后打开）](skills/x-video-repost-commentary/assets/practice.html) |
 | 把新闻、截图或观点写成短帖 | [兴雨风格短帖](skills/x-rainy-viral-copy/SKILL.md) | 围绕同一事件尝试不同切入点，或为单图写一句配文。[八种话术模板](skills/x-rainy-viral-copy/references/rhetoric-formulas.md) · [原文示例](skills/x-rainy-viral-copy/references/viral-examples.md) |
 | 把自己的作品做成 X 连载 | [X 运营 · 卧云主帖拆解](skills/x-levi-ops/SKILL.md) | 从样片里找选题，写主帖和首评，按读者反馈跟进，再用试用或预约数据复盘。[案例拆解](skills/x-levi-ops/references/study.md) · [排期与复盘示例](skills/x-levi-ops/references/workshop.md) |
 

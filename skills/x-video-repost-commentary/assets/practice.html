@@ -1,0 +1,1391 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<title>引用 X 视频，写自己的配文 · CF 长风主帖研习</title>
+<style>
+:root{color-scheme:light;--ink:#172f2b;--accent:#066558;--deep:#004d43;--soft:#e6f3ed;--muted:#586c67;--paper:#fff;--line:#d9e2dd;--orange:#a74926;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f2;color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1240px;padding:32px clamp(18px,4vw,52px) 28px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:700;line-height:1.36;text-wrap:balance}
+h1{font-size:clamp(29px,3.3vw,43px);letter-spacing:-.035em;margin:12px 0 22px}
+h2{font-size:clamp(23px,2.1vw,30px)}
+h3,label,.strong{font-size:14px;font-weight:650}
+a{color:var(--accent);font-size:14px;font-weight:550;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#9cc5b8}
+a:hover{color:var(--deep);text-decoration-color:currentColor}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0;border:1px solid #c6d5cf;background:white;border-radius:9px}
+button,select{font-size:14px;cursor:pointer;line-height:1.35;min-height:38px;padding:8px 12px;font-weight:550}
+button:not(:disabled):hover,select:hover{border-color:var(--accent);background:var(--soft);color:var(--deep)}
+button:disabled{opacity:.52;cursor:default}
+button:active:not(:disabled){transform:translateY(1px)}
+:is(button,select,textarea,input,a):focus-visible{outline:3px solid #73bfa9;outline-offset:2px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.brand{color:var(--accent);font-size:14px;letter-spacing:.04em;font-weight:650}
+.mark{background:var(--accent);width:27px;height:20px;border-radius:6px;display:inline-grid;place-items:center}
+.mark:before{content:"";border:5px solid transparent;border-right-width:0;border-left:8px solid white;margin-left:2px}
+.small,.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(352px,1fr);gap:24px;align-items:start}
+.panel{background:var(--paper);border-radius:18px;box-shadow:0 3px 14px #132c231c;border:1px solid var(--line);min-width:0;overflow:hidden}
+.bar{padding:15px clamp(18px,2.5vw,30px);display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);background:#fbfcfa}
+#tag{max-width:42%}
+#jump{flex:1;max-width:100%}
+.dir{font-size:21px;line-height:1;padding:6px;width:38px;flex:none}
+.pad{padding:clamp(20px,2.5vw,30px)}
+.eyebrow{color:var(--accent);font-size:13px;font-weight:650;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.num{font-family:ui-monospace,monospace}
+#subject{margin-top:6px;overflow-wrap:anywhere}
+#stats{font-size:12px}
+.source{margin-top:20px;border-top:1px solid var(--line);padding-top:17px}
+.source+.source{margin-top:16px}
+.source p,#sample{overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.82;margin-top:6px}
+.source h3{color:var(--accent)}
+.links{gap:14px}
+.example{margin:22px -9px -8px;background:#fff7ec;padding:18px 20px;border-radius:12px}
+.example h3{color:var(--orange)}
+#sample{margin:10px 0 15px;font-size:16px}
+#fact{display:inline-block;margin-bottom:12px}#apply{color:#87380e;background:#fffaf6;border-color:#d8b69e;font-size:14px}
+#apply:hover{background:white;border-color:var(--orange)}
+.editor{border-top:4px solid var(--accent)}
+.editor h2{font-size:25px}
+.guide{margin:8px 0 20px;color:var(--muted);font-size:14px;line-height:1.7}
+label{display:block;margin-bottom:6px}
+input,textarea{display:block;width:100%;padding:11px 12px;font-size:16px;line-height:1.6}
+input::placeholder,textarea::placeholder{color:#738681}
+#feedback{margin:6px 0 16px;font-size:13px;line-height:1.55}
+[data-tone="error"]{color:#a33323!important}
+.compose{border:1px solid #c6d5cf;border-radius:10px}
+.compose:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px #b4e0d2}
+textarea{resize:vertical;min-height:140px}
+#bodyText{border:none;outline:none;border-radius:10px 10px 0 0}
+#lastLine{border-top:1px dashed #cbdad3;padding:12px;background:#f5faf7;color:var(--accent);font-size:13px;overflow-wrap:anywhere;line-height:1.6;border-radius:0 0 10px 10px}
+#copy{margin-top:16px;background:var(--accent);width:100%;color:white;border:0;font-size:16px;min-height:47px}
+#copy:hover:not(:disabled){background:var(--deep)}
+#status{margin-top:7px;font-size:13px;color:var(--accent)}
+#status:empty{margin-top:0}
+#fallback{margin-top:10px}
+.note{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.7}
+.note a{font-size:inherit;white-space:nowrap}#weight{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+code{font: .96em ui-monospace,SFMono-Regular,Consolas,monospace}
+footer{padding:18px 2px 0}
+[hidden]{display:none!important}
+@media(min-width:871px) and (min-height:780px){.editor{position:sticky;top:18px}}
+@media(max-width:870px){main{max-width:720px;padding-top:22px}.layout{grid-template-columns:minmax(0,1fr);gap:20px}.bar{padding:12px 18px}#editor{scroll-margin-top:12px}}
+@media(max-width:510px){main{padding:18px 12px}header{padding:0 4px}h1{font-size:28px;margin:14px 0 17px}.brand{font-size:13px}.pad{padding:20px 17px}.bar{padding:12px;gap:6px}.bar select{padding-left:6px;padding-right:2px;font-size:14px}#tag{max-width:38%}.dir{width:34px}.example{margin:18px -4px -5px;padding:16px}.source .row{gap:7px}.links{gap:12px!important}.count{font-size:12px}.row{row-gap:4px}.example .row{row-gap:12px}.topHint{display:none}#apply{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="row between">
+    <p class="brand row"><span class="mark" aria-hidden="true"></span>CF 长风 · X 主帖研习</p>
+    <p class="small topHint">本地练习页　无需登录，不会发布</p>
+  </div>
+  <h1>引用 X 视频，写自己的配文</h1>
+</header>
+<div class="layout">
+  <article class="panel" aria-label="案例对读">
+    <nav class="bar" aria-label="切换案例">
+      <select id="tag" aria-label="按写法筛选"></select>
+      <select id="jump" aria-label="按归档编号跳转"></select>
+      <button class="dir" type="button" id="prev" aria-label="上一例" title="上一例">←</button>
+      <button class="dir" type="button" id="next" aria-label="下一例" title="下一例">→</button>
+    </nav>
+    <div class="pad">
+      <div aria-live="polite" aria-atomic="true">
+        <div class="row between">
+          <span class="eyebrow" id="label"></span>
+          <span class="count" id="count"></span>
+        </div>
+        <h2 id="subject"></h2>
+      </div>
+      <section class="source">
+        <div class="row between"><h3>原帖讲了什么</h3><a id="source" target="_blank" rel="noopener noreferrer"></a></div>
+        <p id="original"></p>
+      </section>
+      <section class="source">
+        <div class="row between">
+          <h3>长风怎么写</h3>
+          <div class="row links">
+            <a id="post" target="_blank" rel="noopener noreferrer">长风主帖 ↗</a>
+            <a id="reply" target="_blank" rel="noopener noreferrer">自回复 ↗</a>
+          </div>
+        </div>
+        <p id="move"></p>
+        <p class="small" id="stats"></p>
+      </section>
+      <section class="example">
+        <h3>试着这样写</h3>
+        <p id="sample"></p><a id="fact" href="https://github.com/qiao/openpiano#keyboard-shortcuts" target="_blank" rel="noopener noreferrer">查看 OpenPiano 快捷键说明 ↗</a>
+        <div class="row between">
+          <span class="small">基于文字材料，未逐条审片。</span>
+          <button id="apply" type="button">用本例练习 →</button>
+        </div>
+      </section>
+    </div>
+  </article>
+  <section class="panel pad editor" id="editor" aria-labelledby="editorTitle">
+    <h2 id="editorTitle">动手写一条</h2>
+    <p class="guide">挑一个值得回看的动作，告诉读者你为什么在意。切换案例会保留草稿，关闭页面前记得复制。</p>
+    <label for="url">视频源帖或这 41 条长风主帖</label>
+    <input id="url" type="url" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="https://x.com/作者/status/编号" aria-describedby="feedback">
+    <p id="feedback" class="small" aria-live="polite"></p>
+    <div class="row between"><label for="bodyText">你的配文</label><output id="weight" for="bodyText url"></output></div>
+    <div class="compose">
+      <textarea id="bodyText" rows="7" placeholder="读者在这一段里，最容易漏掉什么？"></textarea>
+      <div id="lastLine"></div>
+    </div>
+    <button type="button" id="copy" disabled>复制配文和视频链接</button>
+    <p id="status" role="status"></p>
+    <textarea aria-label="请手动复制整条草稿" id="fallback" readonly hidden></textarea>
+    <p class="note">单视频源帖末尾会自动加 <code>/video/1</code>。多个媒体请用带序号的链接。在 X 核对预览、来源和字数后再发。<a href="https://help.x.com/en/using-x/media-studio-faqs" target="_blank" rel="noopener noreferrer">X 官方说明 ↗</a></p>
+  </section>
+</div>
+<footer class="small">编号沿用 2026 年 12 月 15 至 20 日的长风公开主帖归档。分析基于帖文、媒体来源与公开资料。草稿仅留在当前页面，练习无需联网，点开外部链接需联网。</footer>
+</main>
+<script type="text/plain" id="third-party-notices">
+// twitter-text 3.1.0 · parseTweet & URL detection · Copyright 2011–2018 Twitter, Inc.
+// Source https://github.com/twitter/twitter-text, JS package twitter-text@3.1.0.
+// Modified packaging: bundled for modern Node.js with esbuild 0.25.12.
+// Omitted legacy core-js polyfills. Includes twemoji-parser 11.0.2 and punycode 1.4.1.
+// Full licenses and notices in LICENSES.txt.
+
+twitter-text/LICENSE
+====================
+
+Copyright 2011 Twitter, Inc.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this work except in compliance with the License.
+You may obtain a copy of the License below, or at:
+
+   http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+                             Apache License
+                       Version 2.0, January 2004
+                    http://www.apache.org/licenses/
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+
+  "License" shall mean the terms and conditions for use, reproduction,
+  and distribution as defined by Sections 1 through 9 of this document.
+
+  "Licensor" shall mean the copyright owner or entity authorized by
+  the copyright owner that is granting the License.
+
+  "Legal Entity" shall mean the union of the acting entity and all
+  other entities that control, are controlled by, or are under common
+  control with that entity. For the purposes of this definition,
+  "control" means (i) the power, direct or indirect, to cause the
+  direction or management of such entity, whether by contract or
+  otherwise, or (ii) ownership of fifty percent (50%) or more of the
+  outstanding shares, or (iii) beneficial ownership of such entity.
+
+  "You" (or "Your") shall mean an individual or Legal Entity
+  exercising permissions granted by this License.
+
+  "Source" form shall mean the preferred form for making modifications,
+  including but not limited to software source code, documentation
+  source, and configuration files.
+
+  "Object" form shall mean any form resulting from mechanical
+  transformation or translation of a Source form, including but
+  not limited to compiled object code, generated documentation,
+  and conversions to other media types.
+
+  "Work" shall mean the work of authorship, whether in Source or
+  Object form, made available under the License, as indicated by a
+  copyright notice that is included in or attached to the work
+  (an example is provided in the Appendix below).
+
+  "Derivative Works" shall mean any work, whether in Source or Object
+  form, that is based on (or derived from) the Work and for which the
+  editorial revisions, annotations, elaborations, or other modifications
+  represent, as a whole, an original work of authorship. For the purposes
+  of this License, Derivative Works shall not include works that remain
+  separable from, or merely link (or bind by name) to the interfaces of,
+  the Work and Derivative Works thereof.
+
+  "Contribution" shall mean any work of authorship, including
+  the original version of the Work and any modifications or additions
+  to that Work or Derivative Works thereof, that is intentionally
+  submitted to Licensor for inclusion in the Work by the copyright owner
+  or by an individual or Legal Entity authorized to submit on behalf of
+  the copyright owner. For the purposes of this definition, "submitted"
+  means any form of electronic, verbal, or written communication sent
+  to the Licensor or its representatives, including but not limited to
+  communication on electronic mailing lists, source code control systems,
+  and issue tracking systems that are managed by, or on behalf of, the
+  Licensor for the purpose of discussing and improving the Work, but
+  excluding communication that is conspicuously marked or otherwise
+  designated in writing by the copyright owner as "Not a Contribution."
+
+  "Contributor" shall mean Licensor and any individual or Legal Entity
+  on behalf of whom a Contribution has been received by Licensor and
+  subsequently incorporated within the Work.
+
+2. Grant of Copyright License. Subject to the terms and conditions of
+  this License, each Contributor hereby grants to You a perpetual,
+  worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+  copyright license to reproduce, prepare Derivative Works of,
+  publicly display, publicly perform, sublicense, and distribute the
+  Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of
+  this License, each Contributor hereby grants to You a perpetual,
+  worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+  (except as stated in this section) patent license to make, have made,
+  use, offer to sell, sell, import, and otherwise transfer the Work,
+  where such license applies only to those patent claims licensable
+  by such Contributor that are necessarily infringed by their
+  Contribution(s) alone or by combination of their Contribution(s)
+  with the Work to which such Contribution(s) was submitted. If You
+  institute patent litigation against any entity (including a
+  cross-claim or counterclaim in a lawsuit) alleging that the Work
+  or a Contribution incorporated within the Work constitutes direct
+  or contributory patent infringement, then any patent licenses
+  granted to You under this License for that Work shall terminate
+  as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the
+  Work or Derivative Works thereof in any medium, with or without
+  modifications, and in Source or Object form, provided that You
+  meet the following conditions:
+
+  (a) You must give any other recipients of the Work or
+      Derivative Works a copy of this License; and
+
+  (b) You must cause any modified files to carry prominent notices
+      stating that You changed the files; and
+
+  (c) You must retain, in the Source form of any Derivative Works
+      that You distribute, all copyright, patent, trademark, and
+      attribution notices from the Source form of the Work,
+      excluding those notices that do not pertain to any part of
+      the Derivative Works; and
+
+  (d) If the Work includes a "NOTICE" text file as part of its
+      distribution, then any Derivative Works that You distribute must
+      include a readable copy of the attribution notices contained
+      within such NOTICE file, excluding those notices that do not
+      pertain to any part of the Derivative Works, in at least one
+      of the following places: within a NOTICE text file distributed
+      as part of the Derivative Works; within the Source form or
+      documentation, if provided along with the Derivative Works; or,
+      within a display generated by the Derivative Works, if and
+      wherever such third-party notices normally appear. The contents
+      of the NOTICE file are for informational purposes only and
+      do not modify the License. You may add Your own attribution
+      notices within Derivative Works that You distribute, alongside
+      or as an addendum to the NOTICE text from the Work, provided
+      that such additional attribution notices cannot be construed
+      as modifying the License.
+
+  You may add Your own copyright statement to Your modifications and
+  may provide additional or different license terms and conditions
+  for use, reproduction, or distribution of Your modifications, or
+  for any such Derivative Works as a whole, provided Your use,
+  reproduction, and distribution of the Work otherwise complies with
+  the conditions stated in this License.
+
+5. Submission of Contributions. Unless You explicitly state otherwise,
+  any Contribution intentionally submitted for inclusion in the Work
+  by You to the Licensor shall be under the terms and conditions of
+  this License, without any additional terms or conditions.
+  Notwithstanding the above, nothing herein shall supersede or modify
+  the terms of any separate license agreement you may have executed
+  with Licensor regarding such Contributions.
+
+6. Trademarks. This License does not grant permission to use the trade
+  names, trademarks, service marks, or product names of the Licensor,
+  except as required for reasonable and customary use in describing the
+  origin of the Work and reproducing the content of the NOTICE file.
+
+7. Disclaimer of Warranty. Unless required by applicable law or
+  agreed to in writing, Licensor provides the Work (and each
+  Contributor provides its Contributions) on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+  implied, including, without limitation, any warranties or conditions
+  of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+  PARTICULAR PURPOSE. You are solely responsible for determining the
+  appropriateness of using or redistributing the Work and assume any
+  risks associated with Your exercise of permissions under this License.
+
+8. Limitation of Liability. In no event and under no legal theory,
+  whether in tort (including negligence), contract, or otherwise,
+  unless required by applicable law (such as deliberate and grossly
+  negligent acts) or agreed to in writing, shall any Contributor be
+  liable to You for damages, including any direct, indirect, special,
+  incidental, or consequential damages of any character arising as a
+  result of this License or out of the use or inability to use the
+  Work (including but not limited to damages for loss of goodwill,
+  work stoppage, computer failure or malfunction, or any and all
+  other commercial damages or losses), even if such Contributor
+  has been advised of the possibility of such damages.
+
+9. Accepting Warranty or Additional Liability. While redistributing
+  the Work or Derivative Works thereof, You may choose to offer,
+  and charge a fee for, acceptance of support, warranty, indemnity,
+  or other liability obligations and/or rights consistent with this
+  License. However, in accepting such obligations, You may act only
+  on Your own behalf and on Your sole responsibility, not on behalf
+  of any other Contributor, and only if You agree to indemnify,
+  defend, and hold each Contributor harmless for any liability
+  incurred by, or claims asserted against, such Contributor by reason
+  of your accepting any such warranty or additional liability.
+
+
+twemoji-parser/LICENSE.md
+=========================
+
+Copyright (c) 2018 Twitter, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+punycode/LICENSE-MIT.txt
+========================
+
+Copyright Mathias Bynens <https://mathiasbynens.be/>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+</script>
+<script>
+window.localWeight=(function(){
+ const module={exports:{}};
+ (function(module,exports){
+// twitter-text 3.1.0 · parseTweet & URL detection · Copyright 2011–2018 Twitter, Inc.
+// Source https://github.com/twitter/twitter-text, JS package twitter-text@3.1.0.
+// Modified packaging: bundled for modern Node.js with esbuild 0.25.12.
+// Omitted legacy core-js polyfills. Includes twemoji-parser 11.0.2 and punycode 1.4.1.
+// Full licenses and notices in LICENSES.txt.
+var __create = Object.create;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getProtoOf = Object.getPrototypeOf;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __commonJS = (cb, mod) => function __require() {
+  return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+};
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+  // If the importer is in node compatibility mode or this is not an ESM
+  // file that has been converted to a CommonJS file using a Babel-
+  // compatible transform (i.e. "__esModule" has not been set), then set
+  // "default" to the CommonJS "module.exports" for node compatibility.
+  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+  mod
+));
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+// node_modules/punycode/punycode.js
+var require_punycode = __commonJS({
+  "node_modules/punycode/punycode.js"(exports2, module2) {
+    (function(root) {
+      var freeExports = typeof exports2 == "object" && exports2 && !exports2.nodeType && exports2;
+      var freeModule = typeof module2 == "object" && module2 && !module2.nodeType && module2;
+      var freeGlobal = typeof global == "object" && global;
+      if (freeGlobal.global === freeGlobal || freeGlobal.window === freeGlobal || freeGlobal.self === freeGlobal) {
+        root = freeGlobal;
+      }
+      var punycode2, maxInt = 2147483647, base = 36, tMin = 1, tMax = 26, skew = 38, damp = 700, initialBias = 72, initialN = 128, delimiter = "-", regexPunycode = /^xn--/, regexNonASCII = /[^\x20-\x7E]/, regexSeparators = /[\x2E\u3002\uFF0E\uFF61]/g, errors = {
+        "overflow": "Overflow: input needs wider integers to process",
+        "not-basic": "Illegal input >= 0x80 (not a basic code point)",
+        "invalid-input": "Invalid input"
+      }, baseMinusTMin = base - tMin, floor = Math.floor, stringFromCharCode = String.fromCharCode, key;
+      function error(type) {
+        throw new RangeError(errors[type]);
+      }
+      function map(array, fn) {
+        var length = array.length;
+        var result = [];
+        while (length--) {
+          result[length] = fn(array[length]);
+        }
+        return result;
+      }
+      function mapDomain(string, fn) {
+        var parts = string.split("@");
+        var result = "";
+        if (parts.length > 1) {
+          result = parts[0] + "@";
+          string = parts[1];
+        }
+        string = string.replace(regexSeparators, ".");
+        var labels = string.split(".");
+        var encoded = map(labels, fn).join(".");
+        return result + encoded;
+      }
+      function ucs2decode(string) {
+        var output = [], counter = 0, length = string.length, value, extra;
+        while (counter < length) {
+          value = string.charCodeAt(counter++);
+          if (value >= 55296 && value <= 56319 && counter < length) {
+            extra = string.charCodeAt(counter++);
+            if ((extra & 64512) == 56320) {
+              output.push(((value & 1023) << 10) + (extra & 1023) + 65536);
+            } else {
+              output.push(value);
+              counter--;
+            }
+          } else {
+            output.push(value);
+          }
+        }
+        return output;
+      }
+      function ucs2encode(array) {
+        return map(array, function(value) {
+          var output = "";
+          if (value > 65535) {
+            value -= 65536;
+            output += stringFromCharCode(value >>> 10 & 1023 | 55296);
+            value = 56320 | value & 1023;
+          }
+          output += stringFromCharCode(value);
+          return output;
+        }).join("");
+      }
+      function basicToDigit(codePoint) {
+        if (codePoint - 48 < 10) {
+          return codePoint - 22;
+        }
+        if (codePoint - 65 < 26) {
+          return codePoint - 65;
+        }
+        if (codePoint - 97 < 26) {
+          return codePoint - 97;
+        }
+        return base;
+      }
+      function digitToBasic(digit, flag) {
+        return digit + 22 + 75 * (digit < 26) - ((flag != 0) << 5);
+      }
+      function adapt(delta, numPoints, firstTime) {
+        var k = 0;
+        delta = firstTime ? floor(delta / damp) : delta >> 1;
+        delta += floor(delta / numPoints);
+        for (; delta > baseMinusTMin * tMax >> 1; k += base) {
+          delta = floor(delta / baseMinusTMin);
+        }
+        return floor(k + (baseMinusTMin + 1) * delta / (delta + skew));
+      }
+      function decode(input) {
+        var output = [], inputLength = input.length, out, i = 0, n = initialN, bias = initialBias, basic, j, index, oldi, w, k, digit, t, baseMinusT;
+        basic = input.lastIndexOf(delimiter);
+        if (basic < 0) {
+          basic = 0;
+        }
+        for (j = 0; j < basic; ++j) {
+          if (input.charCodeAt(j) >= 128) {
+            error("not-basic");
+          }
+          output.push(input.charCodeAt(j));
+        }
+        for (index = basic > 0 ? basic + 1 : 0; index < inputLength; ) {
+          for (oldi = i, w = 1, k = base; ; k += base) {
+            if (index >= inputLength) {
+              error("invalid-input");
+            }
+            digit = basicToDigit(input.charCodeAt(index++));
+            if (digit >= base || digit > floor((maxInt - i) / w)) {
+              error("overflow");
+            }
+            i += digit * w;
+            t = k <= bias ? tMin : k >= bias + tMax ? tMax : k - bias;
+            if (digit < t) {
+              break;
+            }
+            baseMinusT = base - t;
+            if (w > floor(maxInt / baseMinusT)) {
+              error("overflow");
+            }
+            w *= baseMinusT;
+          }
+          out = output.length + 1;
+          bias = adapt(i - oldi, out, oldi == 0);
+          if (floor(i / out) > maxInt - n) {
+            error("overflow");
+          }
+          n += floor(i / out);
+          i %= out;
+          output.splice(i++, 0, n);
+        }
+        return ucs2encode(output);
+      }
+      function encode(input) {
+        var n, delta, handledCPCount, basicLength, bias, j, m, q, k, t, currentValue, output = [], inputLength, handledCPCountPlusOne, baseMinusT, qMinusT;
+        input = ucs2decode(input);
+        inputLength = input.length;
+        n = initialN;
+        delta = 0;
+        bias = initialBias;
+        for (j = 0; j < inputLength; ++j) {
+          currentValue = input[j];
+          if (currentValue < 128) {
+            output.push(stringFromCharCode(currentValue));
+          }
+        }
+        handledCPCount = basicLength = output.length;
+        if (basicLength) {
+          output.push(delimiter);
+        }
+        while (handledCPCount < inputLength) {
+          for (m = maxInt, j = 0; j < inputLength; ++j) {
+            currentValue = input[j];
+            if (currentValue >= n && currentValue < m) {
+              m = currentValue;
+            }
+          }
+          handledCPCountPlusOne = handledCPCount + 1;
+          if (m - n > floor((maxInt - delta) / handledCPCountPlusOne)) {
+            error("overflow");
+          }
+          delta += (m - n) * handledCPCountPlusOne;
+          n = m;
+          for (j = 0; j < inputLength; ++j) {
+            currentValue = input[j];
+            if (currentValue < n && ++delta > maxInt) {
+              error("overflow");
+            }
+            if (currentValue == n) {
+              for (q = delta, k = base; ; k += base) {
+                t = k <= bias ? tMin : k >= bias + tMax ? tMax : k - bias;
+                if (q < t) {
+                  break;
+                }
+                qMinusT = q - t;
+                baseMinusT = base - t;
+                output.push(
+                  stringFromCharCode(digitToBasic(t + qMinusT % baseMinusT, 0))
+                );
+                q = floor(qMinusT / baseMinusT);
+              }
+              output.push(stringFromCharCode(digitToBasic(q, 0)));
+              bias = adapt(delta, handledCPCountPlusOne, handledCPCount == basicLength);
+              delta = 0;
+              ++handledCPCount;
+            }
+          }
+          ++delta;
+          ++n;
+        }
+        return output.join("");
+      }
+      function toUnicode(input) {
+        return mapDomain(input, function(string) {
+          return regexPunycode.test(string) ? decode(string.slice(4).toLowerCase()) : string;
+        });
+      }
+      function toASCII(input) {
+        return mapDomain(input, function(string) {
+          return regexNonASCII.test(string) ? "xn--" + encode(string) : string;
+        });
+      }
+      punycode2 = {
+        /**
+         * A string representing the current Punycode.js version number.
+         * @memberOf punycode
+         * @type String
+         */
+        "version": "1.4.1",
+        /**
+         * An object of methods to convert from JavaScript's internal character
+         * representation (UCS-2) to Unicode code points, and back.
+         * @see <https://mathiasbynens.be/notes/javascript-encoding>
+         * @memberOf punycode
+         * @type Object
+         */
+        "ucs2": {
+          "decode": ucs2decode,
+          "encode": ucs2encode
+        },
+        "decode": decode,
+        "encode": encode,
+        "toASCII": toASCII,
+        "toUnicode": toUnicode
+      };
+      if (typeof define == "function" && typeof define.amd == "object" && define.amd) {
+        define("punycode", function() {
+          return punycode2;
+        });
+      } else if (freeExports && freeModule) {
+        if (module2.exports == freeExports) {
+          freeModule.exports = punycode2;
+        } else {
+          for (key in punycode2) {
+            punycode2.hasOwnProperty(key) && (freeExports[key] = punycode2[key]);
+          }
+        }
+      } else {
+        root.punycode = punycode2;
+      }
+    })(exports2);
+  }
+});
+
+// node_modules/twemoji-parser/dist/lib/regex.js
+var require_regex = __commonJS({
+  "node_modules/twemoji-parser/dist/lib/regex.js"(exports2) {
+    "use strict";
+    Object.defineProperty(exports2, "__esModule", {
+      value: true
+    });
+    exports2.default = /(?:\ud83d[\udc68\udc69])(?:\ud83c[\udffb-\udfff])?\u200d(?:\u2695\ufe0f|\u2696\ufe0f|\u2708\ufe0f|\ud83c[\udf3e\udf73\udf93\udfa4\udfa8\udfeb\udfed]|\ud83d[\udcbb\udcbc\udd27\udd2c\ude80\ude92]|\ud83e[\uddb0-\uddb3])|(?:\ud83c[\udfcb\udfcc]|\ud83d[\udd74\udd75]|\u26f9)((?:\ud83c[\udffb-\udfff]|\ufe0f)\u200d[\u2640\u2642]\ufe0f)|(?:\ud83c[\udfc3\udfc4\udfca]|\ud83d[\udc6e\udc71\udc73\udc77\udc81\udc82\udc86\udc87\ude45-\ude47\ude4b\ude4d\ude4e\udea3\udeb4-\udeb6]|\ud83e[\udd26\udd35\udd37-\udd39\udd3d\udd3e\uddb8\uddb9\uddd6-\udddd])(?:\ud83c[\udffb-\udfff])?\u200d[\u2640\u2642]\ufe0f|(?:\ud83d\udc68\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d\udc68|\ud83d\udc68\u200d\ud83d\udc68\u200d\ud83d\udc66\u200d\ud83d\udc66|\ud83d\udc68\u200d\ud83d\udc68\u200d\ud83d\udc67\u200d\ud83d[\udc66\udc67]|\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc66\u200d\ud83d\udc66|\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d[\udc66\udc67]|\ud83d\udc69\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d[\udc68\udc69]|\ud83d\udc69\u200d\ud83d\udc69\u200d\ud83d\udc66\u200d\ud83d\udc66|\ud83d\udc69\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d[\udc66\udc67]|\ud83d\udc68\u200d\u2764\ufe0f\u200d\ud83d\udc68|\ud83d\udc68\u200d\ud83d\udc66\u200d\ud83d\udc66|\ud83d\udc68\u200d\ud83d\udc67\u200d\ud83d[\udc66\udc67]|\ud83d\udc68\u200d\ud83d\udc68\u200d\ud83d[\udc66\udc67]|\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d[\udc66\udc67]|\ud83d\udc69\u200d\u2764\ufe0f\u200d\ud83d[\udc68\udc69]|\ud83d\udc69\u200d\ud83d\udc66\u200d\ud83d\udc66|\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d[\udc66\udc67]|\ud83d\udc69\u200d\ud83d\udc69\u200d\ud83d[\udc66\udc67]|\ud83c\udff3\ufe0f\u200d\ud83c\udf08|\ud83c\udff4\u200d\u2620\ufe0f|\ud83d\udc41\u200d\ud83d\udde8|\ud83d\udc68\u200d\ud83d[\udc66\udc67]|\ud83d\udc69\u200d\ud83d[\udc66\udc67]|\ud83d\udc6f\u200d\u2640\ufe0f|\ud83d\udc6f\u200d\u2642\ufe0f|\ud83e\udd3c\u200d\u2640\ufe0f|\ud83e\udd3c\u200d\u2642\ufe0f|\ud83e\uddde\u200d\u2640\ufe0f|\ud83e\uddde\u200d\u2642\ufe0f|\ud83e\udddf\u200d\u2640\ufe0f|\ud83e\udddf\u200d\u2642\ufe0f)|[#*0-9]\ufe0f?\u20e3|(?:[©®\u2122\u265f]\ufe0f)|(?:\ud83c[\udc04\udd70\udd71\udd7e\udd7f\ude02\ude1a\ude2f\ude37\udf21\udf24-\udf2c\udf36\udf7d\udf96\udf97\udf99-\udf9b\udf9e\udf9f\udfcd\udfce\udfd4-\udfdf\udff3\udff5\udff7]|\ud83d[\udc3f\udc41\udcfd\udd49\udd4a\udd6f\udd70\udd73\udd76-\udd79\udd87\udd8a-\udd8d\udda5\udda8\uddb1\uddb2\uddbc\uddc2-\uddc4\uddd1-\uddd3\udddc-\uddde\udde1\udde3\udde8\uddef\uddf3\uddfa\udecb\udecd-\udecf\udee0-\udee5\udee9\udef0\udef3]|[\u203c\u2049\u2139\u2194-\u2199\u21a9\u21aa\u231a\u231b\u2328\u23cf\u23ed-\u23ef\u23f1\u23f2\u23f8-\u23fa\u24c2\u25aa\u25ab\u25b6\u25c0\u25fb-\u25fe\u2600-\u2604\u260e\u2611\u2614\u2615\u2618\u2620\u2622\u2623\u2626\u262a\u262e\u262f\u2638-\u263a\u2640\u2642\u2648-\u2653\u2660\u2663\u2665\u2666\u2668\u267b\u267f\u2692-\u2697\u2699\u269b\u269c\u26a0\u26a1\u26aa\u26ab\u26b0\u26b1\u26bd\u26be\u26c4\u26c5\u26c8\u26cf\u26d1\u26d3\u26d4\u26e9\u26ea\u26f0-\u26f5\u26f8\u26fa\u26fd\u2702\u2708\u2709\u270f\u2712\u2714\u2716\u271d\u2721\u2733\u2734\u2744\u2747\u2757\u2763\u2764\u27a1\u2934\u2935\u2b05-\u2b07\u2b1b\u2b1c\u2b50\u2b55\u3030\u303d\u3297\u3299])(?:\ufe0f|(?!\ufe0e))|(?:(?:\ud83c[\udfcb\udfcc]|\ud83d[\udd74\udd75\udd90]|[\u261d\u26f7\u26f9\u270c\u270d])(?:\ufe0f|(?!\ufe0e))|(?:\ud83c[\udf85\udfc2-\udfc4\udfc7\udfca]|\ud83d[\udc42\udc43\udc46-\udc50\udc66-\udc69\udc6e\udc70-\udc78\udc7c\udc81-\udc83\udc85-\udc87\udcaa\udd7a\udd95\udd96\ude45-\ude47\ude4b-\ude4f\udea3\udeb4-\udeb6\udec0\udecc]|\ud83e[\udd18-\udd1c\udd1e\udd1f\udd26\udd30-\udd39\udd3d\udd3e\uddb5\uddb6\uddb8\uddb9\uddd1-\udddd]|[\u270a\u270b]))(?:\ud83c[\udffb-\udfff])?|(?:\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f|\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc73\udb40\udc63\udb40\udc74\udb40\udc7f|\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc77\udb40\udc6c\udb40\udc73\udb40\udc7f|\ud83c\udde6\ud83c[\udde8-\uddec\uddee\uddf1\uddf2\uddf4\uddf6-\uddfa\uddfc\uddfd\uddff]|\ud83c\udde7\ud83c[\udde6\udde7\udde9-\uddef\uddf1-\uddf4\uddf6-\uddf9\uddfb\uddfc\uddfe\uddff]|\ud83c\udde8\ud83c[\udde6\udde8\udde9\uddeb-\uddee\uddf0-\uddf5\uddf7\uddfa-\uddff]|\ud83c\udde9\ud83c[\uddea\uddec\uddef\uddf0\uddf2\uddf4\uddff]|\ud83c\uddea\ud83c[\udde6\udde8\uddea\uddec\udded\uddf7-\uddfa]|\ud83c\uddeb\ud83c[\uddee-\uddf0\uddf2\uddf4\uddf7]|\ud83c\uddec\ud83c[\udde6\udde7\udde9-\uddee\uddf1-\uddf3\uddf5-\uddfa\uddfc\uddfe]|\ud83c\udded\ud83c[\uddf0\uddf2\uddf3\uddf7\uddf9\uddfa]|\ud83c\uddee\ud83c[\udde8-\uddea\uddf1-\uddf4\uddf6-\uddf9]|\ud83c\uddef\ud83c[\uddea\uddf2\uddf4\uddf5]|\ud83c\uddf0\ud83c[\uddea\uddec-\uddee\uddf2\uddf3\uddf5\uddf7\uddfc\uddfe\uddff]|\ud83c\uddf1\ud83c[\udde6-\udde8\uddee\uddf0\uddf7-\uddfb\uddfe]|\ud83c\uddf2\ud83c[\udde6\udde8-\udded\uddf0-\uddff]|\ud83c\uddf3\ud83c[\udde6\udde8\uddea-\uddec\uddee\uddf1\uddf4\uddf5\uddf7\uddfa\uddff]|\ud83c\uddf4\ud83c\uddf2|\ud83c\uddf5\ud83c[\udde6\uddea-\udded\uddf0-\uddf3\uddf7-\uddf9\uddfc\uddfe]|\ud83c\uddf6\ud83c\udde6|\ud83c\uddf7\ud83c[\uddea\uddf4\uddf8\uddfa\uddfc]|\ud83c\uddf8\ud83c[\udde6-\uddea\uddec-\uddf4\uddf7-\uddf9\uddfb\uddfd-\uddff]|\ud83c\uddf9\ud83c[\udde6\udde8\udde9\uddeb-\udded\uddef-\uddf4\uddf7\uddf9\uddfb\uddfc\uddff]|\ud83c\uddfa\ud83c[\udde6\uddec\uddf2\uddf3\uddf8\uddfe\uddff]|\ud83c\uddfb\ud83c[\udde6\udde8\uddea\uddec\uddee\uddf3\uddfa]|\ud83c\uddfc\ud83c[\uddeb\uddf8]|\ud83c\uddfd\ud83c\uddf0|\ud83c\uddfe\ud83c[\uddea\uddf9]|\ud83c\uddff\ud83c[\udde6\uddf2\uddfc]|\ud83c[\udccf\udd8e\udd91-\udd9a\udde6-\uddff\ude01\ude32-\ude36\ude38-\ude3a\ude50\ude51\udf00-\udf20\udf2d-\udf35\udf37-\udf7c\udf7e-\udf84\udf86-\udf93\udfa0-\udfc1\udfc5\udfc6\udfc8\udfc9\udfcf-\udfd3\udfe0-\udff0\udff4\udff8-\udfff]|\ud83d[\udc00-\udc3e\udc40\udc44\udc45\udc51-\udc65\udc6a-\udc6d\udc6f\udc79-\udc7b\udc7d-\udc80\udc84\udc88-\udca9\udcab-\udcfc\udcff-\udd3d\udd4b-\udd4e\udd50-\udd67\udda4\uddfb-\ude44\ude48-\ude4a\ude80-\udea2\udea4-\udeb3\udeb7-\udebf\udec1-\udec5\uded0-\uded2\udeeb\udeec\udef4-\udef9]|\ud83e[\udd10-\udd17\udd1d\udd20-\udd25\udd27-\udd2f\udd3a\udd3c\udd40-\udd45\udd47-\udd70\udd73-\udd76\udd7a\udd7c-\udda2\uddb4\uddb7\uddc0-\uddc2\uddd0\uddde-\uddff]|[\u23e9-\u23ec\u23f0\u23f3\u267e\u26ce\u2705\u2728\u274c\u274e\u2753-\u2755\u2795-\u2797\u27b0\u27bf\ue50a])|\ufe0f/g;
+  }
+});
+
+// node_modules/twemoji-parser/dist/index.js
+var require_dist = __commonJS({
+  "node_modules/twemoji-parser/dist/index.js"(exports2) {
+    "use strict";
+    Object.defineProperty(exports2, "__esModule", {
+      value: true
+    });
+    exports2.TypeName = void 0;
+    exports2.parse = parse;
+    exports2.toCodePoints = toCodePoints;
+    var _regex = require_regex();
+    var _regex2 = _interopRequireDefault(_regex);
+    function _interopRequireDefault(obj) {
+      return obj && obj.__esModule ? obj : { default: obj };
+    }
+    var TypeName = exports2.TypeName = "emoji";
+    function parse(text, options) {
+      var assetType = options && options.assetType ? options.assetType : "svg";
+      var getTwemojiUrl = options && options.buildUrl ? options.buildUrl : function(codepoints2, assetType2) {
+        return assetType2 === "png" ? "https://twemoji.maxcdn.com/2/72x72/" + codepoints2 + ".png" : "https://twemoji.maxcdn.com/2/svg/" + codepoints2 + ".svg";
+      };
+      var entities = [];
+      _regex2.default.lastIndex = 0;
+      while (true) {
+        var result = _regex2.default.exec(text);
+        if (!result) {
+          break;
+        }
+        var emojiText = result[0];
+        var codepoints = toCodePoints(removeVS16s(emojiText)).join("-");
+        entities.push({
+          url: codepoints ? getTwemojiUrl(codepoints, assetType) : "",
+          indices: [result.index, _regex2.default.lastIndex],
+          text: emojiText,
+          type: TypeName
+        });
+      }
+      return entities;
+    }
+    var vs16RegExp = /\uFE0F/g;
+    var zeroWidthJoiner = String.fromCharCode(8205);
+    var removeVS16s = function removeVS16s2(rawEmoji) {
+      return rawEmoji.indexOf(zeroWidthJoiner) < 0 ? rawEmoji.replace(vs16RegExp, "") : rawEmoji;
+    };
+    function toCodePoints(unicodeSurrogates) {
+      var points = [];
+      var char = 0;
+      var previous = 0;
+      var i = 0;
+      while (i < unicodeSurrogates.length) {
+        char = unicodeSurrogates.charCodeAt(i++);
+        if (previous) {
+          points.push((65536 + (previous - 55296 << 10) + (char - 56320)).toString(16));
+          previous = 0;
+        } else if (char > 55296 && char <= 56319) {
+          previous = char;
+        } else {
+          points.push(char.toString(16));
+        }
+      }
+      return points;
+    }
+  }
+});
+
+// <stdin>
+var stdin_exports = {};
+__export(stdin_exports, {
+  extractUrls: () => extractUrlsWithIndices_default,
+  parseTweet: () => parseTweet_default
+});
+module.exports = __toCommonJS(stdin_exports);
+
+// node_modules/twitter-text/dist/esm/configs.js
+var configs_default = {
+  version1: {
+    version: 1,
+    maxWeightedTweetLength: 140,
+    scale: 1,
+    defaultWeight: 1,
+    transformedURLLength: 23,
+    ranges: []
+  },
+  version2: {
+    version: 2,
+    maxWeightedTweetLength: 280,
+    scale: 100,
+    defaultWeight: 200,
+    transformedURLLength: 23,
+    ranges: [{
+      start: 0,
+      end: 4351,
+      weight: 100
+    }, {
+      start: 8192,
+      end: 8205,
+      weight: 100
+    }, {
+      start: 8208,
+      end: 8223,
+      weight: 100
+    }, {
+      start: 8242,
+      end: 8247,
+      weight: 100
+    }]
+  },
+  version3: {
+    version: 3,
+    maxWeightedTweetLength: 280,
+    scale: 100,
+    defaultWeight: 200,
+    emojiParsingEnabled: true,
+    transformedURLLength: 23,
+    ranges: [{
+      start: 0,
+      end: 4351,
+      weight: 100
+    }, {
+      start: 8192,
+      end: 8205,
+      weight: 100
+    }, {
+      start: 8208,
+      end: 8223,
+      weight: 100
+    }, {
+      start: 8242,
+      end: 8247,
+      weight: 100
+    }]
+  },
+  defaults: {
+    version: 3,
+    maxWeightedTweetLength: 280,
+    scale: 100,
+    defaultWeight: 200,
+    emojiParsingEnabled: true,
+    transformedURLLength: 23,
+    ranges: [{
+      start: 0,
+      end: 4351,
+      weight: 100
+    }, {
+      start: 8192,
+      end: 8205,
+      weight: 100
+    }, {
+      start: 8208,
+      end: 8223,
+      weight: 100
+    }, {
+      start: 8242,
+      end: 8247,
+      weight: 100
+    }]
+  }
+};
+
+// node_modules/twitter-text/dist/esm/lib/regexSupplant.js
+function regexSupplant_default(regex, map, flags) {
+  flags = flags || "";
+  if (typeof regex !== "string") {
+    if (regex.global && flags.indexOf("g") < 0) {
+      flags += "g";
+    }
+    if (regex.ignoreCase && flags.indexOf("i") < 0) {
+      flags += "i";
+    }
+    if (regex.multiline && flags.indexOf("m") < 0) {
+      flags += "m";
+    }
+    regex = regex.source;
+  }
+  return new RegExp(regex.replace(/#\{(\w+)\}/g, function(match, name) {
+    var newRegex = map[name] || "";
+    if (typeof newRegex !== "string") {
+      newRegex = newRegex.source;
+    }
+    return newRegex;
+  }), flags);
+}
+
+// node_modules/twitter-text/dist/esm/regexp/validCCTLD.js
+var validCCTLD = regexSupplant_default(RegExp("(?:(?:한국|香港|澳門|新加坡|台灣|台湾|中國|中国|გე|ລາວ|ไทย|ලංකා|ഭാരതം|ಭಾರತ|భారత్|சிங்கப்பூர்|இலங்கை|இந்தியா|ଭାରତ|ભારત|ਭਾਰਤ|ভাৰত|ভারত|বাংলা|भारोत|भारतम्|भारत|ڀارت|پاکستان|موريتانيا|مليسيا|مصر|قطر|فلسطين|عمان|عراق|سورية|سودان|تونس|بھارت|بارت|ایران|امارات|المغرب|السعودية|الجزائر|البحرين|الاردن|հայ|қаз|укр|срб|рф|мон|мкд|ею|бел|бг|ευ|ελ|zw|zm|za|yt|ye|ws|wf|vu|vn|vi|vg|ve|vc|va|uz|uy|us|um|uk|ug|ua|tz|tw|tv|tt|tr|tp|to|tn|tm|tl|tk|tj|th|tg|tf|td|tc|sz|sy|sx|sv|su|st|ss|sr|so|sn|sm|sl|sk|sj|si|sh|sg|se|sd|sc|sb|sa|rw|ru|rs|ro|re|qa|py|pw|pt|ps|pr|pn|pm|pl|pk|ph|pg|pf|pe|pa|om|nz|nu|nr|np|no|nl|ni|ng|nf|ne|nc|na|mz|my|mx|mw|mv|mu|mt|ms|mr|mq|mp|mo|mn|mm|ml|mk|mh|mg|mf|me|md|mc|ma|ly|lv|lu|lt|ls|lr|lk|li|lc|lb|la|kz|ky|kw|kr|kp|kn|km|ki|kh|kg|ke|jp|jo|jm|je|it|is|ir|iq|io|in|im|il|ie|id|hu|ht|hr|hn|hm|hk|gy|gw|gu|gt|gs|gr|gq|gp|gn|gm|gl|gi|gh|gg|gf|ge|gd|gb|ga|fr|fo|fm|fk|fj|fi|eu|et|es|er|eh|eg|ee|ec|dz|do|dm|dk|dj|de|cz|cy|cx|cw|cv|cu|cr|co|cn|cm|cl|ck|ci|ch|cg|cf|cd|cc|ca|bz|by|bw|bv|bt|bs|br|bq|bo|bn|bm|bl|bj|bi|bh|bg|bf|be|bd|bb|ba|az|ax|aw|au|at|as|ar|aq|ao|an|am|al|ai|ag|af|ae|ad|ac)(?=[^0-9a-zA-Z@+-]|$))"));
+var validCCTLD_default = validCCTLD;
+
+// node_modules/twitter-text/dist/esm/regexp/directionalMarkersGroup.js
+var directionalMarkersGroup = /\u202A-\u202E\u061C\u200E\u200F\u2066\u2067\u2068\u2069/;
+var directionalMarkersGroup_default = directionalMarkersGroup;
+
+// node_modules/twitter-text/dist/esm/regexp/invalidCharsGroup.js
+var invalidCharsGroup = /\uFFFE\uFEFF\uFFFF/;
+var invalidCharsGroup_default = invalidCharsGroup;
+
+// node_modules/twitter-text/dist/esm/regexp/punct.js
+var punct = /\!'#%&'\(\)*\+,\\\-\.\/:;<=>\?@\[\]\^_{|}~\$/;
+var punct_default = punct;
+
+// node_modules/twitter-text/dist/esm/regexp/spacesGroup.js
+var spacesGroup = /\x09-\x0D\x20\x85\xA0\u1680\u180E\u2000-\u200A\u2028\u2029\u202F\u205F\u3000/;
+var spacesGroup_default = spacesGroup;
+
+// node_modules/twitter-text/dist/esm/lib/stringSupplant.js
+function stringSupplant_default(str, map) {
+  return str.replace(/#\{(\w+)\}/g, function(match, name) {
+    return map[name] || "";
+  });
+}
+
+// node_modules/twitter-text/dist/esm/regexp/invalidDomainChars.js
+var invalidDomainChars = stringSupplant_default("#{punct}#{spacesGroup}#{invalidCharsGroup}#{directionalMarkersGroup}", {
+  punct: punct_default,
+  spacesGroup: spacesGroup_default,
+  invalidCharsGroup: invalidCharsGroup_default,
+  directionalMarkersGroup: directionalMarkersGroup_default
+});
+var invalidDomainChars_default = invalidDomainChars;
+
+// node_modules/twitter-text/dist/esm/regexp/validDomainChars.js
+var validDomainChars = regexSupplant_default(/[^#{invalidDomainChars}]/, {
+  invalidDomainChars: invalidDomainChars_default
+});
+var validDomainChars_default = validDomainChars;
+
+// node_modules/twitter-text/dist/esm/regexp/validDomainName.js
+var validDomainName = regexSupplant_default(/(?:(?:#{validDomainChars}(?:-|#{validDomainChars})*)?#{validDomainChars}\.)/, {
+  validDomainChars: validDomainChars_default
+});
+var validDomainName_default = validDomainName;
+
+// node_modules/twitter-text/dist/esm/regexp/validGTLD.js
+var validGTLD = regexSupplant_default(RegExp("(?:(?:삼성|닷컴|닷넷|香格里拉|餐厅|食品|飞利浦|電訊盈科|集团|通販|购物|谷歌|诺基亚|联通|网络|网站|网店|网址|组织机构|移动|珠宝|点看|游戏|淡马锡|机构|書籍|时尚|新闻|政府|政务|招聘|手表|手机|我爱你|慈善|微博|广东|工行|家電|娱乐|天主教|大拿|大众汽车|在线|嘉里大酒店|嘉里|商标|商店|商城|公益|公司|八卦|健康|信息|佛山|企业|中文网|中信|世界|ポイント|ファッション|セール|ストア|コム|グーグル|クラウド|みんな|คอม|संगठन|नेट|कॉम|همراه|موقع|موبايلي|كوم|كاثوليك|عرب|شبكة|بيتك|بازار|العليان|ارامكو|اتصالات|ابوظبي|קום|сайт|рус|орг|онлайн|москва|ком|католик|дети|zuerich|zone|zippo|zip|zero|zara|zappos|yun|youtube|you|yokohama|yoga|yodobashi|yandex|yamaxun|yahoo|yachts|xyz|xxx|xperia|xin|xihuan|xfinity|xerox|xbox|wtf|wtc|wow|world|works|work|woodside|wolterskluwer|wme|winners|wine|windows|win|williamhill|wiki|wien|whoswho|weir|weibo|wedding|wed|website|weber|webcam|weatherchannel|weather|watches|watch|warman|wanggou|wang|walter|walmart|wales|vuelos|voyage|voto|voting|vote|volvo|volkswagen|vodka|vlaanderen|vivo|viva|vistaprint|vista|vision|visa|virgin|vip|vin|villas|viking|vig|video|viajes|vet|versicherung|vermögensberatung|vermögensberater|verisign|ventures|vegas|vanguard|vana|vacations|ups|uol|uno|university|unicom|uconnect|ubs|ubank|tvs|tushu|tunes|tui|tube|trv|trust|travelersinsurance|travelers|travelchannel|travel|training|trading|trade|toys|toyota|town|tours|total|toshiba|toray|top|tools|tokyo|today|tmall|tkmaxx|tjx|tjmaxx|tirol|tires|tips|tiffany|tienda|tickets|tiaa|theatre|theater|thd|teva|tennis|temasek|telefonica|telecity|tel|technology|tech|team|tdk|tci|taxi|tax|tattoo|tatar|tatamotors|target|taobao|talk|taipei|tab|systems|symantec|sydney|swiss|swiftcover|swatch|suzuki|surgery|surf|support|supply|supplies|sucks|style|study|studio|stream|store|storage|stockholm|stcgroup|stc|statoil|statefarm|statebank|starhub|star|staples|stada|srt|srl|spreadbetting|spot|sport|spiegel|space|soy|sony|song|solutions|solar|sohu|software|softbank|social|soccer|sncf|smile|smart|sling|skype|sky|skin|ski|site|singles|sina|silk|shriram|showtime|show|shouji|shopping|shop|shoes|shiksha|shia|shell|shaw|sharp|shangrila|sfr|sexy|sex|sew|seven|ses|services|sener|select|seek|security|secure|seat|search|scot|scor|scjohnson|science|schwarz|schule|school|scholarships|schmidt|schaeffler|scb|sca|sbs|sbi|saxo|save|sas|sarl|sapo|sap|sanofi|sandvikcoromant|sandvik|samsung|samsclub|salon|sale|sakura|safety|safe|saarland|ryukyu|rwe|run|ruhr|rugby|rsvp|room|rogers|rodeo|rocks|rocher|rmit|rip|rio|ril|rightathome|ricoh|richardli|rich|rexroth|reviews|review|restaurant|rest|republican|report|repair|rentals|rent|ren|reliance|reit|reisen|reise|rehab|redumbrella|redstone|red|recipes|realty|realtor|realestate|read|raid|radio|racing|qvc|quest|quebec|qpon|pwc|pub|prudential|pru|protection|property|properties|promo|progressive|prof|productions|prod|pro|prime|press|praxi|pramerica|post|porn|politie|poker|pohl|pnc|plus|plumbing|playstation|play|place|pizza|pioneer|pink|ping|pin|pid|pictures|pictet|pics|piaget|physio|photos|photography|photo|phone|philips|phd|pharmacy|pfizer|pet|pccw|pay|passagens|party|parts|partners|pars|paris|panerai|panasonic|pamperedchef|page|ovh|ott|otsuka|osaka|origins|orientexpress|organic|org|orange|oracle|open|ooo|onyourside|online|onl|ong|one|omega|ollo|oldnavy|olayangroup|olayan|okinawa|office|off|observer|obi|nyc|ntt|nrw|nra|nowtv|nowruz|now|norton|northwesternmutual|nokia|nissay|nissan|ninja|nikon|nike|nico|nhk|ngo|nfl|nexus|nextdirect|next|news|newholland|new|neustar|network|netflix|netbank|net|nec|nba|navy|natura|nationwide|name|nagoya|nadex|nab|mutuelle|mutual|museum|mtr|mtpc|mtn|msd|movistar|movie|mov|motorcycles|moto|moscow|mortgage|mormon|mopar|montblanc|monster|money|monash|mom|moi|moe|moda|mobily|mobile|mobi|mma|mls|mlb|mitsubishi|mit|mint|mini|mil|microsoft|miami|metlife|merckmsd|meo|menu|men|memorial|meme|melbourne|meet|media|med|mckinsey|mcdonalds|mcd|mba|mattel|maserati|marshalls|marriott|markets|marketing|market|map|mango|management|man|makeup|maison|maif|madrid|macys|luxury|luxe|lupin|lundbeck|ltda|ltd|lplfinancial|lpl|love|lotto|lotte|london|lol|loft|locus|locker|loans|loan|llp|llc|lixil|living|live|lipsy|link|linde|lincoln|limo|limited|lilly|like|lighting|lifestyle|lifeinsurance|life|lidl|liaison|lgbt|lexus|lego|legal|lefrak|leclerc|lease|lds|lawyer|law|latrobe|latino|lat|lasalle|lanxess|landrover|land|lancome|lancia|lancaster|lamer|lamborghini|ladbrokes|lacaixa|kyoto|kuokgroup|kred|krd|kpn|kpmg|kosher|komatsu|koeln|kiwi|kitchen|kindle|kinder|kim|kia|kfh|kerryproperties|kerrylogistics|kerryhotels|kddi|kaufen|juniper|juegos|jprs|jpmorgan|joy|jot|joburg|jobs|jnj|jmp|jll|jlc|jio|jewelry|jetzt|jeep|jcp|jcb|java|jaguar|iwc|iveco|itv|itau|istanbul|ist|ismaili|iselect|irish|ipiranga|investments|intuit|international|intel|int|insure|insurance|institute|ink|ing|info|infiniti|industries|inc|immobilien|immo|imdb|imamat|ikano|iinet|ifm|ieee|icu|ice|icbc|ibm|hyundai|hyatt|hughes|htc|hsbc|how|house|hotmail|hotels|hoteles|hot|hosting|host|hospital|horse|honeywell|honda|homesense|homes|homegoods|homedepot|holiday|holdings|hockey|hkt|hiv|hitachi|hisamitsu|hiphop|hgtv|hermes|here|helsinki|help|healthcare|health|hdfcbank|hdfc|hbo|haus|hangout|hamburg|hair|guru|guitars|guide|guge|gucci|guardian|group|grocery|gripe|green|gratis|graphics|grainger|gov|got|gop|google|goog|goodyear|goodhands|goo|golf|goldpoint|gold|godaddy|gmx|gmo|gmbh|gmail|globo|global|gle|glass|glade|giving|gives|gifts|gift|ggee|george|genting|gent|gea|gdn|gbiz|gay|garden|gap|games|game|gallup|gallo|gallery|gal|fyi|futbol|furniture|fund|fun|fujixerox|fujitsu|ftr|frontier|frontdoor|frogans|frl|fresenius|free|fox|foundation|forum|forsale|forex|ford|football|foodnetwork|food|foo|fly|flsmidth|flowers|florist|flir|flights|flickr|fitness|fit|fishing|fish|firmdale|firestone|fire|financial|finance|final|film|fido|fidelity|fiat|ferrero|ferrari|feedback|fedex|fast|fashion|farmers|farm|fans|fan|family|faith|fairwinds|fail|fage|extraspace|express|exposed|expert|exchange|everbank|events|eus|eurovision|etisalat|esurance|estate|esq|erni|ericsson|equipment|epson|epost|enterprises|engineering|engineer|energy|emerck|email|education|edu|edeka|eco|eat|earth|dvr|dvag|durban|dupont|duns|dunlop|duck|dubai|dtv|drive|download|dot|doosan|domains|doha|dog|dodge|doctor|docs|dnp|diy|dish|discover|discount|directory|direct|digital|diet|diamonds|dhl|dev|design|desi|dentist|dental|democrat|delta|deloitte|dell|delivery|degree|deals|dealer|deal|dds|dclk|day|datsun|dating|date|data|dance|dad|dabur|cyou|cymru|cuisinella|csc|cruises|cruise|crs|crown|cricket|creditunion|creditcard|credit|cpa|courses|coupons|coupon|country|corsica|coop|cool|cookingchannel|cooking|contractors|contact|consulting|construction|condos|comsec|computer|compare|company|community|commbank|comcast|com|cologne|college|coffee|codes|coach|clubmed|club|cloud|clothing|clinique|clinic|click|cleaning|claims|cityeats|city|citic|citi|citadel|cisco|circle|cipriani|church|chrysler|chrome|christmas|chloe|chintai|cheap|chat|chase|charity|channel|chanel|cfd|cfa|cern|ceo|center|ceb|cbs|cbre|cbn|cba|catholic|catering|cat|casino|cash|caseih|case|casa|cartier|cars|careers|career|care|cards|caravan|car|capitalone|capital|capetown|canon|cancerresearch|camp|camera|cam|calvinklein|call|cal|cafe|cab|bzh|buzz|buy|business|builders|build|bugatti|budapest|brussels|brother|broker|broadway|bridgestone|bradesco|box|boutique|bot|boston|bostik|bosch|boots|booking|book|boo|bond|bom|bofa|boehringer|boats|bnpparibas|bnl|bmw|bms|blue|bloomberg|blog|blockbuster|blanco|blackfriday|black|biz|bio|bingo|bing|bike|bid|bible|bharti|bet|bestbuy|best|berlin|bentley|beer|beauty|beats|bcn|bcg|bbva|bbt|bbc|bayern|bauhaus|basketball|baseball|bargains|barefoot|barclays|barclaycard|barcelona|bar|bank|band|bananarepublic|banamex|baidu|baby|azure|axa|aws|avianca|autos|auto|author|auspost|audio|audible|audi|auction|attorney|athleta|associates|asia|asda|arte|art|arpa|army|archi|aramco|arab|aquarelle|apple|app|apartments|aol|anz|anquan|android|analytics|amsterdam|amica|amfam|amex|americanfamily|americanexpress|alstom|alsace|ally|allstate|allfinanz|alipay|alibaba|alfaromeo|akdn|airtel|airforce|airbus|aigo|aig|agency|agakhan|africa|afl|afamilycompany|aetna|aero|aeg|adult|ads|adac|actor|active|aco|accountants|accountant|accenture|academy|abudhabi|abogado|able|abc|abbvie|abbott|abb|abarth|aarp|aaa|onion)(?=[^0-9a-zA-Z@+-]|$))"));
+var validGTLD_default = validGTLD;
+
+// node_modules/twitter-text/dist/esm/regexp/validPunycode.js
+var validPunycode = /(?:xn--[\-0-9a-z]+)/;
+var validPunycode_default = validPunycode;
+
+// node_modules/twitter-text/dist/esm/regexp/validSubdomain.js
+var validSubdomain = regexSupplant_default(/(?:(?:#{validDomainChars}(?:[_-]|#{validDomainChars})*)?#{validDomainChars}\.)/, {
+  validDomainChars: validDomainChars_default
+});
+var validSubdomain_default = validSubdomain;
+
+// node_modules/twitter-text/dist/esm/regexp/validDomain.js
+var validDomain = regexSupplant_default(/(?:#{validSubdomain}*#{validDomainName}(?:#{validGTLD}|#{validCCTLD}|#{validPunycode}))/, {
+  validDomainName: validDomainName_default,
+  validSubdomain: validSubdomain_default,
+  validGTLD: validGTLD_default,
+  validCCTLD: validCCTLD_default,
+  validPunycode: validPunycode_default
+});
+var validDomain_default = validDomain;
+
+// node_modules/twitter-text/dist/esm/regexp/validPortNumber.js
+var validPortNumber = /[0-9]+/;
+var validPortNumber_default = validPortNumber;
+
+// node_modules/twitter-text/dist/esm/regexp/cyrillicLettersAndMarks.js
+var cyrillicLettersAndMarks = /\u0400-\u04FF/;
+var cyrillicLettersAndMarks_default = cyrillicLettersAndMarks;
+
+// node_modules/twitter-text/dist/esm/regexp/latinAccentChars.js
+var latinAccentChars = /\xC0-\xD6\xD8-\xF6\xF8-\xFF\u0100-\u024F\u0253\u0254\u0256\u0257\u0259\u025B\u0263\u0268\u026F\u0272\u0289\u028B\u02BB\u0300-\u036F\u1E00-\u1EFF/;
+var latinAccentChars_default = latinAccentChars;
+
+// node_modules/twitter-text/dist/esm/regexp/validGeneralUrlPathChars.js
+var validGeneralUrlPathChars = regexSupplant_default(/[a-z#{cyrillicLettersAndMarks}0-9!\*';:=\+,\.\$\/%#\[\]\-\u2013_~@\|&#{latinAccentChars}]/i, {
+  cyrillicLettersAndMarks: cyrillicLettersAndMarks_default,
+  latinAccentChars: latinAccentChars_default
+});
+var validGeneralUrlPathChars_default = validGeneralUrlPathChars;
+
+// node_modules/twitter-text/dist/esm/regexp/validUrlBalancedParens.js
+var validUrlBalancedParens = regexSupplant_default("\\((?:#{validGeneralUrlPathChars}+|(?:#{validGeneralUrlPathChars}*\\(#{validGeneralUrlPathChars}+\\)#{validGeneralUrlPathChars}*))\\)", {
+  validGeneralUrlPathChars: validGeneralUrlPathChars_default
+}, "i");
+var validUrlBalancedParens_default = validUrlBalancedParens;
+
+// node_modules/twitter-text/dist/esm/regexp/validUrlPathEndingChars.js
+var validUrlPathEndingChars = regexSupplant_default(/[\+\-a-z#{cyrillicLettersAndMarks}0-9=_#\/#{latinAccentChars}]|(?:#{validUrlBalancedParens})/i, {
+  cyrillicLettersAndMarks: cyrillicLettersAndMarks_default,
+  latinAccentChars: latinAccentChars_default,
+  validUrlBalancedParens: validUrlBalancedParens_default
+});
+var validUrlPathEndingChars_default = validUrlPathEndingChars;
+
+// node_modules/twitter-text/dist/esm/regexp/validUrlPath.js
+var validUrlPath = regexSupplant_default("(?:(?:#{validGeneralUrlPathChars}*(?:#{validUrlBalancedParens}#{validGeneralUrlPathChars}*)*#{validUrlPathEndingChars})|(?:@#{validGeneralUrlPathChars}+/))", {
+  validGeneralUrlPathChars: validGeneralUrlPathChars_default,
+  validUrlBalancedParens: validUrlBalancedParens_default,
+  validUrlPathEndingChars: validUrlPathEndingChars_default
+}, "i");
+var validUrlPath_default = validUrlPath;
+
+// node_modules/twitter-text/dist/esm/regexp/validUrlPrecedingChars.js
+var validUrlPrecedingChars = regexSupplant_default(/(?:[^A-Za-z0-9@＠$#＃#{invalidCharsGroup}]|[#{directionalMarkersGroup}]|^)/, {
+  invalidCharsGroup: invalidCharsGroup_default,
+  directionalMarkersGroup: directionalMarkersGroup_default
+});
+var validUrlPrecedingChars_default = validUrlPrecedingChars;
+
+// node_modules/twitter-text/dist/esm/regexp/validUrlQueryChars.js
+var validUrlQueryChars = /[a-z0-9!?\*'@\(\);:&=\+\$\/%#\[\]\-_\.,~|]/i;
+var validUrlQueryChars_default = validUrlQueryChars;
+
+// node_modules/twitter-text/dist/esm/regexp/validUrlQueryEndingChars.js
+var validUrlQueryEndingChars = /[a-z0-9\-_&=#\/]/i;
+var validUrlQueryEndingChars_default = validUrlQueryEndingChars;
+
+// node_modules/twitter-text/dist/esm/regexp/extractUrl.js
+var extractUrl = regexSupplant_default("((#{validUrlPrecedingChars})((https?:\\/\\/)?(#{validDomain})(?::(#{validPortNumber}))?(\\/#{validUrlPath}*)?(\\?#{validUrlQueryChars}*#{validUrlQueryEndingChars})?))", {
+  validUrlPrecedingChars: validUrlPrecedingChars_default,
+  validDomain: validDomain_default,
+  validPortNumber: validPortNumber_default,
+  validUrlPath: validUrlPath_default,
+  validUrlQueryChars: validUrlQueryChars_default,
+  validUrlQueryEndingChars: validUrlQueryEndingChars_default
+}, "gi");
+var extractUrl_default = extractUrl;
+
+// node_modules/twitter-text/dist/esm/regexp/invalidUrlWithoutProtocolPrecedingChars.js
+var invalidUrlWithoutProtocolPrecedingChars = /[-_.\/]$/;
+var invalidUrlWithoutProtocolPrecedingChars_default = invalidUrlWithoutProtocolPrecedingChars;
+
+// node_modules/twitter-text/dist/esm/lib/idna.js
+var import_punycode = __toESM(require_punycode());
+
+// node_modules/twitter-text/dist/esm/regexp/validAsciiDomain.js
+var validAsciiDomain = regexSupplant_default(/(?:(?:[\-a-z0-9#{latinAccentChars}]+)\.)+(?:#{validGTLD}|#{validCCTLD}|#{validPunycode})/gi, {
+  latinAccentChars: latinAccentChars_default,
+  validGTLD: validGTLD_default,
+  validCCTLD: validCCTLD_default,
+  validPunycode: validPunycode_default
+});
+var validAsciiDomain_default = validAsciiDomain;
+
+// node_modules/twitter-text/dist/esm/lib/idna.js
+var MAX_DOMAIN_LABEL_LENGTH = 63;
+var PUNYCODE_ENCODED_DOMAIN_PREFIX = "xn--";
+var idna = {
+  toAscii: function toAscii(domain) {
+    if (domain.substring(0, 4) === PUNYCODE_ENCODED_DOMAIN_PREFIX && !domain.match(validAsciiDomain_default)) {
+      return;
+    }
+    var labels = domain.split(".");
+    for (var i = 0; i < labels.length; i++) {
+      var label = labels[i];
+      var punycodeEncodedLabel = import_punycode.default.toASCII(label);
+      if (punycodeEncodedLabel.length < 1 || punycodeEncodedLabel.length > MAX_DOMAIN_LABEL_LENGTH) {
+        return;
+      }
+    }
+    return labels.join(".");
+  }
+};
+var idna_default = idna;
+
+// node_modules/twitter-text/dist/esm/regexp/validTcoUrl.js
+var validTcoUrl = regexSupplant_default(/^https?:\/\/t\.co\/([a-z0-9]+)(?:\?#{validUrlQueryChars}*#{validUrlQueryEndingChars})?/, {
+  validUrlQueryChars: validUrlQueryChars_default,
+  validUrlQueryEndingChars: validUrlQueryEndingChars_default
+}, "i");
+var validTcoUrl_default = validTcoUrl;
+
+// node_modules/twitter-text/dist/esm/extractUrlsWithIndices.js
+var DEFAULT_PROTOCOL = "https://";
+var DEFAULT_PROTOCOL_OPTIONS = {
+  extractUrlsWithoutProtocol: true
+};
+var MAX_URL_LENGTH = 4096;
+var MAX_TCO_SLUG_LENGTH = 40;
+var extractUrlsWithIndices = function extractUrlsWithIndices2(text) {
+  var options = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : DEFAULT_PROTOCOL_OPTIONS;
+  if (!text || (options.extractUrlsWithoutProtocol ? !text.match(/\./) : !text.match(/:/))) {
+    return [];
+  }
+  var urls = [];
+  var _loop = function _loop2() {
+    var before = RegExp.$2;
+    var url = RegExp.$3;
+    var protocol = RegExp.$4;
+    var domain = RegExp.$5;
+    var path = RegExp.$7;
+    var endPosition = extractUrl_default.lastIndex;
+    var startPosition = endPosition - url.length;
+    if (!isValidUrl(url, protocol || DEFAULT_PROTOCOL, domain)) {
+      return "continue";
+    }
+    if (!protocol) {
+      if (!options.extractUrlsWithoutProtocol || before.match(invalidUrlWithoutProtocolPrecedingChars_default)) {
+        return "continue";
+      }
+      var lastUrl = null;
+      var asciiEndPosition = 0;
+      domain.replace(validAsciiDomain_default, function(asciiDomain) {
+        var asciiStartPosition = domain.indexOf(asciiDomain, asciiEndPosition);
+        asciiEndPosition = asciiStartPosition + asciiDomain.length;
+        lastUrl = {
+          url: asciiDomain,
+          indices: [startPosition + asciiStartPosition, startPosition + asciiEndPosition]
+        };
+        urls.push(lastUrl);
+      });
+      if (lastUrl == null) {
+        return "continue";
+      }
+      if (path) {
+        lastUrl.url = url.replace(domain, lastUrl.url);
+        lastUrl.indices[1] = endPosition;
+      }
+    } else {
+      if (url.match(validTcoUrl_default)) {
+        var tcoUrlSlug = RegExp.$1;
+        if (tcoUrlSlug && tcoUrlSlug.length > MAX_TCO_SLUG_LENGTH) {
+          return "continue";
+        } else {
+          url = RegExp.lastMatch;
+          endPosition = startPosition + url.length;
+        }
+      }
+      urls.push({
+        url,
+        indices: [startPosition, endPosition]
+      });
+    }
+  };
+  while (extractUrl_default.exec(text)) {
+    var _ret = _loop();
+    if (_ret === "continue") continue;
+  }
+  return urls;
+};
+var isValidUrl = function isValidUrl2(url, protocol, domain) {
+  var urlLength = url.length;
+  var punycodeEncodedDomain = idna_default.toAscii(domain);
+  if (!punycodeEncodedDomain || !punycodeEncodedDomain.length) {
+    return false;
+  }
+  urlLength = urlLength + punycodeEncodedDomain.length - domain.length;
+  return protocol.length + urlLength <= MAX_URL_LENGTH;
+};
+var extractUrlsWithIndices_default = extractUrlsWithIndices;
+
+// node_modules/twitter-text/dist/esm/lib/getCharacterWeight.js
+var getCharacterWeight = function getCharacterWeight2(ch, options) {
+  var defaultWeight = options.defaultWeight, ranges = options.ranges;
+  var weight = defaultWeight;
+  var chCodePoint = ch.charCodeAt(0);
+  if (Array.isArray(ranges)) {
+    for (var i = 0, length = ranges.length; i < length; i++) {
+      var currRange = ranges[i];
+      if (chCodePoint >= currRange.start && chCodePoint <= currRange.end) {
+        weight = currRange.weight;
+        break;
+      }
+    }
+  }
+  return weight;
+};
+var getCharacterWeight_default = getCharacterWeight;
+
+// node_modules/twitter-text/dist/esm/regexp/invalidChars.js
+var invalidChars = regexSupplant_default(/[#{invalidCharsGroup}]/, {
+  invalidCharsGroup: invalidCharsGroup_default
+});
+var invalidChars_default = invalidChars;
+
+// node_modules/twitter-text/dist/esm/hasInvalidCharacters.js
+function hasInvalidCharacters_default(text) {
+  return invalidChars_default.test(text);
+}
+
+// node_modules/twitter-text/dist/esm/parseTweet.js
+var import_twemoji_parser = __toESM(require_dist());
+var parseTweet = function parseTweet2() {
+  var text = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : "";
+  var options = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : configs_default.defaults;
+  var mergedOptions = Object.keys(options).length ? options : configs_default.defaults;
+  var defaultWeight = mergedOptions.defaultWeight, emojiParsingEnabled = mergedOptions.emojiParsingEnabled, scale = mergedOptions.scale, maxWeightedTweetLength = mergedOptions.maxWeightedTweetLength, transformedURLLength = mergedOptions.transformedURLLength;
+  var normalizedText = typeof String.prototype.normalize === "function" ? text.normalize() : text;
+  var urlEntitiesMap = transformEntitiesToHash(extractUrlsWithIndices_default(normalizedText));
+  var emojiEntitiesMap = emojiParsingEnabled ? transformEntitiesToHash((0, import_twemoji_parser.parse)(normalizedText)) : [];
+  var tweetLength = normalizedText.length;
+  var weightedLength = 0;
+  var validDisplayIndex = 0;
+  var valid = true;
+  for (var charIndex = 0; charIndex < tweetLength; charIndex++) {
+    if (urlEntitiesMap[charIndex]) {
+      var _urlEntitiesMap$charI = urlEntitiesMap[charIndex], url = _urlEntitiesMap$charI.url, indices = _urlEntitiesMap$charI.indices;
+      weightedLength += transformedURLLength * scale;
+      charIndex += url.length - 1;
+    } else if (emojiParsingEnabled && emojiEntitiesMap[charIndex]) {
+      var _emojiEntitiesMap$cha = emojiEntitiesMap[charIndex], emoji = _emojiEntitiesMap$cha.text, _indices = _emojiEntitiesMap$cha.indices;
+      weightedLength += defaultWeight;
+      charIndex += emoji.length - 1;
+    } else {
+      charIndex += isSurrogatePair(normalizedText, charIndex) ? 1 : 0;
+      weightedLength += getCharacterWeight_default(normalizedText.charAt(charIndex), mergedOptions);
+    }
+    if (valid) {
+      valid = !hasInvalidCharacters_default(normalizedText.substring(charIndex, charIndex + 1));
+    }
+    if (valid && weightedLength <= maxWeightedTweetLength * scale) {
+      validDisplayIndex = charIndex;
+    }
+  }
+  weightedLength = weightedLength / scale;
+  valid = valid && weightedLength > 0 && weightedLength <= maxWeightedTweetLength;
+  var permillage = Math.floor(weightedLength / maxWeightedTweetLength * 1e3);
+  var normalizationOffset = text.length - normalizedText.length;
+  validDisplayIndex += normalizationOffset;
+  return {
+    weightedLength,
+    valid,
+    permillage,
+    validRangeStart: 0,
+    validRangeEnd: validDisplayIndex,
+    displayRangeStart: 0,
+    displayRangeEnd: text.length > 0 ? text.length - 1 : 0
+  };
+};
+var transformEntitiesToHash = function transformEntitiesToHash2(entities) {
+  return entities.reduce(function(map, entity) {
+    map[entity.indices[0]] = entity;
+    return map;
+  }, {});
+};
+var isSurrogatePair = function isSurrogatePair2(text, cIndex) {
+  if (cIndex < text.length - 1) {
+    var c = text.charCodeAt(cIndex);
+    var cNext = text.charCodeAt(cIndex + 1);
+    return 55296 <= c && c <= 56319 && 56320 <= cNext && cNext <= 57343;
+  }
+  return false;
+};
+var parseTweet_default = parseTweet;
+// Annotate the CommonJS export names for ESM import in node:
+0 && (module.exports = {
+  extractUrls,
+  parseTweet
+});
+/*! Bundled license information:
+
+punycode/punycode.js:
+  (*! https://mths.be/punycode v1.4.1 by @mathias *)
+*/
+
+ })(module,module.exports);
+ const { parseTweet, extractUrls } = module.exports;
+ const limit = 280;
+
+
+// twitter-text 3.1.0 predates some joined emoji. Count each recognized
+// sequence as one known emoji in a private copy, keeping URL spans intact.
+let emoji;
+try {
+  emoji = new RegExp('\\p{RGI_Emoji}', 'gv');
+} catch {
+  // Older Node versions retain twitter-text's own emoji support.
+}
+
+function check(text, index) {
+  const normalized = text.replace(/\r\n?/g, '\n').normalize('NFC');
+  const links = extractUrls(normalized);
+  const counted = emoji ? normalized.replace(emoji, (sequence, pos) =>
+    links.some(({indices: [start, end]}) => start <= pos && pos < end)
+      ? sequence : '🍎') : normalized;
+  const { weightedLength, valid } = parseTweet(counted);
+  const issues = [];
+  if (!normalized.trim()) issues.push('empty');
+  if (weightedLength > limit) issues.push('too_long');
+  if (!valid && weightedLength <= limit && normalized.trim()) issues.push('invalid_text');
+  return {
+    post: index + 1,
+    weightedLength,
+    remaining: limit - weightedLength,
+    urls: links.length,
+    checkInComposer: !emoji && /[\u200d\ufe0f\u{1f3fb}-\u{1f3ff}]/u.test(normalized),
+    fitsStandardPost: issues.length === 0,
+    issues,
+  };
+}
+
+
+ return (text)=>check(text,0).weightedLength;
+})();
+</script>
+<script>
+'use strict';
+const cases = [{"n": 1, "title": "水面到底真在哪儿", "tag": "带人看细节", "source": "https://x.com/rehan_shei/status/2132964165874782597/video/1", "post": "https://x.com/cfenghub/status/2133003377202413748", "reply": "https://x.com/cfenghub/status/2133003612540604838", "original": "作者介绍浏览器里的实时河流模拟，提到研发用时和开放源码。", "move": "借大作给读者一个预期，再把水拆成水底、船桨和倒影，最后给出体验入口。", "draft": "怎么判断一条河做得像不像？\n\n我会先盯住船桨，等它离开水面。白浪散了以后，水底的石头和山的倒影，分别是怎么稳下来的？\n\n用这招看 @rehan_shei 的浏览器水流模拟，挺有意思。", "views": 4604, "likes": 47}, {"n": 4, "title": "街头赛车的完成度", "tag": "算一笔账", "source": "https://x.com/direkturcrypto/status/2132854931950571664/video/1", "post": "https://x.com/cfenghub/status/2133031106660442548", "reply": "", "original": "作者用印尼语列出模型、推理档位和开发工具，承认画面还有差距。", "move": "用中文读者熟悉的车开场，把外观争论转成玩法清单。成本和用时在来源主文里没写。", "draft": "判断 AI 搓的赛车能不能玩，我想先把车撞了。\n\n按长风的介绍，@direkturcrypto 做了车损和排名。那我更好奇了，撞完这一回，下一圈还敢不敢照原来的速度入弯？", "views": 3083, "likes": 41}, {"n": 5, "title": "打开钢琴，看里面怎么动", "tag": "让人试一把", "source": "https://x.com/xueqiaoxu/status/2132955113333629352/video/1", "post": "https://x.com/cfenghub/status/2133043941264220467", "reply": "https://x.com/cfenghub/status/2133043941528457657", "original": "作者介绍开源 MIDI 钢琴、Three.js 渲染和用 MCP 控制演奏。", "move": "把技术名词串成一次演奏，从按键讲到琴槌，再讲如何点歌。自回复把试听和源码分开。", "draft": "让 AI 弹钢琴，我最想按的键居然是 H。\n\n@xueqiaoxu 做的 OpenPiano 里，按一下就能把双手藏起来。曲子没停，琴键起起落落，后面一排琴槌还在忙。\n\n这下终于能看清，一个音是怎么敲出来的了。", "views": 992, "likes": 9}, {"n": 7, "title": "班夫湖景的制作分工", "tag": "讲清做法", "source": "https://x.com/SammmAing/status/2133034402095436198/video/1", "post": "https://x.com/cfenghub/status/2133057783264129298", "reply": "", "original": "作者逐项列出地形、植被、渲染与反射的工具，分开写了总时长、渲染时间和 API 估价。", "move": "先替缺素材的读者发问，再用湖面的一个个细节把工具分工串起来。", "draft": "这片湖最值得拆的地方，我觉得在水面那条线。\n\n按 @SammmAing 的分工，岸上的山用真实高程数据生成，倒进湖里的那座山，光照和反射交给了 Metal。\n\n要是客户说水面太亮，你知道先改哪儿了。", "views": 6515, "likes": 49}, {"n": 9, "title": "极端天气演示的真实投入", "tag": "算一笔账", "source": "https://x.com/Alex_Vainshtein/status/2132888147079901527/video/1", "post": "https://x.com/cfenghub/status/2133089742795469304", "reply": "", "original": "作者交代了并行工作量、用时和订阅覆盖的 API 等值费用。", "move": "拿投入反驳一句话出片的神话。复用时把等值估价、实际支付和工作时间分开。", "draft": "这段暴风雨演示，作者到底掏了 862 美元没有？\n\n@Alex_Vainshtein 写得很清楚，862 美元是按 API 价格折算，这次用的是订阅。\n\n我更关心另外两个数，30 个工作会话，协作了 9 小时 39 分钟。", "views": 2993, "likes": 29}, {"n": 10, "title": "洗衣提醒也能写成一句话", "tag": "留点余味", "source": "https://x.com/HakimiHamizi/status/2132833419042451457/video/1", "post": "https://x.com/cfenghub/status/2133100805599465698", "reply": "", "original": "原帖用一句早安和洗衣提醒配视频。", "move": "把家务提醒换成情绪提问。画面能自己讲故事时，一行感受就收。", "draft": "本来想催你去洗衣服的。算了，一起发会儿呆吧。", "views": 953, "likes": 22}, {"n": 11, "title": "把一片湖留在桌面上", "tag": "让人试一把", "source": "https://x.com/ryolu_/status/2133033327535984686/video/1", "post": "https://x.com/cfenghub/status/2133116418636013753", "reply": "https://x.com/cfenghub/status/2133116418925453791", "original": "作者更新了渡船、城镇与灯光，还提供 Mac 屏保。", "move": "把更新日志换成去日月潭逛一圈的邀请，再给可打开的入口。", "draft": "别人挑屏保看颜色，我想挑一班船。\n\n@ryolu_ 给这片湖添了渡船和小镇，还做成了 Mac 屏保。\n\n下次电脑闲下来，就等一班船靠岸。", "views": 2329, "likes": 35}, {"n": 13, "title": "每五秒淘汰三人", "tag": "让人试一把", "source": "https://x.com/MeticulAi/status/2132852738375688354/video/1", "post": "https://x.com/cfenghub/status/2133135647980376100", "reply": "https://x.com/cfenghub/status/2133135778738036791", "original": "作者给浏览器游戏加了新世界和定时淘汰的玩法。", "move": "先让读者代入玩家，再给一条足够开局的规则。", "draft": "这游戏最紧张的名次，大概是倒数第四。\n\n@MeticulAi 加了条规则，每过 5 秒淘汰最后 3 个。\n\n跑在前面的人忙着争第一，我只想知道身后还剩几个。", "views": 4269, "likes": 45}, {"n": 15, "title": "北方的雪，江南的雨", "tag": "留点余味", "source": "https://x.com/kiYuanly/status/2133053873241870828/video/1", "post": "https://x.com/cfenghub/status/2133174598694998360", "reply": "", "original": "作者说用一次提示做了两地的雨雪场景，还提到参考图与早期预览。", "move": "先交代制作，再把两地写成对句，用声音和意象把技术内容收住。", "draft": "同样让 AI 写天气，北京那场雪，我想关静音看。江南那场雨，我反倒想把声音开大。\n\n要是只能留一种声音，我选船桨落水的那一下。", "views": 3469, "likes": 58}, {"n": 16, "title": "爱丁堡的第十五个机位", "tag": "让人试一把", "source": "https://x.com/w1379_/status/2133134972399784318/video/1", "post": "https://x.com/cfenghub/status/2133187638161031184", "reply": "https://x.com/cfenghub/status/2133187638840500468", "original": "作者讲的是老城的一部分、同一个可编辑场景里的 14 个镜头，并公开工程与提示词。", "move": "把建模比作文生图，再给读者复现入口。保留可编辑这个卖点，别把局部扩成整城。", "draft": "爱丁堡这 14 个镜头，我最想看的是第 15 个。\n\n@w1379_ 把一部分老城搭在同一个 Blender 场景里，工程也放出来了。\n\n要是把相机往街角再挪两步，原本被墙挡住的地方，做到了哪儿？", "views": 15270, "likes": 173}, {"n": 18, "title": "推理档位能往下调吗", "tag": "算一笔账", "source": "https://x.com/ItsmeAjayKV/status/2133231724725416167/video/1", "post": "https://x.com/cfenghub/status/2133332819560796272", "reply": "", "original": "作者给出 high 档、耗时和用量，计划再降低档位。主文未列最终实付。", "move": "把档位变成读者关心的成本问题，再用场景细节解释值不值。数字要找到对应账单。", "draft": "跑 3D 场景，推理档位非得拉满吗？\n\n@ItsmeAjayKV 这次只开到 high，花了 75 分钟。\n\n换我会把镜头留在吊桥上，再降一档跑一遍。先看看桥板、绳子和流水，哪个最先露馅。", "views": 6837, "likes": 80}, {"n": 19, "title": "发布消息接一个实用问题", "tag": "追问证据", "source": "https://x.com/finkd/status/2133321305361613137/video/1", "post": "https://x.com/cfenghub/status/2133356435413365022", "reply": "https://x.com/cfenghub/status/2133422453418496052", "original": "发布帖介绍更长的生成和多轮编辑，提到逐步开放。", "move": "长风从新品转到自己的使用额度，稍后又补充疑问。榜单和额度都需要独立来源。", "draft": "视频能改好几轮，那改错一次怎么算？\n\n看了 Muse 这次的多轮编辑介绍，我想拿同一条片子试三次，先改灯光，再改天气，最后把灯光改回来。\n\n看看前两轮的改动还能剩多少。", "views": 12085, "likes": 31}, {"n": 20, "title": "骑龙之外，还能讲一口钟", "tag": "带人看细节", "source": "https://x.com/TokenGremlin/status/2133285790893633568/video/1", "post": "https://x.com/cfenghub/status/2133366063618273424", "reply": "https://x.com/cfenghub/status/2133366063911796747", "original": "作者从额外出现的骑龙玩法讲到角色、场景、任务和不同结局，举了还钟与埋钟的例子。", "move": "把长清单压成浏览器里骑龙的一个瞬间。重写时可以另挑一个会改变游戏体验的小动作。", "draft": "这游戏里能骑龙，我倒想先去埋一口钟。\n\n@TokenGremlin 说，把钟还回城，以后逛街会听见钟声。埋了它，整座城就安静下来。\n\n我喜欢这种支线。任务交了，走在路上还听得见自己的选择。", "views": 5582, "likes": 61}, {"n": 22, "title": "改一个字，世界跟着动", "tag": "带人看细节", "source": "https://x.com/RezAIT00/status/2133370190482030649/video/1", "post": "https://x.com/cfenghub/status/2133379033195049182", "reply": "", "original": "作者强调一次生成和模型猜测，没有给出足以确认新版本的依据。", "move": "挑出代码和场景互相影响的规则，把模型猜测放到次要位置。", "draft": "把天空写成蓝色，天就蓝了。把船的数量改一改，湖面也得跟着改。\n\n长风介绍的这段动画，最妙的是让观众学会了一条规则。等鼠标再动，你已经开始猜下一笔要改哪儿了。", "views": 836, "likes": 8}, {"n": 26, "title": "同一个作者换低档", "tag": "算一笔账", "source": "https://x.com/ItsmeAjayKV/status/2133425958518448296/video/1", "post": "https://x.com/cfenghub/status/2133442323367559567", "reply": "", "original": "作者提到低档推理、一次生成、高缓存命中和冰川场景。", "move": "接着上次的高档案例追问还能不能省。两次题材不同，写成新案例更准确。", "draft": "前一次开 high，这回 @ItsmeAjayKV 又把推理档位拧到了 low。\n\n冰川、融水、岸边的人都做了出来。\n\n不过这次连题目也换了。真要帮我省钱，能不能拿同一座冰川跑两档，顺手晒下两张账单？", "views": 5293, "likes": 55}, {"n": 27, "title": "从漫画里的一个机位走出去", "tag": "带人看细节", "source": "https://x.com/skirano/status/2133341050500698177/video/1", "post": "https://x.com/cfenghub/status/2133459471259279387", "reply": "", "original": "作者把一格漫画改造成可以探索的三维空间。", "move": "先叫醒共同记忆，再写从平面走进去的动作，最后把读者放回今天的生活。", "draft": "小时候看一格漫画，总想知道画框外面还有什么。\n\n@skirano 把这一格搭成了能逛的 3D 场景。换我进去，第一件事是绕到画面背后，看看当年画这格的人站在哪儿。", "views": 785, "likes": 8}, {"n": 28, "title": "古宅里能弹响的钢琴", "tag": "带人看细节", "source": "https://x.com/FreThoAI/status/2133321693116703125/video/1", "post": "https://x.com/cfenghub/status/2133476188970471719", "reply": "", "original": "作者介绍一处仍在制作的威尔士庄园，特别提到钢琴可以弹，建议在电脑上体验。", "move": "用推门的动作代替项目简介，环境越旧，能响的琴越出人意料。", "draft": "废弃庄园里最吓人的东西，可能是一架还能弹的钢琴。\n\n@FreThoAI 把威尔士的 Kinmel Hall 搬进了浏览器，特意提了一句，琴能弹。\n\n我敢进去逛。第一声，还是你来按吧。", "views": 869, "likes": 12}, {"n": 31, "title": "跑酷游戏与录屏谁更大", "tag": "追问证据", "source": "https://x.com/oguzsai/status/2133419415991377976/video/1", "post": "https://x.com/cfenghub/status/2133554724955972043", "reply": "", "original": "作者拿实机录屏回应质疑，交代了 5 小时 45 分、无导入模型、6 张生成贴图和 9.7 MB 文件。", "move": "长风用耗时和画面写效率。这里更值得练的是把「没导入模型」和「没用素材」分清。", "draft": "这游戏最占地方的，居然是证明它能玩的那段录像。\n\n按 @oguzsai 的说法，整个跑酷游戏装进了 9.7 MB 的 HTML。为了回应质疑录的 72 秒视频，存 28 份游戏都还有富余。", "views": 2290, "likes": 13}, {"n": 32, "title": "功能列表之外的走路姿势", "tag": "带人看细节", "source": "https://x.com/JakeSucky/status/2133608172569124912/video/1", "post": "https://x.com/cfenghub/status/2133695232751608110", "reply": "", "original": "来源帖列出大型社交区域里的交易、改装和训练等玩法。", "move": "把功能表和观众在意的走姿放到一起，制造落差。没核对评论时别替全体玩家发言。", "draft": "这段游戏演示能交易、改枪，还能练瞄准。\n\n我想先看走路。把角色从热闹的大厅挪到一面白墙前，光看膝盖怎么弯，还能认得出这个角色吗？", "views": 1920, "likes": 17}, {"n": 33, "title": "一个表情怎样展开成制作拆解", "tag": "讲清做法", "source": "https://x.com/eddietree/status/2133631916532486327/video/1", "post": "https://x.com/cfenghub/status/2133708570353106972", "reply": "", "original": "来源帖的配文只有一个 🚬。技术细节无法从这一行核实。", "move": "先摆工具，再用一句怎么做转入两个制作动作，末句呼应原帖的表情。技术信息另找出处。", "draft": "@eddietree 给这条片子只配了一个 🚬。\n\n长风的拆解提到了白模和点云。我倒想看看去掉材质的那一遍，光靠海浪的起伏，还能不能让人停下来？\n\n一支烟的工夫，够我看两遍了。", "views": 16587, "likes": 427}, {"n": 35, "title": "一只鸟怎么选武器", "tag": "带人看细节", "source": "https://x.com/aura_uniiiii/status/2133568002633453616/video/1", "post": "https://x.com/cfenghub/status/2133738517679181963", "reply": "", "original": "原帖给作品起了戏仿标题，表达自己被逗笑了。", "move": "只挑一个笑点，把游戏规则铺好再揭晓意外选择，把功劳落到分镜设计上。", "draft": "给一只鸟弹出武器选择盘，它会选什么？\n\n按长风讲的这个桥段，菜单转了一圈，它选了自己的嘴。\n\n专门画一大盘武器，就为了让观众把最显眼的答案忘掉。值。", "views": 549, "likes": 3}, {"n": 36, "title": "多花 15 美元能买回多久", "tag": "算一笔账", "source": "https://x.com/sshayahmet/status/2133526129151803767/video/1", "post": "https://x.com/cfenghub/status/2133751352438272079", "reply": "", "original": "同一张参考图做可漫游小屋。作者列了两份耗时和按 API 价格估算的费用。", "move": "从价格倍数切入，再让读者按预算和截止时间选。还可以把两个差值算成一句话。", "draft": "同一张图做成能逛的小屋，多花约 15 美元，能早 92 分钟拿到。\n\n按 @sshayahmet 这轮的 API 估价，DeepSeek 约 1.47 美元，Sonnet 约 16.55 美元。\n\n睡前开跑我选前者。客户两小时后要看？快的那版也迟了 3 分钟。", "views": 989, "likes": 6}, {"n": 40, "title": "同一个模型，为什么差这么多", "tag": "追问证据", "source": "https://x.com/Leo_Elory/status/2133653990613143603/video/1", "post": "https://x.com/cfenghub/status/2133781299844575258", "reply": "", "original": "作者列了浏览器游戏中的模型面数、并行分工、耗时和所用工具。", "move": "把别人能做、自家做不出的落差写进口语开头。末尾对套餐的猜测需要另证。", "draft": "同一个模型，怎么到了 @Leo_Elory 手里，光一条龙就有 80 万个多边形？\n\n作者还写了两个数，6 个子代理，5 小时。\n\n比起再要一份提示词，我更想看这 6 份活儿是怎么分的。", "views": 2079, "likes": 20}, {"n": 41, "title": "女儿放学后的足球赛", "tag": "让人试一把", "source": "https://x.com/guidorosso/status/2133612583173423566/video/1", "post": "https://x.com/cfenghub/status/2133798412416139428", "reply": "https://x.com/cfenghub/status/2133798412672000235", "original": "作者说灵感来自五岁女儿的课后足球，谈到 Rive 引擎和多人游戏。", "move": "用生活来历把开发工具和玩法串起来。回复给两个入口，玩家去踢，开发者去看工具。", "draft": "五岁女儿放学踢球，爸爸回家写了个多人足球游戏。\n\n@guidorosso 这条里，我最喜欢的是选题。做人生第一个小游戏，或许可以先想想，今晚你最想拉谁一起玩？", "views": 15777, "likes": 246}, {"n": 43, "title": "威尼斯与另一座城市", "tag": "追问证据", "source": "https://x.com/eminimnim/status/2133641419982311867/video/1", "post": "https://x.com/cfenghub/status/2133812505470259679", "reply": "https://x.com/cfenghub/status/2133812505747087608", "original": "来源帖说正着手做威尼斯，等比例历史还原是开发目标。", "move": "飞越城市的视角很抓人。核对首评时，墨西哥城链接要标成另一作品，不能当作威尼斯入口。", "draft": "如果能飞进文艺复兴时期的威尼斯，你会先去哪儿？\n\n@eminimnim 正在做这座城，目标是尽量按当年的比例还原。\n\n我想顺着大运河找一座桥，再翻张老地图，看桥两头的路通向哪儿。", "views": 4115, "likes": 70}, {"n": 45, "title": "用一个熟悉的动作讲混搭", "tag": "带人看细节", "source": "https://x.com/versashotz/status/2133684716309979214/video/1", "post": "https://x.com/cfenghub/status/2133825672246423854", "reply": "", "original": "来源帖把两种流行文化元素放到一起。", "move": "补上高楼之间摆荡的动作，让没看过原梗的人也能接上。", "draft": "一看到海边那排高楼，我就在等她上车。\n\n结果长风讲的这段里，人家是从楼和楼之间荡过去的。\n\n这下好了，整条街都不用修停车场了。", "views": 1026, "likes": 4}, {"n": 46, "title": "把城市片交给本地人", "tag": "留点余味", "source": "https://x.com/LeeLinAI123/status/2133710615005044998/video/1", "post": "https://x.com/cfenghub/status/2133844512896414180", "reply": "", "original": "作者只说这是又一支用 AI 做的城市宣传片，地点是重庆。", "move": "把城市名变成点名邀请。换个问法，让本地人有具体的经验可分享。", "draft": "重庆的朋友来当回导演吧。\n\n再给这支片子加一个镜头，只准拍你每天上下班经过的地方。你会把机位架在哪儿？", "views": 538, "likes": 7}, {"n": 48, "title": "一支预告片真的卖出去了吗", "tag": "追问证据", "source": "https://x.com/0xCortexl/status/2133580878173348199/video/1", "post": "https://x.com/cfenghub/status/2133867081590616177", "reply": "", "original": "来源帖讲了低成本制作和高价成交的故事，正文未给出买方确认。", "move": "先把传闻当疑问，再拆开作品质量和交易证据。未见证据时保留未知。", "draft": "这支预告片最吸引人的那一幕，视频里拍不到。\n\n有人说片子卖了 7200 美元。那是买成片、买授权，还是连工程和修改都包了？\n\n没见到买方确认之前，这个数我不会拿去给客户报价。", "views": 4799, "likes": 36}, {"n": 51, "title": "早餐动画的审美从哪来", "tag": "追问证据", "source": "https://x.com/ChrisGPT/status/2133861027964174520/video/1", "post": "https://x.com/cfenghub/status/2133912165073731930", "reply": "", "original": "来源帖用一句话强调审美，提到动画所用的模型。", "move": "把抽象判断落到早餐、灯光和连续动作，最后把好奇心交还给创作者。", "draft": "长风提到这段早餐动画里，有切菜、炒菜，还有捧着茶杯慢慢喝的工夫。\n\n我最想问 @ChrisGPT 的是，做完这么多动作，你是怎么决定让角色停多久的？", "views": 1232, "likes": 13}, {"n": 58, "title": "给镜头出一道返工题", "tag": "算一笔账", "source": "https://x.com/DanielZambrini/status/2133897224996389142/video/1", "post": "https://x.com/cfenghub/status/2134100653974974953", "reply": "", "original": "来源帖给出六小时制作、按 API 价格折算的费用和纯代码创作的说法。", "move": "跟着飞行轨迹写，再问同样运镜需要调几遍。换成一道具体改稿题会更好回答。", "draft": "给 @DanielZambrini 这段飞行镜头出道改稿题。\n\n贴着水面多飞两秒，开头和结尾都别动。\n\n作者说原片用代码做了 6 小时。真要选制作工具，我想再给这次小改动单独掐个表。", "views": 1692, "likes": 20}, {"n": 61, "title": "发条链接，约人跑一局", "tag": "让人试一把", "source": "https://x.com/ombrageplays/status/2133922724364124357/video/1", "post": "https://x.com/cfenghub/status/2134130601498161506", "reply": "https://x.com/cfenghub/status/2134130601812787360", "original": "作者介绍七条赛道、单人跑酷、分享链接一对一，以及背后的开发工具。", "move": "先写约朋友玩的门槛，再挑赛道特色，试玩入口单独给。", "draft": "以前约朋友联机，第一句是「你下好了吗？」\n\n@ombrageplays 做的 Farline，发条链接就能在浏览器里单挑。七条赛道，谁先摔下去谁请咖啡。\n\n这下最费时间的可能是等朋友回消息。", "views": 2690, "likes": 37}, {"n": 65, "title": "把多工具制作拆成一个交接点", "tag": "讲清做法", "source": "https://x.com/chazm_ball/status/2134099668636160373/video/1", "post": "https://x.com/cfenghub/status/2134158787091083744", "reply": "", "original": "作者发布开发日记，说明代码、3D 资产、影像和声音的大致分工，打算继续分享流程。", "move": "把工具列表拆成先后步骤，再挑最难返工的一处。细分做法须另查教程，不从名称反推。", "draft": "做这种游戏，我最想看的素材是那张灰扑扑的白模截图。\n\n长风在拆解里提到，可以拿它去定画面，再回到 3D 场景改材质。\n\n下次改夜景，我会先留住同一个机位。否则两张图一比，连哪里变好了都说不准。", "views": 1016, "likes": 10}, {"n": 66, "title": "反应短句要给人留个空位", "tag": "留点余味", "source": "https://x.com/incel_aidigino/status/2134035214405894477/video/1", "post": "https://x.com/cfenghub/status/2134171435086295336", "reply": "", "original": "来源帖用意大利语表达惊讶，没有说明技术路线。", "move": "把一声惊呼换成目标受众熟悉的联想。素材只支持感受时就停在感受。", "draft": "这段适合跟小时候一起追番的人看。刚想解释两句，估计旁边那位已经把招式喊出来了。", "views": 606, "likes": 7}, {"n": 67, "title": "从冬景里挑一个动作", "tag": "讲清做法", "source": "https://x.com/xikhar/status/2134103123442708601/video/1", "post": "https://x.com/cfenghub/status/2134189629494661400", "reply": "https://x.com/cfenghub/status/2134189720968237381", "original": "作者说是代码绘制和动画，给出了 pixelcore 的安装入口。", "move": "沿着动物和小镇的动作带读者逛，再把风格迁到游戏过场或壁纸，仓库放回复。", "draft": "想学 @xikhar 这段像素冬景，我会先把作业缩到只剩一个水车。\n\n让轮子转起来，河水跟着走。循环十遍，看看能不能找到接缝。\n\n这个小角落做好了，就够当一个游戏的等候画面。", "views": 327, "likes": 3}, {"n": 69, "title": "电影何时把镜头交给你", "tag": "带人看细节", "source": "https://x.com/romainhuet/status/2134115830837526898/video/1", "post": "https://x.com/cfenghub/status/2134212907202208077", "reply": "", "original": "作者从家乡记忆谈起，介绍在电影飞行途中接过镜头，从 Blender 渲染转入 WebGL 探索。", "move": "把可操作的概念讲成走进电影，再用建筑和潮汐补充细节。精确历史数字要另查。", "draft": "这趟去圣米歇尔山，我想半路把导演的镜头抢过来。\n\n@romainhuet 做的交互影片，飞到一半就能接手相机，从预先渲好的画面切进可以自己逛的网页。\n\n你们先上山，我想沿着海边绕一圈。", "views": 626, "likes": 5}, {"n": 71, "title": "瀑布里的破绽", "tag": "追问证据", "source": "https://x.com/eridots/status/2134370931929657472/video/1", "post": "https://x.com/cfenghub/status/2134422021589131394", "reply": "", "original": "作者讲地形侵蚀的生成方式，也主动说了瀑布上游还没有河。", "move": "把作者已经给出的答案藏到问题里，请观众抓具体漏洞。练习时用一条方向提示替代泛问。", "draft": "找这段风景里的破绽，沿着瀑布倒着走就行。\n\n@eridots 连水流怎么侵蚀山坡都算了，却留了一件最基本的事没补上。\n\n这水，从哪儿来的？", "views": 1663, "likes": 23}, {"n": 72, "title": "成语的后半拍", "tag": "带人看细节", "source": "https://x.com/wiw04535212/status/2134169025739735512/video/1", "post": "https://x.com/cfenghub/status/2134435107750416520", "reply": "", "original": "原帖只写了一个成语。", "move": "利用所有人都知道的结局，接一个意外后果。重写可以把答案留给视频。", "draft": "画龙点睛这故事，小时候听到龙飞走就讲完了。\n\n这回别急着划走。龙起飞的时候，盯住画画那个人。", "views": 222, "likes": 0}, {"n": 73, "title": "一年绕回一盏灯", "tag": "留点余味", "source": "https://x.com/xikhar/status/2134340421425995878/video/1", "post": "https://x.com/cfenghub/status/2134449200486285550", "reply": "", "original": "作者提到一段之前做好的 pixelcore 四季场景。", "move": "把季节变化和年末心情接起来，用一直在的灯塔收住。", "draft": "春天那点绿刚冒出来，怎么又下雪了。\n\n这组像素画就像年底翻手机相册。来回划了几下，一年过去了。\n\n还好，绕了一圈，又看见那盏灯。", "views": 1156, "likes": 23}, {"n": 75, "title": "把轨道几何变成观察题", "tag": "留点余味", "source": "https://x.com/ExploreCosmos_/status/2134117682555302319/video/1", "post": "https://x.com/cfenghub/status/2134477889827393877", "reply": "", "original": "来源帖给出太阳、地球和月球的轨道几何主题。", "move": "把术语换成直觉上的惊讶，邀请非专业读者看线条。别把示意图说成精确观测。", "draft": "画圆的时候，谁在握笔，谁在挪纸？\n\n看这组日、地、月的轨迹，我想先选一个当桌面，再换一个。猜猜哪条线会变得最不像原来？", "views": 381, "likes": 5}, {"n": 77, "title": "把数学作业本写成游乐场", "tag": "带人看细节", "source": "https://x.com/devteamdrew/status/2134311005387636881/video/1", "post": "https://x.com/cfenghub/status/2134509863086813669", "reply": "", "original": "来源帖只提模型组合与工具。", "move": "把技术名单换成作业本里的动作，最后借共同记忆收住。没有亲身故事也可以用一句双关。", "draft": "终于知道抛物线画歪了有什么后果。\n\n长风介绍的这段动画里，火柴人顺着 y = x² 往上跑。\n\n下次画函数图像，麻烦把线接好。上面真有人。", "views": 323, "likes": 1}, {"n": 78, "title": "两台跑车，先看托盘", "tag": "算一笔账", "source": "https://x.com/pr0mptcat/status/2134320353962778698/video/1", "post": "https://x.com/cfenghub/status/2134524698415219178", "reply": "", "original": "作者质疑价格，说明是同一道 Three.js 题，提到真实感、灯光和环境细节。", "move": "把抽象的质感拆成可定位的部件，按构图、反射和运动对照。单次样例只评这一轮。", "draft": "两段跑车空投，想挑做得细的那版，先把车标遮住。\n\n长风拆这组对比时提到一个好地方，车底的托盘。绑带绕到哪儿，伞绳怎么接，落地时靠什么缓冲？\n\n光看这三个地方，就够我回放一遍了。", "views": 840, "likes": 7}];
+const el = id => document.getElementById(id);
+const text = (id,value) => {el(id).textContent=value};
+const number = n => '#' + String(n).padStart(2,'0');
+const tag = el('tag'), jump = el('jump'), url = el('url'), body = el('bodyText'), copy = el('copy');
+let current = cases.find(c=>c.n===5) || cases[0], filtered = cases;
+const excluded = new Set(cases.flatMap(c=>[c.post,c.reply]).map(v=>v?.match(/\/status\/(\d+)/)?.[1]).filter(Boolean));
+function videoLink(input){
+  const value = input.trim();
+  if(!value) return {note:'粘贴本批长风主帖会自动找回视频来源。'};
+  const m = value.match(/^https?:\/\/(?:(?:www|mobile)\.)?(?:x|twitter)\.com\/([a-z0-9_]{1,15})\/status\/([1-9]\d*)(?:\/video\/([1-9]\d*))?\/?(?:[?#][^\s]*)?$/i);
+  if(!m || m[1].toLowerCase()==='i') return {error:'请输入含作者账号和数字编号的 X 原帖或视频链接。'};
+  const found=cases.find(c=>c.post.endsWith('/'+m[2]));
+  if(found && m[1].toLowerCase()==='cfenghub' && (!m[3] || m[3]==='1')){
+    return {link:found.source,note:'已匹配 '+number(found.n)+'「'+found.title+'」，采用 @'+found.source.split('/')[3]+' 的视频地址。'};
+  }
+  if(m[1].toLowerCase()==='cfenghub' && !found) return {error:'本页仅能还原这 41 条解读。请点视频下的「来自」找到源帖。'};
+  if(excluded.has(m[2])) return {error:'这是长风的解读帖或回复。请使用原视频帖或对应主帖的链接。'};
+  return {
+    link:'https://x.com/'+m[1]+'/status/'+m[2]+'/video/'+(m[3]||'1'),
+    note:m[3] ? '已保留视频序号 '+m[3]+'。请核对所选片段。':'已按单视频帖生成链接。请确认这条原帖只有目标视频。'
+  };
+}
+function go(c){
+  current=c;
+  const index=filtered.indexOf(c);
+  jump.value=String(c.n);
+  text('label',number(c.n)+'　'+c.tag);
+  text('count','第 '+(index+1)+' / '+filtered.length+' 例');
+  text('subject',c.title);
+  text('original',c.original);
+  text('move',c.move);
+  text('sample',c.draft);el('fact').hidden=c.n!==5;
+  text('stats','归档时主帖曝光 '+c.views.toLocaleString('zh-CN')+' 次，获赞 '+c.likes.toLocaleString('zh-CN')+' 次。');
+  for(const id of ['source','post','reply']){
+    const valid=/^https:\/\/x\.com\/[a-z0-9_]+\/status\/\d+(?:\/video\/[1-9]\d*)?$/i.test(c[id]||'');
+    el(id).hidden=!valid;
+    if(valid) el(id).href=c[id];
+    else el(id).removeAttribute('href');
+  }
+  const handle=c.source?.split('/')[3];
+  text('source','视频源帖'+(handle?' @'+handle:'')+' ↗');
+  el('prev').disabled=el('next').disabled=filtered.length<2;
+}
+function filter(){
+  filtered=cases.filter(c=>!tag.value||c.tag===tag.value);
+  jump.replaceChildren(...filtered.map(c=>new Option(number(c.n)+'　'+c.title,String(c.n))));
+  go(filtered.includes(current)?current:filtered[0]);
+}
+tag.add(new Option('全部写法',''));
+for (const name of new Set(cases.map(c=>c.tag))) tag.add(new Option(name,name));
+tag.onchange=filter;
+jump.onchange=()=>go(filtered.find(c=>String(c.n)===jump.value));
+for(const [id,step] of [['prev',-1],['next',1]]){
+  el(id).onclick=()=>go(filtered[(filtered.indexOf(current)+step+filtered.length)%filtered.length]);
+}
+let assembled='';
+function update(){
+  const result=videoLink(url.value), words=body.value.trim();
+  const duplicate=/https?:\/\/(?:(?:www|mobile)\.)?(?:x|twitter)\.com\/[a-z0-9_]+\/status\/\d+\/video\/\d+/i.test(words);
+  text('feedback',result.error||result.note);
+  el('feedback').dataset.tone=result.error?'error':'';
+  url.setAttribute('aria-invalid',String(Boolean(result.error)));
+  text('lastLine',result.link||'末行会自动附上视频源链接');
+  assembled=words&&result.link&&!duplicate?words+'\n'+result.link:'';
+  copy.disabled=!assembled;
+  const count=window.localWeight(assembled||words);
+  text('weight',words?'加权 '+count+' / 280'+(count>280?' · 超出普通帖限制':''):'');
+  el('weight').dataset.tone=count>280?'error':'';
+  text('status',duplicate?'请从配文中删去视频链接，末行会自动附上。':'');
+  el('status').dataset.tone=duplicate?'error':'';
+  el('fallback').hidden=true;
+  el('fallback').value='';
+}
+url.oninput=body.oninput=update;
+el('apply').onclick=()=>{
+  if ((url.value.trim()||body.value.trim()) && (url.value!==current.source || body.value!==current.draft)
+    && !confirm('用本例的视频链接和示范文字替换练习区里的内容？')) return;
+  url.value=current.source||'';
+  body.value=current.draft;
+  update();
+  if(window.matchMedia('(max-width:870px)').matches) el('editor').scrollIntoView({block:'start'});
+  body.focus({preventScroll:true});
+};
+copy.onclick=async()=>{
+  const draft=assembled;
+  if(!draft) return;
+  try{
+    await navigator.clipboard.writeText(draft);
+    if(draft===assembled) text('status','已复制整条草稿。请到 X 核对视频和来源。');
+  }catch{
+    if(draft!==assembled) return;
+    const fallback=el('fallback');
+    fallback.value=draft;
+    fallback.hidden=false;
+    fallback.focus();
+    fallback.select();
+    text('status','浏览器未允许自动复制，请手动复制下方选中的全文。');
+  }
+};
+filter();
+update();
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
 interface:
-  display_name: "X 视频转发解读"
-  short_description: "根据视频中可见的操作和结果，撰写中文解读主帖与首条评论"
-  default_prompt: "用 $x-video-repost-commentary 根据这段产品演示写一条中文 X 视频解读和首条评论，保留原视频链接，只交付草稿。"
+  display_name: "X 视频引用配文 · CF 长风"
+  short_description: "从 X 原视频提炼看点，写中文主帖、保留来源并按需补资源首评"
+  default_prompt: "用 $x-video-repost-commentary 按 CF 长风的写法解读这条 X 视频，写一条能直接粘贴的中文主帖，末行保留原视频来源。"
