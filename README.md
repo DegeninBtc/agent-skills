@@ -41,6 +41,7 @@
 | 把录屏剪成产品演示 | [产品发布片导演](skills/launch-film-director/SKILL.md) | 选出能看清操作与结果的镜头，按时间码检查转场和节奏。[局部卡顿检测](skills/launch-film-director/scripts/check_cadence.py) |
 | 保留原片表演，替换人物或环境 | [AI 写实视频重制](skills/ai-realistic-video-remake/SKILL.md) | 用获准使用的素材先做单人短试片，检查口型、对白和遮挡。[安装与运行](skills/ai-realistic-video-remake/references/run.md) · [镜头与表演](skills/ai-realistic-video-remake/references/direction.md) |
 | 按分享短链归档作品 | [抖音视频与图文下载](skills/douyin-download/SKILL.md) | [下载脚本](skills/douyin-download/scripts/download_douyin.py)会将短链交给第三方解析，核验视频并把结果写入 `manifest.json`。 |
+| 把故事做成无旁白卡点动画 | [卡点故事动画工作流](skills/beat-animation-workflow/SKILL.md) | 从拆片、选题、剧本、选曲做到渲染和复盘。渲染需另装 [Beat Story](https://github.com/QuadeFlux/beat-story)。[剧本格式](skills/beat-animation-workflow/references/story.md) · [拆片指南](skills/beat-animation-workflow/references/breakdown.md) · [声画对齐脚本](skills/beat-animation-workflow/scripts/av_sync.py) |
 
 ## X 内容创作
 

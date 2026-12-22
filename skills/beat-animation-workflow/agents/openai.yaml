@@ -1,0 +1,4 @@
+interface:
+  display_name: "卡点故事动画工作流"
+  short_description: "从拆片、选题、剧本、选曲到 Beat Story 渲染与发布，先确认节奏再精修"
+  default_prompt: "用 $beat-animation-workflow 把我这个故事做成 20 秒无旁白卡点动画，先给我剧本确认。"
