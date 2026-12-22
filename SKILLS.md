@@ -57,6 +57,7 @@ Choose a web tour for free movement, a guided walkthrough for a fixed route, or 
 | [`$launch-film-director`](skills/launch-film-director/SKILL.md) | **产品演示**　把录屏剪成 30 秒发布片。保留点击到结果出现的完整过程，列出卡顿的时间码。 | **Product demo** — Cut this screen recording into a 30-second launch film. Show the entire sequence from click to result and flag any stutters by timecode. |
 | [`$ai-realistic-video-remake`](skills/ai-realistic-video-remake/SKILL.md) | **原片换景**　用这张背景图替换口播的背景，保留原声和表情。先导出三秒试片，检查发丝边缘。 | **Background replacement** — Replace the background in this talking-head clip with the supplied image. Keep the voice and expressions. Export a three-second test to check the hair edges. |
 | [`$douyin-download`](skills/douyin-download/SKILL.md) | **抖音归档**　按这份短链清单保存视频和图文，核验视频分辨率，在清单里标出失败项。 | **Douyin archive** — Save the videos and photo posts from these share links. Verify video resolution and flag failed items in the manifest. |
+| [`$beat-animation-workflow`](skills/beat-animation-workflow/SKILL.md) | **卡点故事动画**　把“甲方说只改一处”做成 20 秒无旁白动画，反转踩在重拍上。先给我剧本确认。 | **Beat-synced story** — Turn “the client only wants one small change” into a 20-second animation without narration. Land the twist on the strongest beat and show me the script first. |
 
 下载脚本会将抖音短链发送至第三方服务 `api.bugpk.com`。
 

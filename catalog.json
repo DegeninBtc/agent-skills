@@ -28,6 +28,11 @@
       "主入口": "launch-film-director"
     }
   },
+  "故事动画": {
+    "无旁白卡点动画": {
+      "主入口": "beat-animation-workflow"
+    }
+  },
   "开发与任务管理": {
     "推理预算与验收": {
       "主入口": "codex-task-budget"
