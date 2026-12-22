@@ -52,6 +52,19 @@
     },
     "X 运营与连载复盘": {
       "主入口": "x-levi-ops"
+    },
+    "微信公众号写作": {
+      "主入口": "gzh-daily-editor",
+      "账号定位": "gzh-positioning",
+      "赛道分析": "baokuan-article-analysis",
+      "热门样本": "gzh-explosive-content-detector",
+      "长文": "gzh-longform-writer",
+      "短文": "gzh-short-post",
+      "标题": "baokuan-title-generator",
+      "头图": "space-gzh-cover",
+      "图表": "space-chart-image",
+      "关系图": "space-text-logic-diagram",
+      "排版": "space-wechat-layout"
     }
   }
 }

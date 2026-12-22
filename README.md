@@ -2,7 +2,7 @@
 
 [中英对照与调用示例 · Bilingual guide](SKILLS.md) · [分层目录 JSON](catalog.json) · [安装与维护](#安装与维护)
 
-[户型漫游](#户型漫游) · [建筑与室内展示](#建筑与室内展示) · [视频制作与素材](#视频制作与素材) · [X 内容创作](#x-内容创作) · [开发与任务管理](#开发与任务管理)
+[户型漫游](#户型漫游) · [建筑与室内展示](#建筑与室内展示) · [视频制作与素材](#视频制作与素材) · [X 内容创作](#x-内容创作) · [公众号写作](#公众号写作) · [开发与任务管理](#开发与任务管理)
 
 ## 户型漫游
 
@@ -50,13 +50,37 @@
 | 把新闻、截图或观点写成短帖 | [兴雨风格短帖](skills/x-rainy-viral-copy/SKILL.md) | 围绕同一事件尝试不同切入点，或为单图写一句配文。[八种话术模板](skills/x-rainy-viral-copy/references/rhetoric-formulas.md) · [原文示例](skills/x-rainy-viral-copy/references/viral-examples.md) |
 | 把自己的作品做成 X 连载 | [X 运营 · 卧云主帖拆解](skills/x-levi-ops/SKILL.md) | 从样片里找选题，写主帖和首评，按读者反馈跟进，再用试用或预约数据复盘。[案例拆解](skills/x-levi-ops/references/study.md) · [排期与复盘示例](skills/x-levi-ops/references/workshop.md) |
 
+## 公众号写作
+
+从 [`$gzh-daily-editor`](skills/gzh-daily-editor/SKILL.md) 开始，附上一段口述、一份笔记或半篇草稿。完整流程需要把下表的 11 个目录并排安装。只用其中一项时，可单独安装对应的专项技能。
+
+> 用 `$gzh-daily-editor` 把这份实测记录写成 600 字的公众号文章。保留原话，没计时的地方不要写节省了多少时间。给我三个标题和排版预览。
+
+| 环节 | 技能 | 用途 |
+| --- | --- | --- |
+| 主入口 | [公众号日更编辑](skills/gzh-daily-editor/SKILL.md) | 从口述、草稿到整篇预览，按需衔接下面十个环节。 |
+| 账号定位 | [账号定位](skills/gzh-positioning/SKILL.md) | 从作品反推读者需要，写简介、欢迎语和菜单。 |
+| 赛道分析 | [赛道分析](skills/baokuan-article-analysis/SKILL.md) | 用本地 CSV 或线上样本比较多个方向，生成 HTML 和 JSON。 |
+| 热门样本 | [热门文章样本](skills/gzh-explosive-content-detector/SKILL.md) | 按主题筛选低粉高阅读等榜单样本，标明日期与数据缺口。 |
+| 长文 | [长文与局部补写](skills/gzh-longform-writer/SKILL.md) | 按素材选择六种写法，也可以只补指定的空缺。 |
+| 短文 | [公众号短文](skills/gzh-short-post/SKILL.md) | 把一次观察或长稿压成一个有证据的判断。 |
+| 标题 | [标题筛选](skills/baokuan-title-generator/SKILL.md) | 从正文核对标题承诺，按用途比较候选和风险。 |
+| 头图 | [横版头图](skills/space-gzh-cover/SKILL.md) | 按 2.35:1 构图，核对方形裁切与缩略图的可读性。 |
+| 图表 | [图表配图](skills/space-chart-image/SKILL.md) | 把步骤、系统结构或对比信息做成有图注的配图。 |
+| 关系图 | [逻辑关系图](skills/space-text-logic-diagram/SKILL.md) | 从段落中提取关系，生成可编辑的 SVG 和独立页面。 |
+| 排版 | [整篇排版](skills/space-wechat-layout/SKILL.md) | Markdown 转离线预览，切换手机宽度，单独复制正文。 |
+
+[示例稿](skills/space-wechat-layout/assets/example.md) · [离线排版示例（下载后打开）](skills/space-wechat-layout/assets/example.html) · [CSV 表头](skills/baokuan-article-analysis/references/topics.csv) · [实操与复盘](skills/gzh-daily-editor/references/workshop.md) · [来源与许可](WECHAT-NOTICES.md)
+
+脚本建议使用 Python 3.10 或更高版本，封面检查另需 Pillow。两项在线选题工具共用第三方服务 `onetotenvip.com`，只发送公开检索词、起始日期和固定来源标识。服务不可用时，可用自己的 CSV 离线分析。文稿和预览留在本地，图片需在微信后台另行上传。
+
 ## 开发与任务管理
 
 [Codex 任务预算与验收](skills/codex-task-budget/SKILL.md)适合在长任务开始前选推理强度、缩减输入、约定停止条件。用[离线计算器](skills/codex-task-budget/scripts/compare_costs.py)和自己的费率，比较单次调用成本与完成一次合格交付的成本。
 
 ## 安装与维护
 
-1. 点击技能名查看 `SKILL.md`。将整个 `skills/<技能名>/` 目录复制到宿主的技能目录，保留随附的脚本、素材和参考文件。每个技能可单独安装。
+1. 点击技能名查看 `SKILL.md`。将整个 `skills/<技能名>/` 目录复制到宿主的技能目录，保留随附的脚本、素材和参考文件。需要多个技能协作时，按对应章节说明并排安装。
 2. 在支持显式调用的宿主中输入 `$技能名`，附上材料和目标。可从[中英对照表](SKILLS.md)挑选示例。部分建筑流程整理自 Gemini，实际出图、视频续写或三维渲染需要相应工具。只要分镜或提示词时可直接说明。
 3. 新增技能时，保持目录名与 `SKILL.md` 中的 `name` 一致，补齐 `description` 和 `agents/openai.yaml`，同步更新本页、双语示例和 [catalog.json](catalog.json)。同一流程下的材质、灯光和声音变体放在 `references/`。
 4. 在仓库根目录运行 `python3 scripts/check_catalog.py` 检查目录、调用名、双语条目和本地链接。检查工具需要 Python 3 和 PyYAML，可在虚拟环境中运行 `python3 -m pip install PyYAML` 安装依赖。

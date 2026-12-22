@@ -1,6 +1,6 @@
 # 技能速查 · Skill guide
 
-[首页 · Home](README.md) · [漫游 · Tours](#tours) · [建筑 · Architecture](#architecture) · [视频 · Video](#video) · [写作 · Writing](#writing) · [开发 · Development](#development) · [JSON](catalog.json)
+[首页 · Home](README.md) · [漫游 · Tours](#tours) · [建筑 · Architecture](#architecture) · [视频 · Video](#video) · [写作 · Writing](#writing) · [公众号 · WeChat](#wechat) · [开发 · Development](#development) · [JSON](catalog.json)
 
 **用法**　点击第一列查看工作流。安装时复制完整的 `skills/<技能名>/` 文件夹。使用时把第一列的调用名放在中文或英文示例前，附上对应素材。
 
@@ -75,6 +75,32 @@ The examples below request posts in Chinese, even when the prompt is in English.
 | [`$x-video-repost-commentary`](skills/x-video-repost-commentary/SKILL.md) | **视频引用配文**　按 CF 长风的写法，挑一个值得回看的动作写中文主帖。末行附原视频链接，找到实用资料再写首评。 | **Video commentary** — Draft a Chinese X post about one moment worth replaying. Put the source video link on the last line and add a first reply only if you find useful resources. |
 | [`$x-rainy-viral-copy`](skills/x-rainy-viral-copy/SKILL.md) | **兴雨风格短帖**　根据这张 AI 产品更新截图写三条中文短帖，分别从价格、使用场景和意外变化切入。 | **Rainy-style short posts** — Write three short Chinese posts about this AI product update screenshot. Cover price, a use case, and a surprising change, one angle per post. |
 | [`$x-levi-ops`](skills/x-levi-ops/SKILL.md) | **X 运营**　用这组深圳春笋的日景和夜景图写中文主帖与首评。根据读者可能提出的问题，安排下一次对照测试。 | **X series planning** — Write a Chinese post and first reply using these day and night views of Shenzhen’s Spring Bamboo tower. Plan the next comparison around likely reader questions. |
+
+<a id="wechat"></a>
+
+## 公众号写作 · WeChat Official Accounts
+
+完整工作流请将以下 11 个目录装在同一层级。单独排版或写作可只安装对应专项技能。
+
+Install all 11 folders side by side for the complete workflow. For individual tasks, install the relevant specialist skill.
+
+| 调用名 · Skill | 中文示例 | English prompt |
+| --- | --- | --- |
+| [`$gzh-daily-editor`](skills/gzh-daily-editor/SKILL.md) | **公众号日更编辑**　把这段口述写成公众号文章，给三个标题和可复制的排版，保留我没想通的问题。 | **Daily editor** — Turn this voice note into a Chinese WeChat article. Keep my open questions and give me three headlines and a copyable preview. |
+| [`$gzh-positioning`](skills/gzh-positioning/SKILL.md) | **账号定位**　从这五篇文章提炼定位，给我简介、关注回复和有内容可挂的菜单。 | **Positioning** — Use these five articles to draft a profile, a welcome message and a menu that points to existing material. |
+| [`$baokuan-article-analysis`](skills/baokuan-article-analysis/SKILL.md) | **赛道分析**　只用这份 CSV 比较 AI 实测和教程的分享表现，缺少的数据留空。 | **Topic analysis** — Compare shares for AI tests and tutorials using only this CSV. Keep missing counts distinct from zeros. |
+| [`$gzh-explosive-content-detector`](skills/gzh-explosive-content-detector/SKILL.md) | **热门文章样本**　找过去七天关于 AI 制图的低粉高阅读文章，列出日期、原文和能借鉴的问题。 | **Article discovery** — Find posts on AI drawing from the past seven days with high readership relative to audience size. Include dates, sources and useful questions. |
+| [`$gzh-longform-writer`](skills/gzh-longform-writer/SKILL.md) | **长文与局部补写**　只补这份稿子里的 xxx，原句和顺序不动。没证据的地方保留原空。 | **Long form** — Fill only the xxx gaps in this draft. Preserve sentence order and leave unsupported gaps open. |
+| [`$gzh-short-post`](skills/gzh-short-post/SKILL.md) | **公众号短文**　用 500 字写清楚这一次实测，保留一个最说明问题的细节。 | **Short post** — Explain this test in 500 Chinese characters, keeping the most telling detail. |
+| [`$baokuan-title-generator`](skills/baokuan-title-generator/SKILL.md) | **标题筛选**　给这篇稿子挑三个标题，指出正文里哪句话能兑现各自的承诺。 | **Headlines** — Suggest three headlines and identify the sentence that supports each promise. |
+| [`$space-gzh-cover`](skills/space-gzh-cover/SKILL.md) | **横版头图**　为这篇文章做头图，确认方形分享预览里还能读到核心词。 | **Cover** — Make a wide article cover and check that the key phrase stays readable in the square crop. |
+| [`$space-chart-image`](skills/space-chart-image/SKILL.md) | **图表配图**　把教程画成一张流程图，标清失败后从哪一步重新开始。 | **Chart illustration** — Draw a flowchart of this tutorial and show where to resume if a step fails. |
+| [`$space-text-logic-diagram`](skills/space-text-logic-diagram/SKILL.md) | **逻辑关系图**　把这三段的递进关系画出来，保留适用条件，给可编辑的 HTML。 | **Logic diagram** — Diagram the reasoning in these paragraphs. Preserve the conditions and provide editable HTML. |
+| [`$space-wechat-layout`](skills/space-wechat-layout/SKILL.md) | **整篇排版**　保留原文和链接，排成一份可复制到公众号的手机预览。 | **Layout** — Keep the text and links intact. Create an offline mobile preview with a button to copy the article body. |
+
+两个在线榜单查询都使用 `onetotenvip.com`。若不想联网，可提供本地 CSV 给赛道分析技能。
+
+Both online ranking tools query `onetotenvip.com`. For offline analysis, supply a local CSV to the topic analysis skill.
 
 <a id="development"></a>
 

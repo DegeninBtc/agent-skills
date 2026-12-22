@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20 张发票少填了 15 张，就省下了 75% 的时间？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0f1ef;color:#1c2422;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+header{background:#fff;border-bottom:1px solid #d9dcd8;position:sticky;top:0;z-index:2}
+nav{max-width:960px;padding:16px 20px;margin:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:17px;line-height:1.5;flex:1 1 230px;overflow-wrap:anywhere;margin:0 12px 0 0}
+button{font:inherit;cursor:pointer;border:1px solid #d9dcd8;border-radius:7px;background:#fff;padding:8px 13px;color:#343f39}
+button:hover{border-color:#155bb5}
+#copy{color:white;background:#155bb5;border-color:#155bb5;font-weight:600}
+main{margin:0 auto 48px;padding:0 12px;max-width:701px}
+aside{padding:16px 0;color:#525d56;font-size:14px}
+aside strong{display:block;color:#8d4c10}
+#article{width:100%;margin:auto;box-shadow:0 2px 12px #1725170a}
+#article.mobile{max-width:375px}
+@media(max-width:620px){nav{padding:12px;gap:6px}h1{flex-basis:100%}button{flex:auto;font-size:14px;padding:7px}header{position:static}}
+</style>
+<header><nav>
+<h1>20 张发票少填了 15 张，就省下了 75% 的时间？</h1>
+<button id="width" aria-pressed="false">手机预览</button>
+<button id="select">选中正文</button>
+<button id="copy">复制到公众号</button>
+</nav></header>
+<main>
+<aside><strong></strong><span id="status" role="status">复制后粘贴到公众号正文区，再核对手机预览。</span></aside>
+<div id="article"><section style="max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 12px;background:#ffffff;color:#202124;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif;font-size:16px;line-height:1.9;letter-spacing:0.035em;overflow-wrap:anywhere;text-align:left">
+<p style="margin:0 0 18px">假设现在有 20 张发票。识别工具自动填好了其中 15 张，剩下 5 张的号码还得翻出原件，一个数字一个数字地敲回去。</p>
+<p style="margin:0 0 18px">看到这组演示数据，最容易顺手写下一句“效率提高了 75%”。</p>
+<p style="margin:0 0 18px">可从头到尾，没人按过秒表。</p>
+<h2 style="font-weight:700;line-height:1.45;font-size:21px;margin:24px 0 14px;color:#155bb5;border-left:4px solid #155bb5;padding-left:10px">这笔账能算到哪一步</h2>
+<table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;line-height:1.6;margin:15px 0 22px;word-break:break-word">
+<tr>
+<th style="text-align:left;padding:7px;border:1px solid #dae4f0;background:#eaf3ff">记录</th>
+<th style="text-align:left;padding:7px;border:1px solid #dae4f0;background:#eaf3ff">张数</th>
+<th style="text-align:left;padding:7px;border:1px solid #dae4f0;background:#eaf3ff">占比</th>
+</tr>
+<tr>
+<td style="text-align:left;padding:7px;border:1px solid #dae4f0;background:#ffffff">免去手填</td>
+<td style="text-align:left;padding:7px;border:1px solid #dae4f0;background:#ffffff">15</td>
+<td style="text-align:left;padding:7px;border:1px solid #dae4f0;background:#ffffff">75%</td>
+</tr>
+<tr>
+<td style="text-align:left;padding:7px;border:1px solid #dae4f0;background:#ffffff">需要重录号码</td>
+<td style="text-align:left;padding:7px;border:1px solid #dae4f0;background:#ffffff">5</td>
+<td style="text-align:left;padding:7px;border:1px solid #dae4f0;background:#ffffff">25%</td>
+</tr>
+</table>
+<p style="margin:0 0 18px"><strong style="font-weight:700;color:#155bb5">75% 说的是有多少张不用手填。</strong> 那五张错在什么地方，多久能查出来，查完要不要重跑，都还不知道。</p>
+<p style="margin:0 0 18px">有时最费工夫的恰好是找出那五张。要是工具没把它们标出来，二十张都得逐一核对。</p>
+<h2 style="font-weight:700;line-height:1.45;font-size:21px;margin:24px 0 14px;color:#155bb5;border-left:4px solid #155bb5;padding-left:10px">下次，等最后一张核对完再停表</h2>
+<p style="margin:0 0 18px">可以让两个人各做两组难度相近的单据，第一组一个人手填，另一个人用工具。换到第二组时，两人交换方法。</p>
+<p style="margin:0 0 18px">都从拿到单据时开始计时，上传、等结果、核对和返工都算进去。最后比的是同样验收标准下，两种方法各自用了多久。</p>
+<blockquote style="padding:11px 16px;margin:16px 0 22px;border-left:3px solid #155bb5;background:#eaf3ff;font-size:15px">把“识别完成”当成终点，最麻烦的那几步就全落在计时器外面了。</blockquote>
+</section></div>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const article = get('article'), state = get('status');
+get('width').onclick = function () {
+  const mobile = article.classList.toggle('mobile');
+  this.setAttribute('aria-pressed', String(mobile));
+  this.textContent = mobile ? '桌面预览' : '手机预览';
+};
+function selectBody() {
+  const selection = window.getSelection(), range = document.createRange();
+  range.selectNodeContents(article);
+  selection.removeAllRanges();
+  selection.addRange(range);
+  state.textContent = '正文已选中，请按 ⌘C 或 Ctrl+C，手机请点“复制”。';
+}
+get('select').onclick = selectBody;
+get('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.write([new ClipboardItem({
+      'text/html': new Blob([article.innerHTML], {type:'text/html'}),
+      'text/plain': new Blob([article.innerText], {type:'text/plain'})
+    })]);
+  } catch {
+    selectBody();
+    try {
+      if (!document.execCommand('copy')) return;
+      window.getSelection().removeAllRanges();
+    } catch { return; }
+  }
+  state.textContent = '已复制正文，请粘贴到公众号正文区。';
+};
+</script>
+</html>

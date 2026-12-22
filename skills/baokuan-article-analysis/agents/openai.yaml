@@ -1,0 +1,4 @@
+interface:
+  display_name: "公众号赛道分析"
+  short_description: "比较多个赛道的文章样本、阅读与分享，找出可验证的选题方向"
+  default_prompt: "用 $baokuan-article-analysis 比较 AI 工具与视频生成两组公众号样本，推荐一个值得自己实测的选题。"

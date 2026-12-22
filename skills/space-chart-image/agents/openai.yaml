@@ -1,0 +1,4 @@
+interface:
+  display_name: "公众号图表配图"
+  short_description: "把流程、架构、对比或产品说明转成有准确标签和图注的正文配图"
+  default_prompt: "用 $space-chart-image 根据这段教程画一张公众号正文流程图，核对每个判断分支。"

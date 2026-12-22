@@ -1,0 +1,4 @@
+interface:
+  display_name: "公众号热门文章样本"
+  short_description: "按主题筛选近期公众号低粉高阅读等样本，核对日期和可见互动指标"
+  default_prompt: "用 $gzh-explosive-content-detector 找最近一周 AI 剪辑领域低粉高阅读的文章，注明来源和数据缺口。"

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0f1ef;color:#1c2422;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+header{background:#fff;border-bottom:1px solid #d9dcd8;position:sticky;top:0;z-index:2}
+nav{max-width:960px;padding:16px 20px;margin:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:17px;line-height:1.5;flex:1 1 230px;overflow-wrap:anywhere;margin:0 12px 0 0}
+button{font:inherit;cursor:pointer;border:1px solid #d9dcd8;border-radius:7px;background:#fff;padding:8px 13px;color:#343f39}
+button:hover{border-color:{{ACCENT}}}
+#copy{color:white;background:{{ACCENT}};border-color:{{ACCENT}};font-weight:600}
+main{margin:0 auto 48px;padding:0 12px;max-width:701px}
+aside{padding:16px 0;color:#525d56;font-size:14px}
+aside strong{display:block;color:#8d4c10}
+#article{width:100%;margin:auto;box-shadow:0 2px 12px #1725170a}
+#article.mobile{max-width:375px}
+@media(max-width:620px){nav{padding:12px;gap:6px}h1{flex-basis:100%}button{flex:auto;font-size:14px;padding:7px}header{position:static}}
+</style>
+<header><nav>
+<h1>{{TITLE}}</h1>
+<button id="width" aria-pressed="false">手机预览</button>
+<button id="select">选中正文</button>
+<button id="copy">复制到公众号</button>
+</nav></header>
+<main>
+<aside><strong>{{NOTES}}</strong><span id="status" role="status">复制后粘贴到公众号正文区，再核对手机预览。</span></aside>
+<div id="article">{{ARTICLE_HTML}}</div>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const article = get('article'), state = get('status');
+get('width').onclick = function () {
+  const mobile = article.classList.toggle('mobile');
+  this.setAttribute('aria-pressed', String(mobile));
+  this.textContent = mobile ? '桌面预览' : '手机预览';
+};
+function selectBody() {
+  const selection = window.getSelection(), range = document.createRange();
+  range.selectNodeContents(article);
+  selection.removeAllRanges();
+  selection.addRange(range);
+  state.textContent = '正文已选中，请按 ⌘C 或 Ctrl+C，手机请点“复制”。';
+}
+get('select').onclick = selectBody;
+get('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.write([new ClipboardItem({
+      'text/html': new Blob([article.innerHTML], {type:'text/html'}),
+      'text/plain': new Blob([article.innerText], {type:'text/plain'})
+    })]);
+  } catch {
+    selectBody();
+    try {
+      if (!document.execCommand('copy')) return;
+      window.getSelection().removeAllRanges();
+    } catch { return; }
+  }
+  state.textContent = '已复制正文，请粘贴到公众号正文区。';
+};
+</script>
+</html>

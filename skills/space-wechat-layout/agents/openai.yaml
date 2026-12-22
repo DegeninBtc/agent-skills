@@ -1,0 +1,7 @@
+interface:
+  display_name: "微信公众号排版"
+  short_description: "将 Markdown 或纯文本排成可离线预览、复制正文的公众号 HTML"
+  brand_color: "#A16207"
+  default_prompt: "用 $space-wechat-layout 把这篇文章排成公众号 HTML，保留原文并提供手机预览和正文复制按钮。"
+policy:
+  allow_implicit_invocation: true
