@@ -69,6 +69,7 @@
 | 图表 | [图表配图](skills/space-chart-image/SKILL.md) | 把步骤、系统结构或对比信息做成有图注的配图。 |
 | 关系图 | [逻辑关系图](skills/space-text-logic-diagram/SKILL.md) | 从段落中提取关系，生成可编辑的 SVG 和独立页面。 |
 | 排版 | [整篇排版](skills/space-wechat-layout/SKILL.md) | Markdown 转离线预览，切换手机宽度，单独复制正文。 |
+| 分阶段项目版 | [公众号日更工作流](skills/gzh-daily-workflow/SKILL.md) | 可单独安装。每步存成文件，记录你的确认，中断后接着做，发布前检查留空、事实和封面。日常写稿优先用上面的主入口。 |
 
 [示例稿](skills/space-wechat-layout/assets/example.md) · [离线排版示例（下载后打开）](skills/space-wechat-layout/assets/example.html) · [CSV 表头](skills/baokuan-article-analysis/references/topics.csv) · [实操与复盘](skills/gzh-daily-editor/references/workshop.md) · [来源与许可](WECHAT-NOTICES.md)
 

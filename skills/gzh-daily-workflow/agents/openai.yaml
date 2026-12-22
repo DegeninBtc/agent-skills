@@ -1,0 +1,4 @@
+interface:
+  display_name: "公众号日更工作流"
+  short_description: "从一段灵感做到可发布的公众号草稿，再分发和复盘，每步有产物和检查"
+  default_prompt: "用 $gzh-daily-workflow 把我这段口述做成一篇公众号文章，先给我选题角度让我选。"
