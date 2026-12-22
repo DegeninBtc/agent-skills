@@ -97,6 +97,7 @@ Install all 11 folders side by side for the complete workflow. For individual ta
 | [`$space-chart-image`](skills/space-chart-image/SKILL.md) | **图表配图**　把教程画成一张流程图，标清失败后从哪一步重新开始。 | **Chart illustration** — Draw a flowchart of this tutorial and show where to resume if a step fails. |
 | [`$space-text-logic-diagram`](skills/space-text-logic-diagram/SKILL.md) | **逻辑关系图**　把这三段的递进关系画出来，保留适用条件，给可编辑的 HTML。 | **Logic diagram** — Diagram the reasoning in these paragraphs. Preserve the conditions and provide editable HTML. |
 | [`$space-wechat-layout`](skills/space-wechat-layout/SKILL.md) | **整篇排版**　保留原文和链接，排成一份可复制到公众号的手机预览。 | **Layout** — Keep the text and links intact. Create an offline mobile preview with a button to copy the article body. |
+| [`$gzh-daily-workflow`](skills/gzh-daily-workflow/SKILL.md) | **分阶段项目版**　为这篇文章建一个项目，每步等我确认，明天接着做。发布前检查没核实的数据。 | **Staged project** — Set up a project for this article. Wait for my approval at each stage so we can resume tomorrow, and flag unverified facts before publishing. |
 
 两个在线榜单查询都使用 `onetotenvip.com`。若不想联网，可提供本地 CSV 给赛道分析技能。
 

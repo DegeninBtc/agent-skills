@@ -64,7 +64,8 @@
       "头图": "space-gzh-cover",
       "图表": "space-chart-image",
       "关系图": "space-text-logic-diagram",
-      "排版": "space-wechat-layout"
+      "排版": "space-wechat-layout",
+      "分阶段项目版": "gzh-daily-workflow"
     }
   }
 }
