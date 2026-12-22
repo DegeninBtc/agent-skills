@@ -75,6 +75,7 @@ The examples below request posts in Chinese, even when the prompt is in English.
 | [`$x-video-repost-commentary`](skills/x-video-repost-commentary/SKILL.md) | **视频引用配文**　按 CF 长风的写法，挑一个值得回看的动作写中文主帖。末行附原视频链接，找到实用资料再写首评。 | **Video commentary** — Draft a Chinese X post about one moment worth replaying. Put the source video link on the last line and add a first reply only if you find useful resources. |
 | [`$x-rainy-viral-copy`](skills/x-rainy-viral-copy/SKILL.md) | **兴雨风格短帖**　根据这张 AI 产品更新截图写三条中文短帖，分别从价格、使用场景和意外变化切入。 | **Rainy-style short posts** — Write three short Chinese posts about this AI product update screenshot. Cover price, a use case, and a surprising change, one angle per post. |
 | [`$x-levi-ops`](skills/x-levi-ops/SKILL.md) | **X 运营**　用这组深圳春笋的日景和夜景图写中文主帖与首评。根据读者可能提出的问题，安排下一次对照测试。 | **X series planning** — Write a Chinese post and first reply using these day and night views of Shenzhen’s Spring Bamboo tower. Plan the next comparison around likely reader questions. |
+| [`$viral-content-ideation`](skills/viral-content-ideation/SKILL.md) | **自媒体选题**　围绕“第一次装修”想 5 个小红书选题，写明标题、连结点和触发的情绪，再推荐一个。 | **Content ideation** — Suggest five Xiaohongshu topics about a first home renovation. Give each a title, the unexpected connection, and the emotion it taps, then recommend one. |
 
 <a id="development"></a>
 

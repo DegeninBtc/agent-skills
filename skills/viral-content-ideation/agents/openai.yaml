@@ -1,0 +1,4 @@
+interface:
+  display_name: "自媒体选题 · 联想法"
+  short_description: "把大家熟悉的事物接到意外的概念上，用来选题、拟标题、写脚本、改稿和复盘"
+  default_prompt: "用 $viral-content-ideation 围绕我的主题想 5 个小红书选题，写明标题、连结点和触发的情绪，再推荐一个。"
