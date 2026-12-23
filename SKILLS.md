@@ -58,6 +58,7 @@ Choose a web tour for free movement, a guided walkthrough for a fixed route, or 
 | [`$ai-realistic-video-remake`](skills/ai-realistic-video-remake/SKILL.md) | **原片换景**　用这张背景图替换口播的背景，保留原声和表情。先导出三秒试片，检查发丝边缘。 | **Background replacement** — Replace the background in this talking-head clip with the supplied image. Keep the voice and expressions. Export a three-second test to check the hair edges. |
 | [`$douyin-download`](skills/douyin-download/SKILL.md) | **抖音归档**　按这份短链清单保存视频和图文，核验视频分辨率，在清单里标出失败项。 | **Douyin archive** — Save the videos and photo posts from these share links. Verify video resolution and flag failed items in the manifest. |
 | [`$beat-animation-workflow`](skills/beat-animation-workflow/SKILL.md) | **卡点故事动画**　把“甲方说只改一处”做成 20 秒无旁白动画，反转踩在重拍上。先给我剧本确认。 | **Beat-synced story** — Turn “the client only wants one small change” into a 20-second animation without narration. Land the twist on the strongest beat and show me the script first. |
+| [`$blender-code-film`](skills/blender-code-film/SKILL.md) | **代码短片**　做一个 10 秒短片，灯塔从图纸上一块块搭起来，天黑后亮灯。先给我看三张静帧。 | **Film from code** — Make a 10-second film of a lighthouse assembling piece by piece from its blueprint, then lighting up at dusk. Show me three still frames first. |
 
 下载脚本会将抖音短链发送至第三方服务 `api.bugpk.com`。
 

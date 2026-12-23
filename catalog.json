@@ -33,6 +33,11 @@
       "主入口": "beat-animation-workflow"
     }
   },
+  "三维短片": {
+    "Blender 代码短片与 Colab 渲染": {
+      "主入口": "blender-code-film"
+    }
+  },
   "开发与任务管理": {
     "推理预算与验收": {
       "主入口": "codex-task-budget"
