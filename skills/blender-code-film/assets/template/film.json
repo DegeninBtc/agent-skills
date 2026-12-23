@@ -1,0 +1,10 @@
+{
+  "title": "片名",
+  "subtitle": "副 标 题",
+  "title_at": 2.0,
+  "title_pos": [0.795, 0.235],
+  "title_size": 0.2,
+  "fps": 24,
+  "frames": 84,
+  "bundle": ["*.py", "film.json", "build/tex/*"]
+}

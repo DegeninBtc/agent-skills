@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender 代码短片"
+  short_description: "从提示词、静帧定调到 Colab 渲染，用代码做出带声音的 3D 组装短片"
+  default_prompt: "用 $blender-code-film 做一个 10 秒短片：灯塔从图纸上一块块搭起来，最后天黑亮灯。先给我看三张静帧。"
