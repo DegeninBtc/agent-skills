@@ -79,6 +79,10 @@
 
 ## 开发与任务管理
 
+[UI 布局与间距](skills/ui-layout/SKILL.md)能从截图或代码中找出留白不一致、窄屏溢出和分栏过早的问题。按项目选用 [Apple HIG 与 Material 3](skills/ui-layout/references/adaptive.md)、[Fluent 2、Carbon 与 Atlassian 间距表](skills/ui-layout/references/spacing.md)或 [Ant Design 24 栏栅格](skills/ui-layout/references/grid.md)。用[离线栅格试算器](skills/ui-layout/assets/grid.html)（下载后打开）查看每列实际宽度和换列时机。
+
+> 用 `$ui-layout` 检查这个仪表盘。侧栏展开后卡片里的金额换行了，每张卡至少需要 280px。保留侧栏，给出换列条件和复测宽度。
+
 [Codex 任务预算与验收](skills/codex-task-budget/SKILL.md)适合在长任务开始前选推理强度、缩减输入、约定停止条件。用[离线计算器](skills/codex-task-budget/scripts/compare_costs.py)和自己的费率，比较单次调用成本与完成一次合格交付的成本。
 
 ## 安装与维护

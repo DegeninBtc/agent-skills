@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI 布局与间距"
+  short_description: "按项目规范设计响应式布局，检查栅格、组件间距与跨设备适配"
+  default_prompt: "用 $ui-layout 检查这个页面的布局和间距，给出窄屏与宽屏的改法，并说明在哪些宽度验证。"

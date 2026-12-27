@@ -111,6 +111,7 @@ Both online ranking tools query `onetotenvip.com`. For offline analysis, supply 
 
 | 调用名 · Skill | 中文示例 | English prompt |
 | --- | --- | --- |
+| [`$ui-layout`](skills/ui-layout/SKILL.md) | **UI 布局与间距**　检查这个仪表盘。侧栏展开后卡片里的金额换行了。每张卡至少需要 280px，请算出何时换列，并沿用项目间距变量。 | **UI layout and spacing** — The amounts in these dashboard cards wrap when the sidebar opens. Each card needs at least 280px. Work out when to change the column count and reuse the project’s spacing tokens. |
 | [`$codex-task-budget`](skills/codex-task-budget/SKILL.md) | **任务预算**　根据这两轮迁移的用量、费率和通过数，比较每次通过验收的成本，给出下一轮的停止条件。 | **Task budget** — Use the usage figures, rates, and pass counts from these two migration runs to compare cost per accepted task. Set a stopping rule for the next run. |
 
 [返回首页 · Back to README](README.md)

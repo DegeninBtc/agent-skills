@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>容器栅格试算器 · UI Layout</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #163731; --muted: #516762; --line: #d9e2df; --accent: #00745d;
+  --pad: repeating-linear-gradient(135deg, #ffebc7 0 4px, #e8b96e 4px 5px);
+  --gap: #9fd6cb;
+  font: 16px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink); background: #f4f6f3; font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, figure { margin: 0 }
+main { max-width: 1120px; padding: clamp(16px, 4vw, 48px); margin: auto }
+header, .line, .legend { display: flex; align-items: center; gap: 12px; justify-content: space-between }
+header { margin-bottom: 24px }
+h1 { font-size: clamp(21px, 3vw, 30px); letter-spacing: -.03em }
+h2 { font-size: 16px }
+small, p, .legend { color: var(--muted); font-size: 14px }
+button, input { color: inherit; font: inherit; font-variant-numeric: inherit }
+button { cursor: pointer; background: white; border: 1px solid var(--line); border-radius: 9px; padding: 9px 14px }
+button:hover { border-color: var(--accent); color: var(--accent) }
+:focus-visible { outline: 3px solid #007fbd; outline-offset: 3px }
+#reset { flex: none; font-size: 14px }
+.workspace { background: white; display: grid; grid-template-columns: 30% minmax(0,1fr); border: 1px solid var(--line); border-radius: 18px }
+form, section { padding: clamp(16px, 3vw, 32px); min-width: 0 }
+form { border-inline-end: 1px solid var(--line) }
+.fields { display: grid; gap: 20px; margin-top: 20px }
+.fields > div { min-width: 0 }
+label { display: block; min-width: 0; font-size: 14px; font-weight: 550 }
+label b { color: var(--accent); margin-right: 6px }
+input[type=number] { display: block; width: 100%; font-size: 18px; margin-top: 5px; border: 1px solid #c8d4d0; border-radius: 8px; padding: 7px 10px; background: #f9faf8 }
+input:invalid { border-color: #b54814 }
+input[type=range] { width: 100%; min-height: 24px; display: block; margin: 12px 0 0; cursor: ew-resize; accent-color: var(--accent) }
+.metrics { display: grid; grid-template-columns: 1fr 1.65fr 1fr; gap: 8px }
+.metrics strong { display: block; font-size: clamp(25px, 3.5vw, 40px); font-weight: 650; letter-spacing: -.03em; line-height: 1.3; overflow-wrap: anywhere }
+#count { color: var(--accent) }
+#notice:not(:empty) { margin-top: 16px; background: #fff3da; color: #86400c; padding: 10px 14px; border-radius: 8px; font-size: 14px }
+figure { margin: 24px 0; background: #f5f8f6; padding: 16px; border-radius: 10px }
+.measure { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; margin-bottom: 10px }
+.measure::before, .measure::after { content: ""; background: #859b96; height: 1px; flex: 1 }
+#drawing { display: flex; height: clamp(96px, 13vw, 144px); background: var(--pad); outline: 1px solid #ccdbd7 }
+#drawing span { display: grid; place-items: center; flex: 1; min-width: 0; overflow: hidden; color: #267366; font-size: 14px; font-weight: 650; background: #dbf0ea; box-shadow: inset 0 0 0 1px #66aa9b }
+#drawing:empty::after { content: ""; flex: 1; background: white }
+#drawing i, .gap { background: var(--gap) }
+.pad { background: var(--pad) }
+.legend { justify-content: center; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; font-size: 13px }
+.legend i { display: inline-block; width: 13px; height: 13px; vertical-align: -2px; margin-right: 5px; border-radius: 2px }
+.line { flex-wrap: wrap; row-gap: 2px }
+#limits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0 }
+#limits button { padding: 10px 4px; font-size: 14px; overflow-wrap: anywhere }
+#limits strong { display: block; font-size: 18px }
+#limits [aria-current=true] { color: white; background: var(--accent); border-color: var(--accent) }
+footer { margin-top: 16px; font-size: 13px; color: var(--muted) }
+@media (max-width: 760px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) }
+  form { border-inline-end: 0; border-bottom: 1px solid var(--line) }
+  .fields, #limits { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .fields { gap: 12px 16px; margin-top: 12px }
+  label, .metrics small { font-size: 13px }
+  figure { padding: 12px; margin: 18px 0 }
+  header { margin-bottom: 16px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>容器栅格试算器</h1>
+    <button type="reset" form="params" id="reset">重置</button>
+  </header>
+  <div class="workspace">
+    <form id="params">
+      <div class="line"><h2>布局参数</h2><small>单位为 CSS px</small></div>
+      <div class="fields">
+        <label><b>W</b>容器宽度<input id="w" type="number" required min="1" max="999999" value="1024"></label>
+        <label><b>P</b>单侧内边距<input id="p" type="number" required min="0" max="99999" value="24"></label>
+        <label><b>G</b>列间距<input id="g" type="number" required min="0" max="99999" value="16"></label>
+        <label><b>M</b>最小卡片外宽<input id="m" type="number" required min="1" max="99999" value="280"></label>
+      </div>
+    </form>
+    <section aria-label="试算结果">
+      <div aria-live="polite" aria-atomic="true">
+        <div class="metrics">
+          <div><small>等宽列数</small><strong id="count"></strong></div>
+          <div><small>每卡外宽 (px)</small><strong id="width"></strong></div>
+          <div><small>24 栏 span</small><strong id="span"></strong></div>
+        </div>
+        <div id="notice"></div>
+      </div>
+      <div id="results">
+        <figure>
+          <div class="measure" id="ruler"></div>
+          <div id="drawing" aria-hidden="true"></div>
+          <figcaption class="legend">
+            <span><i class="pad"></i>单侧内边距 <b id="padding"></b></span>
+            <span><i class="gap"></i>列间距 <b id="gap"></b></span>
+          </figcaption>
+        </figure>
+        <div class="line"><h2>各档最小容器宽度</h2><small>点击数值试用临界宽度</small></div>
+        <div id="limits"></div>
+        <p>容纳 n 列至少需要 2P + n × M + (n − 1) × G。按能放下的最多列数展示，上限为 4 列。</p>
+      </div>
+    </section>
+  </div>
+  <footer>W 为扣除侧栏后、含两侧内边距的宽度。示意图按比例缩放。span 是每张卡片所占的 Ant Design 栅格份数。换列宽度按容器计算，与视口断点无关。</footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const fields = ['w', 'p', 'g', 'm'].map(byId);
+const sliderMax = [1920, 96, 80, 640];
+const sliders = fields.map((field, index) => {
+  const slider = document.createElement('input');
+  slider.type = 'range';
+  slider.min = field.min;
+  slider.max = sliderMax[index];
+  slider.setAttribute('aria-label', '调节' + field.labels[0].textContent);
+  const wrapper = document.createElement('div');
+  field.parentElement.before(wrapper);
+  wrapper.append(field.parentElement, slider);
+  slider.oninput = () => { field.value = slider.value; update(); };
+  field.oninput = update;
+  return slider;
+});
+function showMetrics(count, width, span, notice) {
+  byId('count').textContent = count;
+  byId('width').textContent = width;
+  byId('span').textContent = span;
+  byId('notice').textContent = notice;
+}
+function update() {
+  const invalid = fields.find(field => !field.validity.valid);
+  byId('results').hidden = Boolean(invalid);
+  if (invalid) {
+    showMetrics('—', '—', '—', invalid.labels[0].textContent + '应为 ' + invalid.min + ' 至 ' + invalid.max + ' 的整数。');
+    return;
+  }
+  fields.forEach((field, i) => {
+    sliders[i].max = Math.max(+sliders[i].max, field.valueAsNumber);
+    sliders[i].value = field.value;
+  });
+  const [w, p, g, m] = fields.map(field => field.valueAsNumber);
+  const limits = [1, 2, 3, 4].map(n => 2*p + n*m + (n-1)*g);
+  const fits = limits.filter(limit => w >= limit).length;
+  const n = Math.max(1, fits);
+  const width = Math.max(0, (w - 2*p - (n-1)*g) / n);
+  const notice = fits ? '' : '单列也放不下，当前还差 ' + (limits[0] - w) + ' px。请增加容器宽度、减小内边距或调整最小卡宽。';
+  showMetrics(fits || '0', fits ? +width.toFixed(2) : '—', fits ? 24/n : '—', notice);
+  byId('ruler').textContent = 'W = ' + w + ' px';
+  byId('padding').textContent = p + ' px';
+  byId('gap').textContent = (n > 1 ? g : 0) + ' px';
+  const drawing = byId('drawing');
+  drawing.style.paddingInline = Math.min(50, 100*p/w) + '%';
+  drawing.replaceChildren();
+  for (let i = 0; i < fits; i++) {
+    if (i) {
+      const gap = document.createElement('i');
+      gap.style.width = 100*g/(w-2*p) + '%';
+      drawing.append(gap);
+    }
+    const card = document.createElement('span');
+    card.textContent = '0' + (i+1);
+    drawing.append(card);
+  }
+  byId('limits').replaceChildren(...limits.map((limit, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = (i+1) + ' 列';
+    const value = document.createElement('strong');
+    value.textContent = limit + ' px';
+    button.append(value);
+    button.setAttribute('aria-current', String(i+1 === fits));
+    button.onclick = () => { fields[0].value = limit; update(); byId('limits').children[i].focus(); };
+    return button;
+  }));
+}
+byId('params').onreset = () => requestAnimationFrame(() => {
+  sliders.forEach((slider, i) => { slider.max = sliderMax[i]; });
+  update();
+});
+update();
+</script>
+</body>
+</html>
