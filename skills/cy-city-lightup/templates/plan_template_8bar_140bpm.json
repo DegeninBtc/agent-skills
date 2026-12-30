@@ -1,0 +1,1115 @@
+{
+  "city": "city",
+  "audio": "audio.m4a",
+  "video": "output/lightup.mp4",
+  "width": 2560,
+  "height": 1440,
+  "coords": [960,540],
+  "fps": 30,
+  "bpm": 140,
+  "frames": 451,
+  "shots": [
+    {
+      "photo": "photos/01.jpg",
+      "start": 0,
+      "end": 58,
+      "rhythm": "sixteenth",
+      "drop_s": [1.53,1.62],
+      "drop_frame": 48,
+      "peak": 50,
+      "name": "River bridge",
+      "gray": 40,
+      "zoom": 1.055,
+      "drift": [0,0],
+      "crop": [0.5,0.5],
+      "grade": {
+        "gamma": 1,
+        "saturation": 1.04
+      },
+      "events": [
+        {
+          "label": "Zone 1",
+          "seconds": 0.32,
+          "frame": 10,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",23,860,462,778,433],
+            ["ellipse",803,426,8,11]
+          ]
+        },
+        {
+          "label": "Zone 2",
+          "seconds": 0.41,
+          "frame": 13,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",21,777,433,695,404],
+            ["ellipse",720,397,8,11]
+          ]
+        },
+        {
+          "label": "Zone 3",
+          "seconds": 0.55,
+          "frame": 17,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",19,694,404,612,375],
+            ["ellipse",637,368,8,11]
+          ]
+        },
+        {
+          "label": "Zone 4",
+          "seconds": 0.66,
+          "frame": 20,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",17,611,375,529,346],
+            ["ellipse",554,339,8,11]
+          ]
+        },
+        {
+          "label": "Zone 5",
+          "seconds": 0.76,
+          "frame": 23,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",15,528,346,446,317],
+            ["ellipse",471,310,8,11]
+          ]
+        },
+        {
+          "label": "Zone 6",
+          "seconds": 0.87,
+          "frame": 26,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",13,445,317,363,288],
+            ["ellipse",388,281,8,11]
+          ]
+        },
+        {
+          "label": "Zone 7",
+          "seconds": 0.98,
+          "frame": 29,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",11,362,288,280,259],
+            ["ellipse",305,252,8,11]
+          ]
+        },
+        {
+          "label": "Zone 8",
+          "seconds": 1.08,
+          "frame": 32,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",9,279,259,197,230],
+            ["ellipse",222,223,8,11]
+          ]
+        },
+        {
+          "label": "Zone 9",
+          "seconds": 1.2,
+          "frame": 36,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",7,196,230,114,201],
+            ["ellipse",139,194,8,11]
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "photos/02.jpg",
+      "start": 59,
+      "end": 108,
+      "rhythm": "sparse",
+      "drop_s": [3.3,3.33],
+      "drop_frame": 100,
+      "peak": 102,
+      "name": "Waterfront",
+      "gray": 40,
+      "zoom": 1.055,
+      "drift": [0,0],
+      "crop": [0.5,0.5],
+      "grade": {
+        "gamma": 1,
+        "saturation": 1.04
+      },
+      "events": [
+        {
+          "label": "Zone 1",
+          "seconds": 2.04,
+          "frame": 61,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 8,
+          "shapes": [
+            ["ellipse",240,398,173,35]
+          ]
+        },
+        {
+          "label": "Zone 2",
+          "seconds": 2.47,
+          "frame": 74,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 8,
+          "shapes": [
+            ["ellipse",474,339,123,52]
+          ]
+        },
+        {
+          "label": "Zone 3",
+          "seconds": 2.69,
+          "frame": 81,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 8,
+          "shapes": [
+            ["ellipse",473,242,96,48]
+          ]
+        },
+        {
+          "label": "Zone 4",
+          "seconds": 3.13,
+          "frame": 94,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 8,
+          "shapes": [
+            ["ellipse",746,275,105,32]
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "photos/03.jpg",
+      "start": 109,
+      "end": 160,
+      "rhythm": "sparse",
+      "drop_s": [5.04,5.04],
+      "drop_frame": 151,
+      "peak": 154,
+      "name": "Island",
+      "gray": 40,
+      "zoom": 1.055,
+      "drift": [0,0],
+      "crop": [0.5,0.5],
+      "grade": {
+        "gamma": 1,
+        "saturation": 1.04
+      },
+      "events": [
+        {
+          "label": "Zone 1",
+          "seconds": 3.75,
+          "frame": 113,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 8,
+          "shapes": [
+            ["ellipse",210,400,90,32]
+          ]
+        },
+        {
+          "label": "Zone 2",
+          "seconds": 4.18,
+          "frame": 125,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 8,
+          "shapes": [
+            ["ellipse",410,344,107,53]
+          ]
+        },
+        {
+          "label": "Zone 3",
+          "seconds": 4.4,
+          "frame": 132,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 8,
+          "shapes": [
+            ["ellipse",625,290,102,28]
+          ]
+        },
+        {
+          "label": "Zone 4",
+          "seconds": 4.62,
+          "frame": 139,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 8,
+          "shapes": [
+            ["ellipse",376,237,225,34]
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "photos/04.jpg",
+      "start": 161,
+      "end": 211,
+      "rhythm": "eighth",
+      "drop_s": [6.75,6.75],
+      "drop_frame": 203,
+      "peak": 205,
+      "name": "Cultural centre",
+      "gray": 40,
+      "zoom": 1.055,
+      "drift": [0,0],
+      "crop": [0.5,0.5],
+      "grade": {
+        "gamma": 1,
+        "saturation": 1.04
+      },
+      "events": [
+        {
+          "label": "Zone 1",
+          "seconds": 5.47,
+          "frame": 164,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 8,
+          "shapes": [
+            ["ellipse",449,412,228,24]
+          ]
+        },
+        {
+          "label": "Zone 2",
+          "seconds": 5.68,
+          "frame": 170,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 8,
+          "shapes": [
+            ["ellipse",243,319,75,63]
+          ]
+        },
+        {
+          "label": "Zone 3",
+          "seconds": 5.89,
+          "frame": 177,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 8,
+          "shapes": [
+            ["ellipse",684,319,75,63]
+          ]
+        },
+        {
+          "label": "Zone 4",
+          "seconds": 6.12,
+          "frame": 184,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 8,
+          "shapes": [
+            ["ellipse",470,270,100,98]
+          ]
+        },
+        {
+          "label": "Zone 5",
+          "seconds": 6.33,
+          "frame": 190,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 8,
+          "shapes": [
+            ["ellipse",811,256,89,16]
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "photos/05.jpg",
+      "start": 212,
+      "end": 263,
+      "rhythm": "sixteenth",
+      "drop_s": [8.48,8.48],
+      "drop_frame": 254,
+      "peak": 257,
+      "name": "Curved axis",
+      "gray": 40,
+      "zoom": 1.055,
+      "drift": [0,0],
+      "crop": [0.5,0.5],
+      "grade": {
+        "gamma": 1,
+        "saturation": 1.04
+      },
+      "events": [
+        {
+          "label": "Zone 1",
+          "seconds": 7.17,
+          "frame": 215,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",21,103,520,159,456]
+          ]
+        },
+        {
+          "label": "Zone 2",
+          "seconds": 7.3,
+          "frame": 219,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",21,159,456,252,406]
+          ]
+        },
+        {
+          "label": "Zone 3",
+          "seconds": 7.41,
+          "frame": 222,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",21,252,406,344,393]
+          ]
+        },
+        {
+          "label": "Zone 4",
+          "seconds": 7.51,
+          "frame": 225,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",21,344,393,430,362]
+          ]
+        },
+        {
+          "label": "Zone 5",
+          "seconds": 7.62,
+          "frame": 229,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",21,430,362,472,286]
+          ]
+        },
+        {
+          "label": "Zone 6",
+          "seconds": 7.73,
+          "frame": 232,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",21,472,286,512,216]
+          ]
+        },
+        {
+          "label": "Zone 7",
+          "seconds": 7.83,
+          "frame": 235,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",21,512,216,578,174]
+          ]
+        },
+        {
+          "label": "Zone 8",
+          "seconds": 7.94,
+          "frame": 238,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",21,578,174,677,155]
+          ]
+        },
+        {
+          "label": "Zone 9",
+          "seconds": 8.05,
+          "frame": 242,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["strip",21,677,155,772,124]
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "photos/06.jpg",
+      "start": 264,
+      "end": 314,
+      "rhythm": "sixteenth",
+      "drop_s": [10.19,10.19],
+      "drop_frame": 306,
+      "peak": 309,
+      "name": "Skyline",
+      "gray": 40,
+      "zoom": 1.055,
+      "drift": [0,0],
+      "crop": [0.5,0.5],
+      "grade": {
+        "gamma": 1,
+        "saturation": 1.04
+      },
+      "events": [
+        {
+          "label": "Zone 1",
+          "seconds": 8.9,
+          "frame": 267,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["poly",30,328,35,207,86,199,95,320,68,342]
+          ]
+        },
+        {
+          "label": "Zone 2",
+          "seconds": 9.01,
+          "frame": 270,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["poly",132,328,137,237,188,229,197,320,170,342]
+          ]
+        },
+        {
+          "label": "Zone 3",
+          "seconds": 9.12,
+          "frame": 274,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["poly",234,328,239,186,290,178,299,320,272,342]
+          ]
+        },
+        {
+          "label": "Zone 4",
+          "seconds": 9.23,
+          "frame": 277,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["poly",336,328,341,239,392,231,401,320,374,342]
+          ]
+        },
+        {
+          "label": "Zone 5",
+          "seconds": 9.33,
+          "frame": 280,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["poly",438,328,443,140,494,132,503,320,476,342]
+          ]
+        },
+        {
+          "label": "Zone 6",
+          "seconds": 9.44,
+          "frame": 283,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["poly",540,328,545,207,596,199,605,320,578,342]
+          ]
+        },
+        {
+          "label": "Zone 7",
+          "seconds": 9.55,
+          "frame": 287,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["poly",642,328,647,192,698,184,707,320,680,342]
+          ]
+        },
+        {
+          "label": "Zone 8",
+          "seconds": 9.65,
+          "frame": 290,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["poly",744,328,749,235,800,227,809,320,782,342]
+          ]
+        },
+        {
+          "label": "Zone 9",
+          "seconds": 9.76,
+          "frame": 293,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 3.25,
+          "shapes": [
+            ["poly",846,328,851,243,902,235,911,320,884,342]
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "photos/07.jpg",
+      "start": 315,
+      "end": 366,
+      "rhythm": "sparse",
+      "drop_s": [11.83,11.9],
+      "drop_frame": 357,
+      "peak": 359,
+      "name": "Reflection",
+      "gray": 40,
+      "zoom": 1.055,
+      "drift": [0,0],
+      "crop": [0.5,0.5],
+      "grade": {
+        "gamma": 1,
+        "saturation": 1.04
+      },
+      "events": [
+        {
+          "label": "Zone 1",
+          "seconds": 10.6,
+          "frame": 318,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 8,
+          "shapes": [
+            ["ellipse",210,349,142,23]
+          ]
+        },
+        {
+          "label": "Zone 2",
+          "seconds": 11.04,
+          "frame": 331,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 8,
+          "shapes": [
+            ["ellipse",434,299,104,50]
+          ]
+        },
+        {
+          "label": "Zone 3",
+          "seconds": 11.26,
+          "frame": 338,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 8,
+          "shapes": [
+            ["ellipse",676,224,162,96]
+          ]
+        },
+        {
+          "label": "Zone 4",
+          "seconds": 11.48,
+          "frame": 344,
+          "guide": {
+            "floor": 0.16,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 8,
+          "shapes": [
+            ["ellipse",518,435,272,55]
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "photos/08.jpg",
+      "start": 367,
+      "end": 420,
+      "rhythm": "climb",
+      "drop_s": [13.4,13.5],
+      "drop_frame": 402,
+      "peak": 407,
+      "name": "Tower",
+      "gray": 40,
+      "zoom": 1.055,
+      "drift": [0,13],
+      "crop": [0.5,0],
+      "grade": {
+        "gamma": 1,
+        "saturation": 1.04
+      },
+      "events": [
+        {
+          "label": "Windows 1",
+          "seconds": 12.32,
+          "frame": 370,
+          "guide": {
+            "floor": 0.08,
+            "low": 80,
+            "range": 107,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 0.95,
+          "shapes": [
+            ["strip",3.3,470,330,492,330],
+            ["strip",3.3,470,320,492,320],
+            ["strip",3.3,470,310,492,310],
+            ["strip",3.3,470,300,492,300]
+          ]
+        },
+        {
+          "label": "Windows 2",
+          "seconds": 12.54,
+          "frame": 376,
+          "guide": {
+            "floor": 0.08,
+            "low": 80,
+            "range": 107,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 0.95,
+          "shapes": [
+            ["strip",3.3,470,266,492,266],
+            ["strip",3.3,470,256,492,256],
+            ["strip",3.3,470,246,492,246],
+            ["strip",3.3,470,236,492,236]
+          ]
+        },
+        {
+          "label": "Windows 3",
+          "seconds": 12.75,
+          "frame": 383,
+          "guide": {
+            "floor": 0.08,
+            "low": 80,
+            "range": 107,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 0.95,
+          "shapes": [
+            ["strip",3.3,470,202,492,202],
+            ["strip",3.3,470,192,492,192],
+            ["strip",3.3,470,182,492,182],
+            ["strip",3.3,470,172,492,172]
+          ]
+        },
+        {
+          "label": "Windows 4",
+          "seconds": 12.97,
+          "frame": 389,
+          "guide": {
+            "floor": 0.08,
+            "low": 80,
+            "range": 107,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 0.95,
+          "shapes": [
+            ["strip",3.3,470,138,492,138],
+            ["strip",3.3,470,128,492,128],
+            ["strip",3.3,470,118,492,118],
+            ["strip",3.3,470,108,492,108]
+          ]
+        },
+        {
+          "label": "Facade and crown",
+          "seconds": 13.18,
+          "frame": 396,
+          "guide": {
+            "floor": 0.35,
+            "low": 48,
+            "range": 103,
+            "warmth": 0.4,
+            "opacity": 1
+          },
+          "flash": 0.31,
+          "limit_flash": 0.8,
+          "feather": 1.9,
+          "shapes": [
+            ["poly",443,357,454,110,468,44,493,44,506,103,519,357]
+          ]
+        }
+      ],
+      "fade": [417,421],
+      "drop_wave": {
+        "start": 398,
+        "land": [0.145,0.325,0.49,0.65,0.77,0.875,0.944,0.98,1],
+        "sky": [0,0,0,0,0.079,0.235,0.514,0.813,1],
+        "bloom": [0,0,0,0,0.015,0.06,0.22,0.49,0.83],
+        "land_bend": 0.75,
+        "sky_bend": 0.92,
+        "horizon": [
+          [0,324],
+          [300,302],
+          [580,305],
+          [960,332]
+        ],
+        "edge": 10,
+        "ramp_horizon": 315
+      },
+      "finale": {
+        "start": 415,
+        "points": [
+          [480,46]
+        ],
+        "radius": 180,
+        "envelope": [0.26,0.75,1.22,0.43,0.12]
+      }
+    }
+  ],
+  "endcard": {
+    "start": 421,
+    "peak": 428,
+    "title": "City",
+    "sub": "region",
+    "font": "auto"
+  },
+  "review": {
+    "label": "City Lights",
+    "detail_shots": [1,5,8],
+    "wave_phase": 2,
+    "check_gray": [36,41]
+  },
+  "selection_approved": false
+}

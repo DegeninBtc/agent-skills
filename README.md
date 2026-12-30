@@ -41,6 +41,7 @@
 | 把录屏剪成产品演示 | [产品发布片导演](skills/launch-film-director/SKILL.md) | 选出能看清操作与结果的镜头，按时间码检查转场和节奏。[局部卡顿检测](skills/launch-film-director/scripts/check_cadence.py) |
 | 保留原片表演，替换人物或环境 | [AI 写实视频重制](skills/ai-realistic-video-remake/SKILL.md) | 用获准使用的素材先做单人短试片，检查口型、对白和遮挡。[安装与运行](skills/ai-realistic-video-remake/references/run.md) · [镜头与表演](skills/ai-realistic-video-remake/references/direction.md) |
 | 按分享短链归档作品 | [抖音视频与图文下载](skills/douyin-download/SKILL.md) | [下载脚本](skills/douyin-download/scripts/download_douyin.py)会将短链交给第三方解析，核验视频并把结果写入 `manifest.json`。 |
+| 让城市夜景随音乐逐拍亮起 | [点亮城市](skills/cy-city-lightup/SKILL.md) | 先确认八张实景照片，再按自备音轨依次点亮桥灯、楼群和塔冠，导出 2K 短片和审片图。[安装与运行](skills/cy-city-lightup/README.md) · [选片指南](skills/cy-city-lightup/references/photo-curation-guide.md) · [编排手册](skills/cy-city-lightup/references/choreography-schema.md) |
 | 把故事做成无旁白卡点动画 | [卡点故事动画工作流](skills/beat-animation-workflow/SKILL.md) | 从拆片、选题、剧本、选曲做到渲染和复盘。渲染需另装 [Beat Story](https://github.com/QuadeFlux/beat-story)。[剧本格式](skills/beat-animation-workflow/references/story.md) · [拆片指南](skills/beat-animation-workflow/references/breakdown.md) · [声画对齐脚本](skills/beat-animation-workflow/scripts/av_sync.py) |
 | 用代码做 3D 组装短片 | [Blender 代码短片](skills/blender-code-film/SKILL.md) | 先出静帧定画面，再做一镜到底动画、合成声音并用 Colab 渲染 1080P。需要 Blender、ffmpeg 和已登录的 Colab 命令行，附可直接运行的小亭子模板。[静帧与质感](skills/blender-code-film/references/look.md) · [Colab 用时与费用](skills/blender-code-film/references/colab.md) · [《漏刻》源码](skills/blender-code-film/references/louke/README.md) |
 

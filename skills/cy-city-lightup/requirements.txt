@@ -1,0 +1,5 @@
+# Python 3.10+; install FFmpeg with libx264, AAC and ffprobe separately.
+opencv-python>=4.8
+numpy>=1.24
+scipy>=1.10
+Pillow>=10

@@ -1,0 +1,4 @@
+interface:
+  display_name: "点亮城市"
+  short_description: "用八张城市实景照片和自备音乐，让桥灯、楼群和塔冠逐拍亮起，导出 2K 短片"
+  default_prompt: "用 $cy-city-lightup 和我提供的音乐做一条点亮深圳的卡点短片。先给我看八张带编号的实景照片，等我确认后再渲染。"

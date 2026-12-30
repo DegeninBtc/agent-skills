@@ -52,6 +52,9 @@
     }
   },
   "写实视频": {
+    "点亮城市卡点短片": {
+      "主入口": "cy-city-lightup"
+    },
     "AI 写实视频重制": {
       "主入口": "ai-realistic-video-remake"
     }
