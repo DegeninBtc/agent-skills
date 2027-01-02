@@ -1,0 +1,4 @@
+interface:
+  display_name: "X 中文文案"
+  short_description: "把素材写成能直接发的 X 帖、首评或回复，也能改稿、去 AI 味和查字数"
+  default_prompt: "用 $x-copywriting 把这份素材写成一条中文 X 帖，选最合适的写法，附首评，只交草稿。"

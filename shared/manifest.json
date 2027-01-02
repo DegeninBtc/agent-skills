@@ -1,0 +1,38 @@
+{
+  "shared/x/x-openings.md": {
+    "to": "references/x-openings.md",
+    "skills": [
+      "x-copywriting",
+      "x-levi-ops",
+      "x-rainy-viral-copy",
+      "x-video-repost-commentary",
+      "x-viral-longform"
+    ]
+  },
+  "shared/x/check-post.cjs": {
+    "to": "scripts/check-post.cjs",
+    "skills": [
+      "x-copywriting",
+      "x-rainy-viral-copy",
+      "x-video-repost-commentary"
+    ]
+  },
+  "shared/x/vendor/twitter-text.cjs": {
+    "to": "scripts/vendor/twitter-text.cjs",
+    "skills": [
+      "x-cfeng-digest",
+      "x-copywriting",
+      "x-rainy-viral-copy",
+      "x-video-repost-commentary"
+    ]
+  },
+  "shared/x/vendor/LICENSES.txt": {
+    "to": "scripts/vendor/LICENSES.txt",
+    "skills": [
+      "x-cfeng-digest",
+      "x-copywriting",
+      "x-rainy-viral-copy",
+      "x-video-repost-commentary"
+    ]
+  }
+}
