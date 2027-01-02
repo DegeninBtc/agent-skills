@@ -9,6 +9,8 @@ from urllib.parse import unquote, urlsplit
 
 import yaml
 
+from sync_shared import stale
+
 ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 
@@ -98,6 +100,12 @@ def main():
                 errors.append(f"{name}: {error}")
     for guide in ("README.md", "SKILLS.md"):
         errors.extend(check_guide(ROOT / guide, names))
+    for source, target in stale():
+        errors.append(f"{target.relative_to(ROOT)}: run scripts/sync_shared.py (source {source.relative_to(ROOT)})")
+    for path in sorted((ROOT / "skills").glob("*/SKILL.md")):
+        used = re.findall(r"\.(?:codex|claude|agents)/skills/([\w-]+)", path.read_text(encoding="utf-8"))
+        if names.intersection(used):
+            errors.append(f"{path.relative_to(ROOT)}: use a path relative to the skill folder")
     if errors:
         print(*errors, sep="\n", file=sys.stderr)
         return 1

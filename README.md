@@ -2,7 +2,7 @@
 
 [中英对照与调用示例 · Bilingual guide](SKILLS.md) · [分层目录 JSON](catalog.json) · [安装与维护](#安装与维护)
 
-[户型漫游](#户型漫游) · [建筑与室内展示](#建筑与室内展示) · [视频制作与素材](#视频制作与素材) · [X 内容创作](#x-内容创作) · [公众号写作](#公众号写作) · [InkFlow 写作技能](#inkflow-写作技能) · [开发与任务管理](#开发与任务管理)
+[户型漫游](#户型漫游) · [建筑与室内展示](#建筑与室内展示) · [视频制作与素材](#视频制作与素材) · [X 内容创作](#x-内容创作) · [跨平台选题](#跨平台选题) · [公众号写作](#公众号写作) · [InkFlow 写作技能](#inkflow-写作技能) · [开发与任务管理](#开发与任务管理)
 
 ## 户型漫游
 
@@ -47,18 +47,27 @@
 
 ## X 内容创作
 
-| 手头的材料或目标 | 选择技能 | 用法与参考 |
+**写帖、改帖、配文，都从 [`$x-copywriting`](skills/x-copywriting/SKILL.md) 开始。** 它按素材选写法，写完再查事实、套话和字数。点名某种风格、写长文或做排期时，再用下面的专项。
+
+> 用 `$x-copywriting` 给这段 Blender 演示配一条 X 帖。作者说渲染了 6 小时，工程文件公开在 GitHub。写清工序，附首评。
+
+| 环节 | 技能 | 什么时候用 |
 | --- | --- | --- |
-| 还没选题，想知道海外用户遇到了什么问题 | [X 选题雷达](skills/omniviral-radar/SKILL.md) | 用 Reddit、YouTube 和 TikTok 的公开材料对照视频说法和用户反馈，生成带出处的选题看板。[离线样例数据](skills/omniviral-radar/examples/claude-code.json) |
-| 把新闻、截图或观点写成短帖 | [兴雨风格短帖](skills/x-rainy-viral-copy/SKILL.md) | 为同一事件挑选不同切入点，或为单图写一句配文。[八种写法](skills/x-rainy-viral-copy/references/rhetoric-formulas.md) · [原帖示例](skills/x-rainy-viral-copy/references/viral-examples.md) · [热点跟进](skills/x-rainy-viral-copy/references/hotspots.md) |
-| 已有一条视频，想写解读或分享自己的实测 | [CF 长风式视频解读](skills/x-video-repost-commentary/SKILL.md) | 挑一个值得回看的细节写主帖，引用他人视频时保留出处。[实操课](skills/x-video-repost-commentary/references/cfeng-video.md) · [111 组对照案例](skills/x-video-repost-commentary/references/pairs.md) · [离线练习页（下载后打开）](skills/x-video-repost-commentary/assets/practice.html) |
-| 想从 X 批量筛选热门视频 | [长风式选题邮件](skills/x-cfeng-digest/SKILL.md) | 按时间和历史记录去重，核对视频出处，生成 Markdown 和 HTML 草稿。仅在明确要求时发邮件。[批次格式和命令](skills/x-cfeng-digest/references/batch.md) |
-| 把项目笔记写成教程或 X Articles 长文 | [X 中文长文与引用短帖](skills/x-viral-longform/SKILL.md) | 先确认选题和事实，再按提纲分章写作。已有文章可单独写五行引用导语。[选题公式](skills/x-viral-longform/references/topic-formulas.md) · [分步提示词](skills/x-viral-longform/references/prompts.md) |
-| 把自己的作品做成 X 连载 | [X 运营 · 卧云主帖拆解](skills/x-levi-ops/SKILL.md) | 从样片里找选题，写主帖和首评，按读者反馈跟进，再用试用或预约数据复盘。[案例拆解](skills/x-levi-ops/references/study.md) · [排期与复盘示例](skills/x-levi-ops/references/workshop.md) |
+| **文案入口** | [X 中文文案](skills/x-copywriting/SKILL.md) | 六种帖型，含首评、回复和改稿。[帖型拆解](skills/x-copywriting/references/shapes.md) · [改稿](skills/x-copywriting/references/rewrite.md) · [数据依据](skills/x-copywriting/references/evidence.md) |
+| 短帖风格 | [兴雨风格短帖](skills/x-rainy-viral-copy/SKILL.md) | 要一句梗、截图配一句话或反转。[八种写法](skills/x-rainy-viral-copy/references/rhetoric-formulas.md) · [热点跟进](skills/x-rainy-viral-copy/references/hotspots.md) |
+| 视频风格 | [CF 长风式视频解读](skills/x-video-repost-commentary/SKILL.md) | 引用别人的视频，或对照原帖学写法。[实操课](skills/x-video-repost-commentary/references/cfeng-video.md) · [111 组对照案例](skills/x-video-repost-commentary/references/pairs.md) · [离线练习页（下载后打开）](skills/x-video-repost-commentary/assets/practice.html) |
+| 长文 | [X 中文长文与引用短帖](skills/x-viral-longform/SKILL.md) | 把笔记写成 X Articles，或给文章写五行导语。[选题公式](skills/x-viral-longform/references/topic-formulas.md) · [分步提示词](skills/x-viral-longform/references/prompts.md) |
+| 找题 | [X 选题雷达](skills/omniviral-radar/SKILL.md) | 从 Reddit、YouTube 和 TikTok 找带出处的题目。[离线样例数据](skills/omniviral-radar/examples/claude-code.json) |
+| 批量找视频 | [长风式选题邮件](skills/x-cfeng-digest/SKILL.md) | 筛选 X 近期热门视频，去重后生成草稿。仅在明确要求时发邮件。[批次格式和命令](skills/x-cfeng-digest/references/batch.md) |
+| 运营 | [X 运营 · 卧云主帖拆解](skills/x-levi-ops/SKILL.md) | 定位、连载、排期和复盘。[案例拆解](skills/x-levi-ops/references/study.md) · [排期与复盘示例](skills/x-levi-ops/references/workshop.md) |
 
-兴雨短帖、长风视频解读、X 中文长文和卧云连载各自附带 [250 条开头模板](skills/x-rainy-viral-copy/references/x-openings.md)，可单独安装。需要找新素材时，再并排安装选题雷达。雷达通过 Monid CLI 检索时只用确认零价的接口，查询词会发给第三方服务。可先在雷达目录运行 `python3 -B scripts/omniviral_cli.py example --out ./demo` 离线查看样例。
+写法建议来自三个中文 AI 账号的 2,891 条主帖。例如，写清工具链的帖子在其中两个号里约有两倍曝光，结尾提问则没有增益。手上有自己的推文归档，可以用[统计脚本](skills/x-copywriting/scripts/study_archive.py)重算。
 
-选题邮件的本地脚本需要 Python 3.10+ 和 Node.js。历史记录保存在本地，脚本只生成文件和记录状态。实际发送需要已授权的邮箱。
+每个目录都能单独安装。选题雷达通过 Monid CLI 检索，只用确认零价的接口，查询词会发给第三方服务。选题邮件的脚本需要 Python 3.10+ 和 Node.js，历史记录保存在本地，实际发送需要已授权的邮箱。
+
+## 跨平台选题
+
+给小红书、Threads 或短视频找题，用[自媒体选题联想法](skills/viral-content-ideation/SKILL.md)。它把「熟悉入口 × 意外连结 × 共同情绪」配对成选题，也能写脚本、改稿和复盘。
 
 ## 公众号写作
 
@@ -126,4 +135,6 @@
 1. 点击技能名查看 `SKILL.md`。将整个 `skills/<技能名>/` 目录复制到宿主的技能目录，保留随附的脚本、素材和参考文件。需要多个技能协作时，按对应章节说明并排安装。
 2. 在支持显式调用的宿主中输入 `$技能名`，附上材料和目标。可从[中英对照表](SKILLS.md)挑选示例。部分建筑流程整理自 Gemini，实际出图、视频续写或三维渲染需要相应工具。只要分镜或提示词时可直接说明。
 3. 新增技能时，保持目录名与 `SKILL.md` 中的 `name` 一致，补齐 `description` 和 `agents/openai.yaml`，同步更新本页、双语示例和 [catalog.json](catalog.json)。同一流程下的材质、灯光和声音变体放在 `references/`。
-4. 在仓库根目录运行 `python3 scripts/check_catalog.py` 检查目录、调用名、双语条目和本地链接。检查工具需要 Python 3 和 PyYAML，可在虚拟环境中运行 `python3 -m pip install PyYAML` 安装依赖。
+4. 多个技能共用的文件只改 `shared/` 里的那一份，再运行 `python3 scripts/sync_shared.py` 写入各技能。哪份文件进哪个技能，由 [shared/manifest.json](shared/manifest.json) 决定。
+5. 一个领域有多个技能时，指定一个主入口，专项的 `description` 写清什么时候用它、什么时候回主入口。引用其他技能用 `../技能名/SKILL.md`，不写本机安装路径。
+6. 在仓库根目录运行 `python3 scripts/check_catalog.py` 检查目录、调用名、双语条目、本地链接、共用文件和安装路径。检查工具需要 Python 3 和 PyYAML，可在虚拟环境中运行 `python3 -m pip install PyYAML` 安装依赖。

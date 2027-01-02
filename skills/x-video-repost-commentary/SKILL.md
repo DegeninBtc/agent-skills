@@ -10,7 +10,7 @@ description: "用 CF 长风（@cfenghub）的写法做 X / Twitter 中文视频�
 - **学方法或指定长风风格**时读[实操课](references/cfeng-video.md)。需要对照原作者和长风的写法，按切入点查[111 组原帖](references/pairs.md)。查 #81–242、按近期风格写长帖或拆解高曝光案例时，读[十二月新帖](references/december-update.md)。用户想自己练，提供[本地练习页](assets/practice.html)，支持分批筛选、编号与作者搜索、隐藏示范、还原视频出处和离线计数。
 - **只要成稿**就按下面做。需要长帖、串帖、成本或原理的展开示范时读[写法与资源](references/patterns-and-templates.md)。旧档案例和统计分别见[旧案例](references/examples-archive.md)及[旧样本口径](references/evidence.md)。旧全档与十二月增量各自编号。用户带链接时用帖子 ID 定位。
 
-**按需找新素材。** 用户要求为 X 扫题、找海外钩子、选片或挖社区痛点时，若已安装，先读 `~/.codex/skills/omniviral-radar/SKILL.md`，按其中的免费流程取一次线索，再回到本技能。只取 Reddit、TikTok 和 YouTube，不调用付费接口。没有雷达技能就用用户给的来源或可访问的公开材料。已有雷达结果、给定素材直接写稿或只改稿时跳过。选片优先保留可追溯的原视频链接。转写只能证明说了什么，不能代替画面。YouTube 与 TikTok 链接保持原样，不能拼 X 的 /video/1。
+**按需找新素材。** 用户要求为 X 扫题、找海外钩子、选片或挖社区痛点时，若已安装选题雷达，先读同级目录的 `../omniviral-radar/SKILL.md`，按其中的免费流程取一次线索，再回到本技能。只取 Reddit、TikTok 和 YouTube，不调用付费接口。没有雷达技能就用用户给的来源或可访问的公开材料。已有雷达结果、给定素材直接写稿或只改稿时跳过。选片优先保留可追溯的原视频链接。转写只能证明说了什么，不能代替画面。YouTube 与 TikTok 链接保持原样，不能拼 X 的 /video/1。
 
 ## 1. 先分清谁做的、谁试过
 
