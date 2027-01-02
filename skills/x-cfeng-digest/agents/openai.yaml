@@ -1,0 +1,4 @@
+interface:
+  display_name: "X 热门视频 · 长风式选题邮件"
+  short_description: "从 X 近 24 小时视频中筛选新作，核对原帖与历史，写成长风式长帖并按需发送邮件"
+  default_prompt: "用 $x-cfeng-digest 找 5 条近 24 小时的新热视频，和以前的推荐去重，写成长风式中文长帖，发到我的邮箱。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "X 中文长文与引用短帖"
+  short_description: "筛选长文选题，核对素材和出处，分章写稿并提炼引用短帖"
+  default_prompt: "用 $x-viral-longform 把这些项目笔记整理成一篇中文 X 长文。先给我三个选题和各自需要补的证据，等我选定再列提纲。"

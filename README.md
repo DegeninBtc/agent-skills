@@ -47,11 +47,18 @@
 
 ## X 内容创作
 
-| 想写什么 | 选择技能 | 参考 |
+| 手头的材料或目标 | 选择技能 | 用法与参考 |
 | --- | --- | --- |
-| 引用他人的 X 视频，写自己的中文配文 | [CF 长风式视频解读](skills/x-video-repost-commentary/SKILL.md) | 保留视频来源，选一个细节写主帖，有资料时再补首评。[实操课](skills/x-video-repost-commentary/references/cfeng-video.md) · [41 组对照案例](skills/x-video-repost-commentary/references/pairs.md) · [离线练习页（下载后打开）](skills/x-video-repost-commentary/assets/practice.html) |
-| 把新闻、截图或观点写成短帖 | [兴雨风格短帖](skills/x-rainy-viral-copy/SKILL.md) | 围绕同一事件尝试不同切入点，或为单图写一句配文。[八种话术模板](skills/x-rainy-viral-copy/references/rhetoric-formulas.md) · [原文示例](skills/x-rainy-viral-copy/references/viral-examples.md) |
+| 还没选题，想知道海外用户遇到了什么问题 | [X 选题雷达](skills/omniviral-radar/SKILL.md) | 用 Reddit、YouTube 和 TikTok 的公开材料对照视频说法和用户反馈，生成带出处的选题看板。[离线样例数据](skills/omniviral-radar/examples/claude-code.json) |
+| 把新闻、截图或观点写成短帖 | [兴雨风格短帖](skills/x-rainy-viral-copy/SKILL.md) | 为同一事件挑选不同切入点，或为单图写一句配文。[八种写法](skills/x-rainy-viral-copy/references/rhetoric-formulas.md) · [原帖示例](skills/x-rainy-viral-copy/references/viral-examples.md) · [热点跟进](skills/x-rainy-viral-copy/references/hotspots.md) |
+| 已有一条视频，想写解读或分享自己的实测 | [CF 长风式视频解读](skills/x-video-repost-commentary/SKILL.md) | 挑一个值得回看的细节写主帖，引用他人视频时保留出处。[实操课](skills/x-video-repost-commentary/references/cfeng-video.md) · [111 组对照案例](skills/x-video-repost-commentary/references/pairs.md) · [离线练习页（下载后打开）](skills/x-video-repost-commentary/assets/practice.html) |
+| 想从 X 批量筛选热门视频 | [长风式选题邮件](skills/x-cfeng-digest/SKILL.md) | 按时间和历史记录去重，核对视频出处，生成 Markdown 和 HTML 草稿。仅在明确要求时发邮件。[批次格式和命令](skills/x-cfeng-digest/references/batch.md) |
+| 把项目笔记写成教程或 X Articles 长文 | [X 中文长文与引用短帖](skills/x-viral-longform/SKILL.md) | 先确认选题和事实，再按提纲分章写作。已有文章可单独写五行引用导语。[选题公式](skills/x-viral-longform/references/topic-formulas.md) · [分步提示词](skills/x-viral-longform/references/prompts.md) |
 | 把自己的作品做成 X 连载 | [X 运营 · 卧云主帖拆解](skills/x-levi-ops/SKILL.md) | 从样片里找选题，写主帖和首评，按读者反馈跟进，再用试用或预约数据复盘。[案例拆解](skills/x-levi-ops/references/study.md) · [排期与复盘示例](skills/x-levi-ops/references/workshop.md) |
+
+兴雨短帖、长风视频解读、X 中文长文和卧云连载各自附带 [250 条开头模板](skills/x-rainy-viral-copy/references/x-openings.md)，可单独安装。需要找新素材时，再并排安装选题雷达。雷达通过 Monid CLI 检索时只用确认零价的接口，查询词会发给第三方服务。可先在雷达目录运行 `python3 -B scripts/omniviral_cli.py example --out ./demo` 离线查看样例。
+
+选题邮件的本地脚本需要 Python 3.10+ 和 Node.js。历史记录保存在本地，脚本只生成文件和记录状态。实际发送需要已授权的邮箱。
 
 ## 公众号写作
 

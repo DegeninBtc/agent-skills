@@ -69,14 +69,17 @@ The downloader sends Douyin share links to a third-party service, `api.bugpk.com
 
 ## X 内容创作 · Writing for X
 
-以下示例均要求用中文写帖。
+选题雷达查站外素材，选题邮件查 X 热门视频。已有材料时，可以直接选对应的写作技能。
 
-The examples below request posts in Chinese, even when the prompt is in English.
+Use the radar for sources outside X and the digest for trending videos on X. If you already have material, go straight to a writing skill.
 
 | 调用名 · Skill | 中文示例 | English prompt |
 | --- | --- | --- |
+| [`$omniviral-radar`](skills/omniviral-radar/SKILL.md) | **选题雷达**　查找海外用户使用 Claude Code 时反复遇到的问题。选一个值得实测的中文选题，附上出处。 | **Topic radar** — Find recurring problems people report when using Claude Code. Suggest one experiment for a Chinese X post and link to the sources. |
+| [`$x-cfeng-digest`](skills/x-cfeng-digest/SKILL.md) | **视频选题邮件**　从过去 24 小时的 X 视频里选 5 个不同的开发项目，排除往期推荐，写中文主帖和邮件草稿，先不发送。 | **Video digest** — Pick five distinct development projects from X videos posted in the past 24 hours. Exclude past picks and draft the Chinese posts and email for review. Leave the email unsent. |
 | [`$x-video-repost-commentary`](skills/x-video-repost-commentary/SKILL.md) | **视频引用配文**　按 CF 长风的写法，挑一个值得回看的动作写中文主帖。末行附原视频链接，找到实用资料再写首评。 | **Video commentary** — Draft a Chinese X post about one moment worth replaying. Put the source video link on the last line and add a first reply only if you find useful resources. |
 | [`$x-rainy-viral-copy`](skills/x-rainy-viral-copy/SKILL.md) | **兴雨风格短帖**　根据这张 AI 产品更新截图写三条中文短帖，分别从价格、使用场景和意外变化切入。 | **Rainy-style short posts** — Write three short Chinese posts about this AI product update screenshot. Cover price, a use case, and a surprising change, one angle per post. |
+| [`$x-viral-longform`](skills/x-viral-longform/SKILL.md) | **中文长文**　我想把这份开源项目复盘写成 X 长文。先给三个切入点，标出还缺哪些实测数据，等我选定再列提纲。 | **Chinese X article** — Turn my open-source project notes into an article in Chinese. Propose three angles and flag missing test data. Wait for my choice before outlining. |
 | [`$x-levi-ops`](skills/x-levi-ops/SKILL.md) | **X 运营**　用这组深圳春笋的日景和夜景图写中文主帖与首评。根据读者可能提出的问题，安排下一次对照测试。 | **X series planning** — Write a Chinese post and first reply using these day and night views of Shenzhen’s Spring Bamboo tower. Plan the next comparison around likely reader questions. |
 
 <a id="wechat"></a>

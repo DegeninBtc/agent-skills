@@ -1,4 +1,4 @@
 interface:
-  display_name: "X 视频引用配文 · CF 长风"
-  short_description: "从 X 原视频提炼看点，写中文主帖、保留来源并按需补资源首评"
+  display_name: "CF 长风 · X 视频解读与作品分享"
+  short_description: "把演示写成带出处的中文配文，也能写自己的作品、实测和后续串帖"
   default_prompt: "用 $x-video-repost-commentary 按 CF 长风的写法解读这条 X 视频，写一条能直接粘贴的中文主帖，末行保留原视频来源。"

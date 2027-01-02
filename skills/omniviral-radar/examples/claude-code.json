@@ -1,0 +1,54 @@
+{
+  "topic": "Claude Code",
+  "mode": "viral",
+  "generated_at": "2026-12-27 15:15 UTC",
+  "viral_hooks": [
+    {
+      "platform": "TikTok",
+      "title": "How to make viral 3D videos with Claude Code (@whatif.sim)",
+      "author": "@whatif.sim",
+      "views": 2235748,
+      "likes": 165197,
+      "duration_sec": 63,
+      "url": "https://www.tiktok.com/@whatif.sim/video/7701790220236131597",
+      "opening_transcript": "Uh, Claude, my last video got 6 views. 6. This one got 2.6 million. Wait, you made that? That one and 55 more. Almost 35 million views. Okay, nobody ever shows how. Show me step one..."
+    },
+    {
+      "platform": "YouTube",
+      "title": "CLAUDE CODE ADVANCED FULL COURSE (3 HOURS)",
+      "author": "Nick Saraev",
+      "views": 650509,
+      "likes": 9732,
+      "duration_sec": 11903,
+      "url": "https://www.youtube.com/watch?v=UPtmKh1vMN8",
+      "opening_transcript": "Hey, this is the definitive Claude Code course for advanced users. I use Claude Code and AI agents in my own business everyday to generate over $4 million a year in profit... Assuming you're still here, no fluff, here's what we're going to cover: CLAUDE.md optimization, agent harnesses, and agent teams."
+    }
+  ],
+  "pain_points": [
+    {
+      "subreddit": "r/ClaudeAI",
+      "title": "I went through 8 weeks of my Claude Code logs. 97.6% of the tokens were Claude re-reading the chat. 0.36% were it writing.",
+      "excerpt": "There are days when I'm just sitting there waiting for Claude to reply. It used to be so fast, now it gets slow. 97.6% of token consumption went into re-reading conversation history instead of writing code.",
+      "score": 236,
+      "comments": 75,
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yla5gi/"
+    },
+    {
+      "subreddit": "r/ClaudeAI",
+      "title": "Claude is helping me build a game. Sharing my workflow.",
+      "excerpt": "Building a turn-based tactical game with Blender + custom engine: 1) Give strict art direction mood; 2) Iterate Blender output before importing; 3) Match Cycles lighting in realtime shaders.",
+      "score": 5152,
+      "comments": 614,
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1ydhog9/claude_is_helping_me_build_a_game_sharing_my/"
+    },
+    {
+      "subreddit": "r/mcp",
+      "title": "How do you stop Claude Code from burning 30k tokens on MCP tool definitions?",
+      "excerpt": "Connected 6 MCP servers to Claude Code last week and watched ~30k tokens vanish before my first prompt even ran. Worse, Claude started picking the wrong tools.",
+      "score": 24,
+      "comments": 37,
+      "url": "https://www.reddit.com/r/mcp/comments/1ycocwk/"
+    }
+  ],
+  "source_kind": "example"
+}
