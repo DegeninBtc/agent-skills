@@ -1,0 +1,4 @@
+interface:
+  display_name: "多文档综述"
+  short_description: "在不同来源间寻找共识与分歧"
+  default_prompt: "用 $inkflow-digest 对照这三份社区调查，按问题归纳共识和分歧，逐项标注出处。"

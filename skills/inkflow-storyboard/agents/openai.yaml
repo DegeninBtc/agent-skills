@@ -1,0 +1,4 @@
+interface:
+  display_name: "镜头脚本"
+  short_description: "让脚本段落对应可拍摄的画面"
+  default_prompt: "用 $inkflow-storyboard 把这份手冲咖啡口播拆成能拍的分镜，注明景别、动作、声音和秒数，核对总时长。"

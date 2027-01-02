@@ -1,0 +1,4 @@
+interface:
+  display_name: "研究笔记"
+  short_description: "拆开研究问题、方法、结果和局限"
+  default_prompt: "用 $inkflow-research 用通俗的话解读这篇通勤与睡眠研究，说明样本、测量方法和哪些因果结论还不能下。"

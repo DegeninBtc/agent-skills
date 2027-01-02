@@ -1,0 +1,4 @@
+interface:
+  display_name: "确定读者"
+  short_description: "从具体情境确定一篇稿子的受众"
+  default_prompt: "用 $inkflow-audience 帮我确定这篇租房验房指南写给谁，说明读者遇到的难题和读完能做的事。"

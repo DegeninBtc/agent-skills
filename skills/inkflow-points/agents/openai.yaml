@@ -1,0 +1,4 @@
+interface:
+  display_name: "论据梳理"
+  short_description: "找出观点对应的证据和空白"
+  default_prompt: "用 $inkflow-points 把这篇评论的每个主要判断和材料原句配对，将缺少依据的部分改写成待确认的问题。"

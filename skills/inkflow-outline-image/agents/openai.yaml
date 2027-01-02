@@ -1,0 +1,4 @@
+interface:
+  display_name: "手绘插画提示词"
+  short_description: "把文章主题转成统一风格的手绘插画"
+  default_prompt: "用 $inkflow-outline-image 从这篇修伞故事里挑一个动作，写一条双色手绘插画提示词，说明纸张质感和要避开的元素。"

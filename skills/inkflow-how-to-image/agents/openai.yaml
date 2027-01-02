@@ -1,0 +1,4 @@
+interface:
+  display_name: "教程配图规划"
+  short_description: "为难懂的操作安排必要截图"
+  default_prompt: "用 $inkflow-how-to-image 为这份导出账单教程列截图清单，标明要圈出的按钮、成功状态和需要遮住的信息。"

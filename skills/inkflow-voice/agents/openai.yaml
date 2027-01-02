@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文去 AI 味"
+  short_description: "删去空话和套路句，保留作者的语气"
+  default_prompt: "用 $inkflow-voice 删掉这篇旅行随笔里的套话，保留我说话的节奏和犹豫。"

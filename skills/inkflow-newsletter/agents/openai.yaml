@@ -1,0 +1,4 @@
+interface:
+  display_name: "邮件通讯"
+  short_description: "按读者的阅读时间组织一期来信"
+  default_prompt: "用 $inkflow-newsletter 把这些独立出版物推荐整理成三分钟读完的邮件，拟好主题和预览句，最后留一个问题。"

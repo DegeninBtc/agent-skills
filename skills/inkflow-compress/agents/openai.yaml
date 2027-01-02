@@ -1,0 +1,4 @@
+interface:
+  display_name: "精简三成"
+  short_description: "在保住证据的前提下缩短稿子"
+  default_prompt: "用 $inkflow-compress 把这篇调研稿缩短三成，保留关键数字和适用条件，列出修改前后的字数。"

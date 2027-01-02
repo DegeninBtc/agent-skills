@@ -1,0 +1,4 @@
+interface:
+  display_name: "开场三句"
+  short_description: "把抽象引言换成具体的矛盾"
+  default_prompt: "用 $inkflow-hook 把这篇夜市调查的开头改成三句话，写清摊主原来的预期和当天的实际收入。"

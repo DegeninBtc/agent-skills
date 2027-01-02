@@ -1,0 +1,4 @@
+interface:
+  display_name: "横向评测"
+  short_description: "在相同条件下比较产品体验"
+  default_prompt: "用 $inkflow-compare 按同一套转写测试比较这三款录音工具的耗时、费用和准确度，注明没测到的项目。"

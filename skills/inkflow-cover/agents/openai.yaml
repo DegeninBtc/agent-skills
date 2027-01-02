@@ -1,0 +1,4 @@
+interface:
+  display_name: "杂志感封面"
+  short_description: "把标题中的一个意象变成封面主角"
+  default_prompt: "用 $inkflow-cover 用文中提到的旧车票设计三种杂志封面构图，标明光线和标题留白。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "数据图解"
+  short_description: "为数据匹配合适的图表和注释"
+  default_prompt: "用 $inkflow-charts 给这份月度客流数据选图表，标出缺失月份和异常值，并写一条能独立读懂的图注。"

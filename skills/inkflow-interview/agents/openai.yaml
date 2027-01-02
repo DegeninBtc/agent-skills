@@ -1,0 +1,4 @@
+interface:
+  display_name: "访谈转文章"
+  short_description: "保留受访者的声音，重排访谈脉络"
+  default_prompt: "用 $inkflow-interview 把这份修表师访谈按话题整理成问答稿，合并重复问题，保留原话。"

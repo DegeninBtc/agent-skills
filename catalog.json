@@ -92,5 +92,86 @@
       "排版": "space-wechat-layout",
       "分阶段项目版": "gzh-daily-workflow"
     }
+  },
+  "InkFlow 写作技能": {
+    "开源": {
+      "选题": {
+        "选题矩阵": "inkflow-topic-matrix",
+        "标题实验室": "inkflow-headlines",
+        "读者问题库": "inkflow-questions",
+        "寻找新角度": "inkflow-angle",
+        "系列专栏规划": "inkflow-series"
+      },
+      "写作": {
+        "公众号深度长文": "inkflow-longform",
+        "小红书实用笔记": "inkflow-social-notes",
+        "新概念讲解": "inkflow-explain",
+        "实践复盘": "inkflow-practice",
+        "访谈转文章": "inkflow-interview",
+        "一周观察": "inkflow-weekly",
+        "播客精读": "inkflow-podcast",
+        "横向评测": "inkflow-compare",
+        "60 秒口播": "inkflow-short-script",
+        "书影音札记": "inkflow-review",
+        "人物小传": "inkflow-portrait",
+        "零基础教程": "inkflow-tutorial",
+        "田野观察": "inkflow-field",
+        "独立产品发布": "inkflow-launch",
+        "研究笔记": "inkflow-research",
+        "多文档综述": "inkflow-digest"
+      },
+      "编辑": {
+        "中文去 AI 味": "inkflow-voice",
+        "事实核对": "inkflow-source-check",
+        "开场三句": "inkflow-hook",
+        "段落衔接": "inkflow-bridge",
+        "精简三成": "inkflow-compress",
+        "有用的结尾": "inkflow-end",
+        "发布前校对": "inkflow-qa-check"
+      },
+      "配图": {
+        "杂志感封面": "inkflow-cover",
+        "数据图解": "inkflow-charts",
+        "镜头脚本": "inkflow-storyboard",
+        "概念配图": "inkflow-visual-metaphor",
+        "教程配图规划": "inkflow-how-to-image"
+      },
+      "排版": {
+        "邮件通讯": "inkflow-newsletter",
+        "3:4 图文卡片": "inkflow-carousel",
+        "手机阅读优化": "inkflow-mobile",
+        "事件时间线": "inkflow-timeline",
+        "短帖串联": "inkflow-thread"
+      }
+    },
+    "内置": {
+      "选题": {
+        "确定读者": "inkflow-audience",
+        "从数据找选题": "inkflow-facts"
+      },
+      "写作": {
+        "素材成稿": "inkflow-outline",
+        "个人随笔": "inkflow-personal",
+        "行动清单": "inkflow-checklist",
+        "晨间简报": "inkflow-brief",
+        "常见问题": "inkflow-faq",
+        "月度复盘": "inkflow-retrospect"
+      },
+      "编辑": {
+        "论据梳理": "inkflow-points",
+        "错字与标点": "inkflow-proof",
+        "术语表": "inkflow-glossary"
+      },
+      "配图": {
+        "手绘插画提示词": "inkflow-outline-image",
+        "摄影构图": "inkflow-photo",
+        "封面短句": "inkflow-cover-text"
+      },
+      "排版": {
+        "引文摘录": "inkflow-quotes",
+        "公众号排版": "inkflow-wechat",
+        "链接整理": "inkflow-links"
+      }
+    }
   }
 }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "事实核对"
+  short_description: "逐条对照人名、数字、日期和原文"
+  default_prompt: "用 $inkflow-source-check 对照原始公告核对稿子里的金额和日期，标出矛盾和还需确认的地方。"

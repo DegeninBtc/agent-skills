@@ -2,7 +2,7 @@
 
 [中英对照与调用示例 · Bilingual guide](SKILLS.md) · [分层目录 JSON](catalog.json) · [安装与维护](#安装与维护)
 
-[户型漫游](#户型漫游) · [建筑与室内展示](#建筑与室内展示) · [视频制作与素材](#视频制作与素材) · [X 内容创作](#x-内容创作) · [公众号写作](#公众号写作) · [开发与任务管理](#开发与任务管理)
+[户型漫游](#户型漫游) · [建筑与室内展示](#建筑与室内展示) · [视频制作与素材](#视频制作与素材) · [X 内容创作](#x-内容创作) · [公众号写作](#公众号写作) · [InkFlow 写作技能](#inkflow-写作技能) · [开发与任务管理](#开发与任务管理)
 
 ## 户型漫游
 
@@ -84,6 +84,34 @@
 [示例稿](skills/space-wechat-layout/assets/example.md) · [离线排版示例（下载后打开）](skills/space-wechat-layout/assets/example.html) · [CSV 表头](skills/baokuan-article-analysis/references/topics.csv) · [实操与复盘](skills/gzh-daily-editor/references/workshop.md) · [来源与许可](WECHAT-NOTICES.md)
 
 脚本建议使用 Python 3.10 或更高版本，封面检查另需 Pillow。两项在线选题工具共用第三方服务 `onetotenvip.com`，只发送公开检索词、起始日期和固定来源标识。服务不可用时，可用自己的 CSV 离线分析。文稿和预览留在本地，图片需在微信后台另行上传。
+
+## InkFlow 写作技能
+
+55 个独立技能，按写作环节挑选。每个目录内的 `SKILL.md` 可直接导入 InkFlow，使用其他智能体时可复制整个目录。[查看中英调用示例](SKILLS.md#inkflow)
+
+> 用 `$inkflow-interview` 把这份修表师访谈按话题整理成问答稿，合并重复问题，保留原话。
+
+38 个开源技能各自附有 [MIT 许可](skills/inkflow-voice/LICENSE.txt)。该许可只覆盖开源组的技能文本，另列的 17 个内置技能不在其中。
+
+### 开源技能（38）
+
+| 环节 | 技能 |
+| --- | --- |
+| 选题 | [选题矩阵](skills/inkflow-topic-matrix/SKILL.md) · [标题实验室](skills/inkflow-headlines/SKILL.md) · [读者问题库](skills/inkflow-questions/SKILL.md) · [寻找新角度](skills/inkflow-angle/SKILL.md) · [系列专栏规划](skills/inkflow-series/SKILL.md) |
+| 写作 | [公众号深度长文](skills/inkflow-longform/SKILL.md) · [小红书实用笔记](skills/inkflow-social-notes/SKILL.md) · [新概念讲解](skills/inkflow-explain/SKILL.md) · [实践复盘](skills/inkflow-practice/SKILL.md) · [访谈转文章](skills/inkflow-interview/SKILL.md) · [一周观察](skills/inkflow-weekly/SKILL.md) · [播客精读](skills/inkflow-podcast/SKILL.md) · [横向评测](skills/inkflow-compare/SKILL.md) · [60 秒口播](skills/inkflow-short-script/SKILL.md) · [书影音札记](skills/inkflow-review/SKILL.md) · [人物小传](skills/inkflow-portrait/SKILL.md) · [零基础教程](skills/inkflow-tutorial/SKILL.md) · [田野观察](skills/inkflow-field/SKILL.md) · [独立产品发布](skills/inkflow-launch/SKILL.md) · [研究笔记](skills/inkflow-research/SKILL.md) · [多文档综述](skills/inkflow-digest/SKILL.md) |
+| 编辑 | [中文去 AI 味](skills/inkflow-voice/SKILL.md) · [事实核对](skills/inkflow-source-check/SKILL.md) · [开场三句](skills/inkflow-hook/SKILL.md) · [段落衔接](skills/inkflow-bridge/SKILL.md) · [精简三成](skills/inkflow-compress/SKILL.md) · [有用的结尾](skills/inkflow-end/SKILL.md) · [发布前校对](skills/inkflow-qa-check/SKILL.md) |
+| 配图 | [杂志感封面](skills/inkflow-cover/SKILL.md) · [数据图解](skills/inkflow-charts/SKILL.md) · [镜头脚本](skills/inkflow-storyboard/SKILL.md) · [概念配图](skills/inkflow-visual-metaphor/SKILL.md) · [教程配图规划](skills/inkflow-how-to-image/SKILL.md) |
+| 排版 | [邮件通讯](skills/inkflow-newsletter/SKILL.md) · [3:4 图文卡片](skills/inkflow-carousel/SKILL.md) · [手机阅读优化](skills/inkflow-mobile/SKILL.md) · [事件时间线](skills/inkflow-timeline/SKILL.md) · [短帖串联](skills/inkflow-thread/SKILL.md) |
+
+### 内置技能（17）
+
+| 环节 | 技能 |
+| --- | --- |
+| 选题 | [确定读者](skills/inkflow-audience/SKILL.md) · [从数据找选题](skills/inkflow-facts/SKILL.md) |
+| 写作 | [素材成稿](skills/inkflow-outline/SKILL.md) · [个人随笔](skills/inkflow-personal/SKILL.md) · [行动清单](skills/inkflow-checklist/SKILL.md) · [晨间简报](skills/inkflow-brief/SKILL.md) · [常见问题](skills/inkflow-faq/SKILL.md) · [月度复盘](skills/inkflow-retrospect/SKILL.md) |
+| 编辑 | [论据梳理](skills/inkflow-points/SKILL.md) · [错字与标点](skills/inkflow-proof/SKILL.md) · [术语表](skills/inkflow-glossary/SKILL.md) |
+| 配图 | [手绘插画提示词](skills/inkflow-outline-image/SKILL.md) · [摄影构图](skills/inkflow-photo/SKILL.md) · [封面短句](skills/inkflow-cover-text/SKILL.md) |
+| 排版 | [引文摘录](skills/inkflow-quotes/SKILL.md) · [公众号排版](skills/inkflow-wechat/SKILL.md) · [链接整理](skills/inkflow-links/SKILL.md) |
 
 ## 开发与任务管理
 

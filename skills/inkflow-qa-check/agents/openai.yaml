@@ -1,0 +1,4 @@
+interface:
+  display_name: "发布前校对"
+  short_description: "逐项检查标题、正文、引文和配图"
+  default_prompt: "用 $inkflow-qa-check 发布前帮我核对这篇展览预告的标题、场馆名、引文、链接和图注，列出需要我确认的地方。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "术语表"
+  short_description: "统一长文里的专有名词和缩写"
+  default_prompt: "用 $inkflow-glossary 统一这篇技术稿的缩写，首次出现时补全称和一句解释，整理成术语表。"

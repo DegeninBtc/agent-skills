@@ -1,0 +1,4 @@
+interface:
+  display_name: "封面短句"
+  short_description: "从原文中提取容易读懂的短标题"
+  default_prompt: "用 $inkflow-cover-text 从这篇节水实验的结果里拟三个十二字以内的中文封面标题，标出断行位置。"

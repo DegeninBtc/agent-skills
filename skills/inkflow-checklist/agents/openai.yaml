@@ -1,0 +1,4 @@
+interface:
+  display_name: "行动清单"
+  short_description: "把分散经验整理成可执行的步骤"
+  default_prompt: "用 $inkflow-checklist 把这些办读书会的经验按先后整理成行动清单，写明每一步做到什么程度就算完成。"

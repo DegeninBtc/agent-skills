@@ -1,0 +1,4 @@
+interface:
+  display_name: "60 秒口播"
+  short_description: "把长文压缩成能自然说出口的脚本"
+  default_prompt: "用 $inkflow-short-script 把这篇讲睡前刷手机的长文改成一分钟口播，用一个日常场景开头。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立产品发布"
+  short_description: "说明产品解决的问题和第一次使用路径"
+  default_prompt: "用 $inkflow-launch 根据这份版本说明写一篇记账应用发布稿，演示第一次记账，讲清费用和限制。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "寻找新角度"
+  short_description: "从被忽略的使用者和场景切入"
+  default_prompt: "用 $inkflow-angle 看看现有的自助结账报道漏了哪些人，提出三个新问题并列出需要采访的对象。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "3:4 图文卡片"
+  short_description: "一张卡片讲清一个可带走的观点"
+  default_prompt: "用 $inkflow-carousel 把搬家经验拆成六张竖版图文卡，每页讲一个动作，末页放可保存的清单。"

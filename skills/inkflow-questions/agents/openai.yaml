@@ -1,0 +1,4 @@
+interface:
+  display_name: "读者问题库"
+  short_description: "从评论里识别反复出现的真实问题"
+  default_prompt: "用 $inkflow-questions 将这批读者评论匿名归类，统计相同问题出现的次数，每类推荐一个选题。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "零基础教程"
+  short_description: "让首次尝试的读者能独立完成任务"
+  default_prompt: "用 $inkflow-tutorial 把这份操作记录写成新手备份照片的教程，每步说明完成后能看到什么，最后教人验证备份。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "错字与标点"
+  short_description: "统一全角标点与中英文间距"
+  default_prompt: "用 $inkflow-proof 校对这份中英混排的中文教程，修正错字、标点和空格，保留代码和网址原样。"

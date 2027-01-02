@@ -1,0 +1,4 @@
+interface:
+  display_name: "个人随笔"
+  short_description: "从一个瞬间写到一次认识的变化"
+  default_prompt: "用 $inkflow-personal 从笔记里第一次听见渡船汽笛的瞬间写起，讲讲我对这座城的看法怎么变了。"

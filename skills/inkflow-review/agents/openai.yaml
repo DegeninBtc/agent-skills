@@ -1,0 +1,4 @@
+interface:
+  display_name: "书影音札记"
+  short_description: "由一个细节进入作品，写出个人判断"
+  default_prompt: "用 $inkflow-review 从我笔记里的那段雨声写起，写一则影评，再找一个挑战我判断的细节。"

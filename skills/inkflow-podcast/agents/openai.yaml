@@ -1,0 +1,4 @@
+interface:
+  display_name: "播客精读"
+  short_description: "按议题整理口述观点和时间戳"
+  default_prompt: "用 $inkflow-podcast 从带时间码的播客逐字稿里找出三个讨论转折，注明时间和发言人原话。"

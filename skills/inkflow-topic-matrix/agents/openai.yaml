@@ -1,0 +1,4 @@
+interface:
+  display_name: "选题矩阵"
+  short_description: "把一个话题拆成场景、问题和读者"
+  default_prompt: "用 $inkflow-topic-matrix 围绕骑车通勤给三类读者各拟一个选题，按现有证据的充分程度排序。"

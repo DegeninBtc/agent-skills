@@ -1,0 +1,4 @@
+interface:
+  display_name: "手机阅读优化"
+  short_description: "缩短行段，照顾小屏的阅读节奏"
+  default_prompt: "用 $inkflow-mobile 把这篇选机指南排成适合手机看的版本，拆开长段和宽表格，突出关键参数。"

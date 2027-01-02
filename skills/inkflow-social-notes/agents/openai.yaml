@@ -1,0 +1,4 @@
+interface:
+  display_name: "小红书实用笔记"
+  short_description: "从亲身体验中挑出读者能照做的步骤"
+  default_prompt: "用 $inkflow-social-notes 把我的阳台种菜记录写成小红书笔记，列出步骤、花费和最容易踩的坑。"

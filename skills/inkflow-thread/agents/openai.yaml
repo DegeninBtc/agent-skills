@@ -1,0 +1,4 @@
+interface:
+  display_name: "短帖串联"
+  short_description: "把一篇文章改编成连续短帖"
+  default_prompt: "用 $inkflow-thread 把这篇公园改造调查改成一组有序号的短帖，每条能单独看懂，末条列出处。"

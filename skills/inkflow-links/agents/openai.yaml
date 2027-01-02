@@ -1,0 +1,4 @@
+interface:
+  display_name: "链接整理"
+  short_description: "把资料出处整理为可读的参考列表"
+  default_prompt: "用 $inkflow-links 按正文首次引用顺序合并重复链接，列出资料标题、作者和查阅日期。"

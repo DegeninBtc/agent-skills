@@ -1,0 +1,4 @@
+interface:
+  display_name: "一周观察"
+  short_description: "从多条素材里选出本周值得关注的事"
+  default_prompt: "用 $inkflow-weekly 把这些城市交通报道去重，写成本周通勤观察，附原始链接和下周追踪重点。"

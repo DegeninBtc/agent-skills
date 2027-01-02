@@ -1,0 +1,4 @@
+interface:
+  display_name: "概念配图"
+  short_description: "用真实物件表达抽象关系"
+  default_prompt: "用 $inkflow-visual-metaphor 用日常物件画出任务积压和处理速度的关系，说明构图并写出替代文字。"

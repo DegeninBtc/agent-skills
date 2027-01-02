@@ -1,0 +1,4 @@
+interface:
+  display_name: "公众号排版"
+  short_description: "用小标题、引用和留白组织长文"
+  default_prompt: "用 $inkflow-wechat 把这篇社区故事排成公众号长文，加入简短小标题，引用独立成段，来源放在文末。"

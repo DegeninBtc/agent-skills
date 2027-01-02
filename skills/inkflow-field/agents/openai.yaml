@@ -1,0 +1,4 @@
+interface:
+  display_name: "田野观察"
+  short_description: "把现场笔记整理成有时间线的文章"
+  default_prompt: "用 $inkflow-field 把这些早市笔记按时间写成现场观察，分清亲眼所见、听来的说法和我的推测。"

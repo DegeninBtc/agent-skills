@@ -1,0 +1,4 @@
+interface:
+  display_name: "实践复盘"
+  short_description: "记录目标、尝试与结果之间的差距"
+  default_prompt: "用 $inkflow-practice 根据这两轮试课记录复盘到课率变化，设计一个只改一个条件的下一轮实验。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "人物小传"
+  short_description: "从人物的一次选择展开叙述"
+  default_prompt: "用 $inkflow-portrait 用这些采访材料写一篇人物小传，从她决定回乡开店的前一刻写起。"

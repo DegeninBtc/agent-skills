@@ -1,0 +1,4 @@
+interface:
+  display_name: "常见问题"
+  short_description: "用提问和回答替代大段说明"
+  default_prompt: "用 $inkflow-faq 把这份场地预约说明改成访客常问的几个问题，每条先直接回答，再补充条件。"
